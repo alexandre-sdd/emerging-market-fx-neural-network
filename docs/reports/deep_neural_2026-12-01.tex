@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.65in,top=0.57in,bottom=0.60in,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,graphicx,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{193747}\definecolor{teal}{HTML}{087F7A}
+\definecolor{blue}{HTML}{245B91}\definecolor{orange}{HTML}{A94B22}
+\definecolor{muted}{HTML}{4C616F}\definecolor{pale}{HTML}{EBF3F5}
+\color{ink}\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\color{muted}FX forecasting / TA discussion / 1 December 2026}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage\ / 4}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.14}
+\setlength{\emergencystretch}{2em}\raggedbottom\raggedright
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={FX forecasting: TA briefing}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\large\bfseries #1}\par\vspace{-2pt}}
+\newtcolorbox{callout}{colback=white,colframe=teal,boxrule=0pt,leftrule=2pt,
+  sharp corners,left=8pt,right=3pt,top=3pt,bottom=3pt,before skip=5pt,after skip=6pt}
+\tcbset{before upper=\raggedright}
+\begin{document}
+
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 01 / DEEPER NETWORK RESULTS}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries Depth helps individual networks}\par
+{\color{muted} But none of the 18 deeper-model averages beats the no-change forecast.}\par\vspace{3pt}
+\begin{callout}\color{blue}Individual networks improve on both the original and wider controls in all six settings. Shared and embedding gains are mixed. Extra depth has not established a forecasting advantage over no change or elastic net.\end{callout}
+\begin{center}\includegraphics[width=\linewidth,height=330pt,keepaspectratio]{docs/reports/assets/deep_neural_2026-12-01_bars.png}\end{center}\vspace{-5pt}
+{\small\color{muted}Blue: shared; teal: embedding; orange: individual. Faint/hatched: original 8 or wider 16 units; solid: selected deeper layout. Zero = no change. Dashed gray = elastic net. Lower bars are better.\par}
+{Each bar is the mean of currency-level model/RW RMSE ratios, expressed as extra error. +5\% means 5\% more error than no change. This is not R-squared. The comparison uses identical targets and forecast dates within each horizon.\par}
+{\small\color{muted} Deeper models beat no change in 0/18 full-panel comparisons. They improve on their matching eight-unit model in 9/18 and on the 16-unit control in 10/18. Eighteen comparisons = three designs $\times$ three horizons $\times$ two credit settings. These are observed rankings, not independent statistical tests.\par}
+\newpage
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 02 / WHAT WAS FIT}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries More layers, same information}\par
+{\color{muted} Only depth and width change; each setting still averages three independently seeded forecasts.}\par\vspace{3pt}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.323\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Design} & \textbf{Original} & \textbf{Width control} & \textbf{Depth candidates}\\[2pt]
+Shared / individual & 8 → 1 & 16 → 1 & 16 → 8 → 1; 16 → 8 → 4 → 1\\[2pt]
+Embedding & Same layers + tag & Same layers + tag & Same layers + two learned currency values\\[2pt]
+\end{tabularx}\par}
+{Shared uses one common network. Embedding adds a two-number currency tag to that common network. Individual fits separate weights per currency. All hidden layers use tanh; the output is linear. These remain row-wise models, not a joint forecast using the histories of every currency at once.\par}
+\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\[ \mathbf h_1=\tanh(W_1\mathbf z+\mathbf b_1),\quad \mathbf h_2=\tanh(W_2\mathbf h_1+\mathbf b_2),\quad \widehat y=\mathbf w_3^{\mathsf T}\mathbf h_2+b_3 \]\endgroup\par
+{\small\color{muted} Here z is 12 input channels without credit, or 14 with credit. The embedding model adds two channels. Credit is USD credit stock and annual growth, lagged two quarters. It tests dollar financing information, as required by the project brief.\par}
+\subhead{Selected hidden widths / fixed epoch budget}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.323\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Horizon / credit} & \textbf{Shared} & \textbf{Embedding} & \textbf{Individual}\\[2pt]
+1m / off & 16 → 8 / 3 ep & 16 → 8 / 9 ep & 16 → 8 → 4 / 4 ep\\[2pt]
+1m / on & 16 → 8 → 4 / 1 ep & 16 → 8 / 9 ep & 16 → 8 → 4 / 6 ep\\[2pt]
+3m / off & 16 → 8 / 2 ep & 16 → 8 → 4 / 1 ep & 16 → 8 → 4 / 2 ep\\[2pt]
+3m / on & 16 → 8 → 4 / 1 ep & 16 → 8 → 4 / 1 ep & 16 → 8 / 2 ep\\[2pt]
+12m / off & 16 → 8 / 1 ep & 16 → 8 / 11 ep & 16 → 8 → 4 / 1 ep\\[2pt]
+12m / on & 16 → 8 → 4 / 1 ep & 16 → 8 / 1 ep & 16 → 8 / 3 ep\\[2pt]
+\end{tabularx}\par}
+{Training targets end by December 2007. Validation starts January 2008, with target endpoints no later than December 2009. For each candidate, the median best epoch across three seeds fixes its budget. Refitting at that budget determines validation score; the lower-scoring deep candidate is kept. The 16-unit control is always retained.\par}
+\begin{callout}\color{blue}Yes: validation governs the individual networks too. They share one selected layout and epoch budget per horizon/credit setting, selected across supported currencies; weights are fitted separately. This is not 39 independently tuned validation searches.\end{callout}
+{\small\color{muted} Monthly expanding refits use only matured targets; preprocessing is fitted anew on training rows. Adam 0.01, L2 0.001, clip 5, max 80 epochs, patience 10. Shared, credit-off parameter counts: 113 (8), 225 (16), 353 (16 → 8), 385 (16 → 8 → 4). This does not fully isolate depth from capacity.\par}
+\newpage
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 03 / NUMBERS AND LIMITS}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries What the comparison supports}\par
+{\color{muted} Equal currency weighting prevents the most volatile currencies from dominating the headline.}\par\vspace{3pt}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.261\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Horizon / credit} & \textbf{Deep shared} & \textbf{Deep embedding} & \textbf{Deep individual} & \textbf{Elastic net}\\[2pt]
+1m / off & +1.48\% & +1.80\% & +2.45\% & +0.72\%\\[2pt]
+1m / on & +14.42\% & +1.95\% & +2.19\% & +0.30\%\\[2pt]
+3m / off & +2.90\% & +10.15\% & +3.48\% & +0.41\%\\[2pt]
+3m / on & +15.48\% & +4.49\% & +4.42\% & +0.58\%\\[2pt]
+12m / off & +5.98\% & +8.46\% & +8.51\% & +3.23\%\\[2pt]
+12m / on & +11.63\% & +2.07\% & +5.43\% & +1.79\%\\[2pt]
+\end{tabularx}\par}
+{\small\color{muted} All entries: extra RMSE versus no change. Negative is better. Models were selected before the deeper-model forecasts were evaluated, using the previously specified validation rule.\par}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.323\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Design} & \textbf{Lower than original} & \textbf{Lower than wider} & \textbf{95\% interval below 0 vs original}\\[2pt]
+Shared & 2/6 & 0/6 & 0/6\\[2pt]
+Embedding & 1/6 & 4/6 & 1/6\\[2pt]
+Individual & 6/6 & 6/6 & 3/6\\[2pt]
+\end{tabularx}\par}
+{\small\color{muted} Each count is out of six horizon/credit settings. The last column counts paired intervals wholly favoring depth. Intervals use 300 paired 12-month calendar-block draws, resampling currencies together. Conditional on fitted forecasts and selection; no multiple-comparison adjustment.\par}
+\begin{callout}\color{blue}Depth beats pooled elastic net in 0/18 full-panel comparisons. A lower bar than the original network establishes an observed improvement for that comparison; it does not establish a useful or statistically reliable forecasting advantage.\end{callout}
+{This is a historical development follow-up: the post-2010 period had already been inspected. Revised historical inputs also prevent a real-time performance claim. Keep the original experiment as the baseline and do not choose more layers, epochs or features from these evaluation results.\par}
+{\small\color{muted} 39 currencies (16 advanced, 23 EMDE). Same original policy exclusions. Each procedure: 7,715 scored rows at 1m; 7,633 at 3m; 7,260 at 12m. Latest origins: July 2026, May 2026 and August 2025 respectively. Group, currency, pooled-error and seed results are saved with the full evidence bundle.\par}
+\newpage
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 04 / TRAINING AND GROUP CHECKS}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries Validation still matters with depth}\par
+{\color{muted} A bounded capacity test, not a search until a positive result appears.}\par\vspace{3pt}
+\begin{center}\includegraphics[width=\linewidth,height=145pt,keepaspectratio]{docs/reports/assets/deep_neural_2026-12-01_training.png}\end{center}\vspace{-5pt}
+{\small\color{muted}12-month, credit-off individual-network calibration, all three seeds. Blue: training MSE; dashed orange: validation MSE; dots: best validation epochs. Both exclude L2 and use the same target scaling.\par}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.261\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Horizon / credit} & \textbf{Group} & \textbf{Deep shared} & \textbf{Deep embedding} & \textbf{Deep individual}\\[2pt]
+1m / off & Advanced & +2.09\% & +3.05\% & +3.58\%\\[2pt]
+1m / off & EMDE & +1.06\% & +0.94\% & +1.67\%\\[2pt]
+1m / on & Advanced & +15.62\% & +2.77\% & +3.34\%\\[2pt]
+1m / on & EMDE & +13.58\% & +1.38\% & +1.39\%\\[2pt]
+3m / off & Advanced & +4.16\% & +12.08\% & +5.78\%\\[2pt]
+3m / off & EMDE & +2.03\% & +8.80\% & +1.88\%\\[2pt]
+3m / on & Advanced & +19.15\% & +6.39\% & +5.32\%\\[2pt]
+3m / on & EMDE & +12.93\% & +3.18\% & +3.79\%\\[2pt]
+12m / off & Advanced & +7.20\% & +11.79\% & +11.43\%\\[2pt]
+12m / off & EMDE & +5.12\% & +6.14\% & +6.48\%\\[2pt]
+12m / on & Advanced & +17.90\% & +3.83\% & +7.14\%\\[2pt]
+12m / on & EMDE & +7.27\% & +0.85\% & +4.24\%\\[2pt]
+\end{tabularx}\par}
+{\small\color{muted} Group results use each group's own equal-currency mean. EMDE means emerging and developing currencies. At 12m with credit, the deep individual model has 4.4\% lower pooled error, but 5.4\% higher equal-currency error and improves only 6/39 currencies. The pooled gain is not a broad gain.\par}
+\begin{callout}\color{blue}Initialization matters: one-month shared model with credit has extra error of +4.2\% to +58.8\% across individual seeds. The three-seed ensemble is +14.4\%. One-epoch budgets leave substantial initialization sensitivity; these results do not isolate overfitting from undertraining.\end{callout}
+{\small\color{muted} Next: define a training-only budget/stability check before another historical comparison. Keep the simple benchmarks. A future or otherwise uninspected holdout is needed for independent validation; direction and portfolio claims need their own tests.\par}
+\end{document}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-30",
+  "verified_at_utc": "2026-12-01T00:26:14.336042+00:00",
+  "git_head": "1fc382b",
+  "report_sha256": "dd9dfc9e61188a17bc4ccc3014162d4f1b34b71993f1a1ce669ac7c022437eeb",
+  "experiment_manifest_sha256": "93f1f82ae947da9594ae4561f5f4d090449c7b4f3996a71bcdb71ab92f000f73",
+  "runtime_packages": {
+    "purpose": "Exact-version temporary runtime for offloaded project packages; original venv unchanged",
+    "packages": [
+      {
+        "package": "numpy",
+        "version": "2.5.4",
+        "wheel": "numpy-2.5.4-cp315-cp315-macosx_11_0_arm64.whl",
+        "sha256": "81e3420b27048b65eb14c3acf0c174a8cb0e023277716110347d2dcb26026dad"
+      },
+      {
+        "package": "scipy",
+        "version": "1.18.1",
+        "wheel": "scipy-1.18.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "30f464bee641fa8e282577c7dce027308403213c6ca8270bba73285c91024bc5"
+      },
+      {
+        "package": "scikit-learn",
+        "version": "1.9.1",
+        "wheel": "scikit_learn-1.9.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "e1b468241f4a7a9a7a0d6479ad3cc47681cc151a4046c530f2777c3d68f08942"
+      },
+      {
+        "package": "pandas",
+        "version": "3.1.1",
+        "wheel": "pandas-3.1.1-cp315-cp315-macosx_11_0_arm64.whl",
+        "sha256": "1e13eb2650f438ee4acda9c50ab7692ea2bc2c5fd5959d1284c83bc7eb287e5e"
+      },
+      {
+        "package": "pyarrow",
+        "version": "26.0.1",
+        "wheel": "pyarrow-26.0.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "2c118754a0abe0bf20ef17432f95534ebb0ded37a48b6e8690cdd02625a86d97"
+      },
+      {
+        "package": "joblib",
+        "version": "1.6.0",
+        "wheel": "joblib-1.6.0-py3-none-any.whl",
+        "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+      },
+      {
+        "package": "threadpoolctl",
+        "version": "3.8.0",
+        "wheel": "threadpoolctl-3.8.0-py3-none-any.whl",
+        "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da"
+      }
+    ]
+  },
+  "new_timing_tests_passed": 5,
+  "focused_test_evidence": {
+    "passed": 22,
+    "xml_sha256": "208a1aed1474fbee7b7bd42a945a664f758bda4800b8ede769aaef4c890e2ba6"
+  },
+  "folds_improved_per_addition": {
+    "C_announcements": 1,
+    "D_corr_announcements": 1,
+    "F_stress_interactions": 1,
+    "H_enet_interactions": 0
+  },
+  "frozen_settings_sha256": "c52396e43dc91ffd30e324bea782d6f4570c7dabfb63c038af3274673bae9658",
+  "checks": {
+    "all_source_implementation_and_output_hashes_match": true,
+    "same_4172_targets_for_ten_models": true,
+    "training_labels_mature": true,
+    "baseline_matches_previous_to_1e_10": true,
+    "focused_tests_passed": 22,
+    "full_suite_pass_claimed": false,
+    "local_main_working_branch_and_remote_match": true,
+    "user_notebook_edits_preserved": true,
+    "report_links_resolve": true
+  },
+  "sync_backup": "/private/tmp/fx-before-pull-20261130-q6r53ooa"
+}

@@ -1,0 +1,76 @@
+{
+  "created_at_utc": "2026-12-01T19:15:46.878011+00:00",
+  "pdf_pages": 7,
+  "pdf_sha256": "ab27f15cd3df667418ffd7d73a5fc044936f39b3c9d0ad898c02844d5218b527",
+  "markdown_sha256": "972fa574ad93424388bbe07457533d281bd65f6f7e96051e222959692ea18a1d",
+  "latex_sha256": "ebdca2432fdc64774d1e2f33bac4b6f387e8929f695395c92e34fe62cc56dc2c",
+  "feedback_table_sha256": "9427c1c805e4ec0bba8883024e8008a67564b157a2855c446715b916962114a4",
+  "builder_sha256": "ae514364c746f6f3c15751b1ffa1b7204b66c53e5736930048c268465cbdeca4",
+  "visuals_sha256": "3336954d495ee58e07dc8b8b2277b1cc03be85aae19aa8e6daa665f2ee4183d1",
+  "parent_report_preserved": {
+    "output/pdf/fx_ta_briefing_2026-12-01.pdf": "2f213c61201f43023b9950baeeae3709ac1edfc0400ed3da82265b75c30e3de5",
+    "docs/reports/ta_briefing_2026-12-01.md": "2fc6a884368c9d2f86321baf2e435ccac4f593ecf8633e31ea278546b1707895",
+    "docs/reports/ta_briefing_2026-12-01.tex": "6dfb8cc04c272deee673ca0a2bba48d0edef4bed10cfbcd58769fa264548ea80",
+    "docs/reports/assets/ta_briefing_2026-12-01_evidence.json": "1a07d2a1aa7fc4bb2ea9e12f5eb761ac00b3c613aad30ca08bc0764be641f63b",
+    "scripts/build_ta_briefing.py": "0825d5bd46300a9f2813d0f13d0bf1668f9deb48521a8a7d72f8f2c80871f0e2",
+    "scripts/ta_briefing_latex.py": "5333c58c892b79e853de726952550d94fdc43db01b26c338bca5b50f8f212a7c",
+    "scripts/ta_briefing_visuals.py": "842b3002ba74d40f725f400a284f3f9deec67350246377caa76715698d69137b",
+    "output/pdf/fx_neural_project_2026-12-01.pdf": "f833df8f578aa7c227f1de7b3961a54d0d8d31b05595adbb09ee697d50927f60",
+    "docs/reports/neural_project_2026-12-01.md": "86ec2e99a51ba9fbe548ef4d75225e4666c91373815622d8c7841dcf18243a3a",
+    "docs/reports/assets/neural_project_2026-12-01_evidence.json": "d6306cfa6a7fa9ee42f3ae0b95fdd148b0dc9b8590af2234e90664cedc692268"
+  },
+  "fit_manifest_sha256": "9bba4d7553735aae9fb31ae17f5c68109dafd22573ecfbd59ec71e37f469a4cb",
+  "analysis_manifest_sha256": "0bb8199bf8ccdc956fb88241370260fbcccbc0542b0a7bd8916716b27990c899",
+  "calibration_sha256": {
+    "h1_credit0": "9e89898b694e0c14d5634a5a72409ffbd4068bce7f9e0372bda4bf2848f49ceb",
+    "h1_credit1": "642027bea7154047abcdad40500e172a00ab69fabad3db15b7b65116ebd53cfe",
+    "h3_credit0": "41ef455af4d7a4b7c014ce9fd8c57cf5f2e8be3fdea1bbc2cca80d84c248412a",
+    "h3_credit1": "e5d9968bfed6cb6b23ba5316416bab80054f68bd6d10df727b20cab0fcc55a9c",
+    "h12_credit0": "79af9acf835ddbe36edea99299857760e75c94c40520a4c028438b6c50c079e1",
+    "h12_credit1": "edeead0298ee28dbc6e861404dcfca202aae3f2945375df16fcfcd70e77406f2"
+  },
+  "boundary_audit": {
+    "epoch_one_choices": 7,
+    "epoch_maximum_choices": 0,
+    "seed_calibrations": 54
+  },
+  "models_refitted": false,
+  "plots": "Seaborn",
+  "typesetting": "pdfLaTeX",
+  "latex_log_sha256": "dedb5123711fac5ea971c16fde2149e7d3d5a1c0b21ad019c71fbe39772c0021",
+  "figures": {
+    "docs/reports/assets/ta_briefing_v2_2026-12-01_benchmark.png": "5a035af9054a729720509296ca53d66ad5c6536a0ea85887bf6b5da6966f96fd",
+    "docs/reports/assets/ta_briefing_v2_2026-12-01_training.png": "b47dcba756159d0092555f5221b4c93da2aa863b5115d66f24f9b6a289845fdd"
+  },
+  "rendered_pages": {
+    "tmp/pdfs/ta_briefing_v2_2026-12-01/page-01.png": "6c172e9d97d403348f8ce78c77f9ea4a8818bf257fc8fd7c747cb4e11fec34a8",
+    "tmp/pdfs/ta_briefing_v2_2026-12-01/page-02.png": "ee3c27290d4faca298f4bf2929164e0ecb9029f08c9812f5d5ea81ca22310c7f",
+    "tmp/pdfs/ta_briefing_v2_2026-12-01/page-03.png": "1c5026fc48ad03de5e2a7e263c03eb244565eab33faea464f3b7d915bc17349a",
+    "tmp/pdfs/ta_briefing_v2_2026-12-01/page-04.png": "9ffe88592ee0078d493297505524a4c25a35c86ded6b23d0fcdacbb21aada44b",
+    "tmp/pdfs/ta_briefing_v2_2026-12-01/page-05.png": "064f7870c05b43b836ca86ab8924b5359c047f6eaa93b5feb7d6d637679a21f9",
+    "tmp/pdfs/ta_briefing_v2_2026-12-01/page-06.png": "14b5a8a571641acfd26d1ad7dd8581139b4eb4519cced2da1addbff8849b428f",
+    "tmp/pdfs/ta_briefing_v2_2026-12-01/page-07.png": "d35f3433f245f0365f289f17b07db46fd48772387adffd35492234fd92c76a16"
+  },
+  "visual_review": {
+    "completed_at_utc": "2026-12-01T19:17:05.253565+00:00",
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "feedback_rows": 15,
+    "checks": [
+      "Progress and forecast support explicit",
+      "Linear and all neural scores preserved",
+      "Saved calibration curves; no refitting",
+      "Stopping epochs, capacity, seed sensitivity and uncertainty shown",
+      "No clipping or overlap in final rendered pages",
+      "Prior report, original builders and frozen results preserved"
+    ],
+    "reviewed_pdf_sha256": "ab27f15cd3df667418ffd7d73a5fc044936f39b3c9d0ad898c02844d5218b527"
+  }
+}

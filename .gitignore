@@ -40,6 +40,8 @@ reports/figures/*.svg
 /reports/eda/
 /reports/progress/
 /reports/clustering/
+/reports/forecasting/
+/tmp/pdfs/
 /output/
 *.log
 

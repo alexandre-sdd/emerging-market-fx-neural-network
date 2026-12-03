@@ -1,0 +1,50 @@
+{
+  "created_at_utc": "2026-12-01T04:39:15.517612+00:00",
+  "result_manifest_sha256": "a0fc691e604fc113e6780d46872423568a89c7df4e784641e2746845ad631a50",
+  "validation_sha256": "5156dc87c1ae77024afde1f6a31ec373898115e2f7ac3d69a309dd6c189e0ced",
+  "report_sha256": "840f3b38ef697e10e09c6743ee88650182c02d5c8984b69f20636480aef52fd7",
+  "pdf_sha256": "81f135d88f5ec43bbcb32f463d163b1d19be5aab1c7893751fd5ec11ed2f8045",
+  "figures": {
+    "docs/reports/assets/forecast_diagnostics_2026-11-30_concentration.png": "08718014947d3a37b368d630190d99dddbef1f04af9d190655deba1bbca7c5c7",
+    "docs/reports/assets/forecast_diagnostics_2026-11-30_periods.png": "bfc9bb621584fcd633400e9ca7f8fc9b2964f198c8253003b016eb7f90cb257e"
+  },
+  "builder_sha256": "acb8da45f3581de7803f4c872490bdb0297ef234343e8057b1e372ccf1fa74fe",
+  "pdf_pages": 2,
+  "rendering_engine": "PDFium (pypdfium2); Poppler unavailable",
+  "round1_gate": {
+    "passed": false,
+    "criteria": {
+      "aggregate_rmse_lower": true,
+      "aggregate_mae_lower": false,
+      "at_least_two_fold_wins": true,
+      "at_least_twenty_currency_wins": false,
+      "both_conditional_upper_bounds_negative": false
+    },
+    "currency_wins": 12,
+    "fold_wins": 2,
+    "scope": "Retrospective exploratory progression gate; not formal post-selection inference"
+  },
+  "round2_gate_assessment": {
+    "passed": false,
+    "criteria": {
+      "aggregate_rmse_lower": true,
+      "aggregate_mae_lower": false,
+      "at_least_two_fold_wins": true,
+      "at_least_twenty_currency_wins": false,
+      "both_conditional_upper_bounds_negative": false
+    },
+    "currency_wins": 12,
+    "fold_wins": 2,
+    "scope": "Retrospective exploratory progression gate; not formal post-selection inference"
+  },
+  "focused_tests_passed": 46,
+  "visual_review": {
+    "status": "passed",
+    "pages": 2,
+    "method": "Both final PDFium-rendered pages inspected for layout, legibility and overlaps",
+    "page_png_sha256": {
+      "tmp/pdfs/forecast_diagnostics_2026-11-30/page-1.png": "1b588aa7bd5111c7c5b530713babe6294a4040b3223883edf01399c64b43bc6c",
+      "tmp/pdfs/forecast_diagnostics_2026-11-30/page-2.png": "abaad3260c5eb90908f13046c089ac304842b4e4e52ce860d008b5a406f4ad3b"
+    }
+  }
+}

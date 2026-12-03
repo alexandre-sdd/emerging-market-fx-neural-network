@@ -1,0 +1,51 @@
+{
+  "created_at_utc": "2026-12-01T19:26:34.694764+00:00",
+  "pdf_pages": 4,
+  "minutes_by_page": [
+    2,
+    3,
+    3,
+    2
+  ],
+  "pdf_sha256": "cb9987bf6c5bb74c0081b6811bbf848040dc766ca2e1bf05fe63e96532ddf02e",
+  "markdown_sha256": "092c3862e632d3e81cd910f2191b756239fd69a112ef945973be9a789a764748",
+  "latex_sha256": "aa83246f1ee33d2ee39ef8e39b7db622d67200364014fc5921d2dd525bcf21f8",
+  "speaker_notes_sha256": "47539cd8b9e5ece03d08b1b8b27c2226b81a8853d45056b4948fef7c300a39ad",
+  "builder_sha256": "9882860e8e2583569183101be0d8698b80ce0c825892a88704ab16486b8dfb41",
+  "source_reports_preserved": {
+    "output/pdf/fx_ta_briefing_v2_2026-12-01.pdf": "ab27f15cd3df667418ffd7d73a5fc044936f39b3c9d0ad898c02844d5218b527",
+    "docs/reports/ta_briefing_v2_2026-12-01.md": "972fa574ad93424388bbe07457533d281bd65f6f7e96051e222959692ea18a1d",
+    "docs/reports/ta_briefing_v2_2026-12-01.tex": "ebdca2432fdc64774d1e2f33bac4b6f387e8929f695395c92e34fe62cc56dc2c",
+    "docs/reports/assets/ta_briefing_v2_2026-12-01_evidence.json": "00604cfb1b59432e6e254ad50ab1da2f494524a2aff4c53cba36131463559912",
+    "output/pdf/fx_ta_briefing_2026-12-01.pdf": "2f213c61201f43023b9950baeeae3709ac1edfc0400ed3da82265b75c30e3de5",
+    "docs/reports/ta_briefing_2026-12-01.md": "2fc6a884368c9d2f86321baf2e435ccac4f593ecf8633e31ea278546b1707895",
+    "docs/reports/assets/ta_briefing_2026-12-01_evidence.json": "1a07d2a1aa7fc4bb2ea9e12f5eb761ac00b3c613aad30ca08bc0764be641f63b"
+  },
+  "models_refitted": false,
+  "figures": {
+    "docs/reports/assets/ta_briefing_v2_2026-12-01_benchmark.png": "5a035af9054a729720509296ca53d66ad5c6536a0ea85887bf6b5da6966f96fd",
+    "docs/reports/assets/ta_briefing_v2_2026-12-01_training.png": "b47dcba756159d0092555f5221b4c93da2aa863b5115d66f24f9b6a289845fdd"
+  },
+  "rendered_pages": {
+    "tmp/pdfs/ta_10min_2026-12-01/page-01.png": "d74a914e7051421dc7ffe3c4d824446766a0e18dd237e574d5bebd16b7dda26d",
+    "tmp/pdfs/ta_10min_2026-12-01/page-02.png": "42593011c13dced55de0ac0291b0b67c78332c4be01af74d7d69036a2597f54f",
+    "tmp/pdfs/ta_10min_2026-12-01/page-03.png": "1ad12040dabdc3c2d94407b80b20325903c82c4d0460cfc87bb75e8c8be7feb4",
+    "tmp/pdfs/ta_10min_2026-12-01/page-04.png": "e6093ce0bdbdf12eafe630dc052a2792b3e6cd29cf4442a3c67585a46c02a6b1"
+  },
+  "visual_review": {
+    "completed_at_utc": "2026-12-01T19:26:57.818965+00:00",
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "checks": [
+      "Four pages; ten-minute pacing",
+      "Readable plots, tables and labels",
+      "Short headings and no clipping or overlap",
+      "Detailed version preserved for questions"
+    ],
+    "reviewed_pdf_sha256": "cb9987bf6c5bb74c0081b6811bbf848040dc766ca2e1bf05fe63e96532ddf02e"
+  }
+}

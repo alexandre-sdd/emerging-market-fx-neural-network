@@ -1,0 +1,263 @@
+{
+  "source": "docs/reports/others/fx_results.pdf",
+  "page": 1,
+  "metric": "median across eight sliding windows of R2 relative to training-average FX change",
+  "selection": "Source highlights models with validation and test R2 > 0.03; EUR is an explicit exception. Both JPY feature-list variants are retained, without counting Japan twice.",
+  "rows": [
+    {
+      "currency": "AUD",
+      "cluster": 0,
+      "feature_list": "top-15",
+      "scores": {
+        "ridge": {
+          "validation": 0.031,
+          "test": -0.014
+        },
+        "nn8": {
+          "validation": 0.062,
+          "test": 0.042
+        },
+        "deep": {
+          "validation": 0.002,
+          "test": 0.026
+        },
+        "xgboost": {
+          "validation": 0.013,
+          "test": 0.024
+        }
+      }
+    },
+    {
+      "currency": "KRW",
+      "cluster": 0,
+      "feature_list": "top-15",
+      "scores": {
+        "ridge": {
+          "validation": 0.211,
+          "test": 0.138
+        },
+        "nn8": {
+          "validation": 0.064,
+          "test": 0.033
+        },
+        "deep": {
+          "validation": -0.026,
+          "test": 0.08
+        },
+        "xgboost": {
+          "validation": -0.017,
+          "test": 0.027
+        }
+      }
+    },
+    {
+      "currency": "NZD",
+      "cluster": 0,
+      "feature_list": "top-15",
+      "scores": {
+        "ridge": {
+          "validation": 0.074,
+          "test": 0.022
+        },
+        "nn8": {
+          "validation": 0.072,
+          "test": 0.06
+        },
+        "deep": {
+          "validation": -0.004,
+          "test": 0.04
+        },
+        "xgboost": {
+          "validation": 0.014,
+          "test": 0.026
+        }
+      }
+    },
+    {
+      "currency": "BAM",
+      "cluster": 1,
+      "feature_list": "top-15",
+      "scores": {
+        "ridge": {
+          "validation": -0.126,
+          "test": -0.085
+        },
+        "nn8": {
+          "validation": 0.014,
+          "test": -0.002
+        },
+        "deep": {
+          "validation": 0.031,
+          "test": 0.04
+        },
+        "xgboost": {
+          "validation": 0.013,
+          "test": -0.006
+        }
+      }
+    },
+    {
+      "currency": "EUR",
+      "cluster": 1,
+      "feature_list": "top-15",
+      "scores": {
+        "ridge": {
+          "validation": -0.103,
+          "test": -0.08
+        },
+        "nn8": {
+          "validation": 0.021,
+          "test": -0.002
+        },
+        "deep": {
+          "validation": 0.026,
+          "test": 0.037
+        },
+        "xgboost": {
+          "validation": 0.006,
+          "test": -0.007
+        }
+      }
+    },
+    {
+      "currency": "MKD",
+      "cluster": 1,
+      "feature_list": "top-15",
+      "scores": {
+        "ridge": {
+          "validation": -0.119,
+          "test": -0.065
+        },
+        "nn8": {
+          "validation": 0.014,
+          "test": -0.001
+        },
+        "deep": {
+          "validation": 0.037,
+          "test": 0.042
+        },
+        "xgboost": {
+          "validation": 0.012,
+          "test": -0.006
+        }
+      }
+    },
+    {
+      "currency": "RON",
+      "cluster": 1,
+      "feature_list": "top-15",
+      "scores": {
+        "ridge": {
+          "validation": -0.138,
+          "test": -0.223
+        },
+        "nn8": {
+          "validation": -0.023,
+          "test": -0.047
+        },
+        "deep": {
+          "validation": 0.031,
+          "test": 0.045
+        },
+        "xgboost": {
+          "validation": 0.004,
+          "test": 0.0
+        }
+      }
+    },
+    {
+      "currency": "RSD",
+      "cluster": 1,
+      "feature_list": "top-15",
+      "scores": {
+        "ridge": {
+          "validation": -0.096,
+          "test": -0.179
+        },
+        "nn8": {
+          "validation": 0.108,
+          "test": -0.005
+        },
+        "deep": {
+          "validation": 0.033,
+          "test": 0.033
+        },
+        "xgboost": {
+          "validation": 0.113,
+          "test": 0.028
+        }
+      }
+    },
+    {
+      "currency": "CNY",
+      "cluster": 2,
+      "feature_list": "RFECV",
+      "scores": {
+        "ridge": {
+          "validation": 0.125,
+          "test": -0.048
+        },
+        "nn8": {
+          "validation": 0.025,
+          "test": -0.004
+        },
+        "deep": {
+          "validation": 0.098,
+          "test": 0.058
+        },
+        "xgboost": {
+          "validation": 0.04,
+          "test": 0.034
+        }
+      }
+    },
+    {
+      "currency": "JPY",
+      "cluster": 2,
+      "feature_list": "RFECV",
+      "scores": {
+        "ridge": {
+          "validation": 0.162,
+          "test": 0.003
+        },
+        "nn8": {
+          "validation": 0.009,
+          "test": 0.019
+        },
+        "deep": {
+          "validation": 0.051,
+          "test": 0.041
+        },
+        "xgboost": {
+          "validation": 0.027,
+          "test": 0.031
+        }
+      }
+    }
+  ],
+  "alternative_rows": [
+    {
+      "currency": "JPY",
+      "cluster": 2,
+      "feature_list": "alternative table list",
+      "scores": {
+        "ridge": {
+          "validation": -0.109,
+          "test": -0.039
+        },
+        "nn8": {
+          "validation": -0.088,
+          "test": -0.081
+        },
+        "deep": {
+          "validation": 0.011,
+          "test": 0.048
+        },
+        "xgboost": {
+          "validation": 0.034,
+          "test": 0.036
+        }
+      }
+    }
+  ]
+}

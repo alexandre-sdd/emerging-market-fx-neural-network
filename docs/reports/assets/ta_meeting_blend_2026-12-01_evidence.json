@@ -1,0 +1,58 @@
+{
+  "created_at_utc": "2026-12-01T20:00:11.975771+00:00",
+  "pdf_pages": 5,
+  "presentation_pages": 4,
+  "appendix_pages": 1,
+  "minutes_by_page": [
+    2,
+    3,
+    3,
+    2,
+    0
+  ],
+  "pdf_sha256": "0bb5fdf22d8e414a43ad2b8aaa38b01c63e507d676468d609ebf4114bb47dfac",
+  "markdown_sha256": "60099eb7d89c15216567b7e93a70467f4e9d8e2874f1ebe6901e434f7c4747d4",
+  "latex_sha256": "432f88e63031b702240d456d0de0842d82a53ea6289d204f7e4c5c6a74bef231",
+  "speaker_notes_sha256": "3dddbe76fc17c34c915cceb648309c377ac37b42f6644abf748c5eb67244e031",
+  "builder_sha256": "e6ed89d4c73c2a1c59e87ef33babb422e97b2a7a7d56378fc89a0bb40f0ae20f",
+  "source_reports_preserved": {
+    "output/pdf/fx_ta_10min_2026-12-01.pdf": "cb9987bf6c5bb74c0081b6811bbf848040dc766ca2e1bf05fe63e96532ddf02e",
+    "docs/reports/ta_10min_2026-12-01.md": "092c3862e632d3e81cd910f2191b756239fd69a112ef945973be9a789a764748",
+    "docs/reports/ta_10min_2026-12-01.tex": "aa83246f1ee33d2ee39ef8e39b7db622d67200364014fc5921d2dd525bcf21f8",
+    "docs/reports/assets/ta_10min_2026-12-01_evidence.json": "b7dfdb37822ca319612f3ac3eaf9c781be61bb1b864b81e084caabae3fe2825b",
+    "output/pdf/fx_ta_briefing_2026-12-01.pdf": "2f213c61201f43023b9950baeeae3709ac1edfc0400ed3da82265b75c30e3de5",
+    "docs/reports/ta_briefing_2026-12-01.md": "2fc6a884368c9d2f86321baf2e435ccac4f593ecf8633e31ea278546b1707895",
+    "docs/reports/ta_briefing_2026-12-01.tex": "6dfb8cc04c272deee673ca0a2bba48d0edef4bed10cfbcd58769fa264548ea80",
+    "docs/reports/assets/ta_briefing_2026-12-01_evidence.json": "1a07d2a1aa7fc4bb2ea9e12f5eb761ac00b3c613aad30ca08bc0764be641f63b",
+    "output/pdf/fx_ta_briefing_v2_2026-12-01.pdf": "ab27f15cd3df667418ffd7d73a5fc044936f39b3c9d0ad898c02844d5218b527",
+    "docs/reports/ta_briefing_v2_2026-12-01.md": "972fa574ad93424388bbe07457533d281bd65f6f7e96051e222959692ea18a1d",
+    "docs/reports/ta_briefing_v2_2026-12-01.tex": "ebdca2432fdc64774d1e2f33bac4b6f387e8929f695395c92e34fe62cc56dc2c",
+    "docs/reports/assets/ta_briefing_v2_2026-12-01_evidence.json": "00604cfb1b59432e6e254ad50ab1da2f494524a2aff4c53cba36131463559912"
+  },
+  "models_refitted": false,
+  "figures": {
+    "docs/reports/assets/ta_briefing_v2_2026-12-01_benchmark.png": "5a035af9054a729720509296ca53d66ad5c6536a0ea85887bf6b5da6966f96fd",
+    "docs/reports/assets/ta_briefing_v2_2026-12-01_training.png": "b47dcba756159d0092555f5221b4c93da2aa863b5115d66f24f9b6a289845fdd",
+    "docs/reports/assets/ta_briefing_2026-12-01_architecture_bars.png": "613d468b0613536517674d81e9073de685bb9afcc8fabe80a4eb08469d849b06",
+    "docs/reports/assets/ta_briefing_2026-12-01_currencies_sns.png": "c91998904d82f2a6e80922d0bc077b39f5937dc5c30cae7596a416982339ad21"
+  },
+  "rendered_pages": {
+    "tmp/pdfs/ta_meeting_blend_2026-12-01/page-01.png": "0dc8a31e26cdc7da61ec754d1a78a851175fff33b55e0e706b8f5cc3bca10e54",
+    "tmp/pdfs/ta_meeting_blend_2026-12-01/page-02.png": "104341654c92d0436b47ca9902a3c8079f3cff98098fd42764f0b3e462825e00",
+    "tmp/pdfs/ta_meeting_blend_2026-12-01/page-03.png": "3d657dbfa8a14916e52def4a9fa64250839395890010b2f70bc90cc6dbe4a286",
+    "tmp/pdfs/ta_meeting_blend_2026-12-01/page-04.png": "d35216f1d2e0291bdbb2f409e3dac43709f7cc70681365c83330e594c8db6b5b",
+    "tmp/pdfs/ta_meeting_blend_2026-12-01/page-05.png": "c796ce02dd7050302ee7d734c3322d1d630265e93e23041f6f1d6a4db562f7f0"
+  },
+  "visual_review": {
+    "completed_at_utc": "2026-12-01T20:00:44.415693+00:00",
+    "changed_page_inspected": 5,
+    "checks": [
+      "Input sizes verified against saved calibration",
+      "One hidden layer of eight tanh units for all designs",
+      "Embedding inputs distinguished from hidden depth",
+      "Individual banks and seed count distinguished from layers",
+      "Four presentation pages plus one optional appendix; no overflow"
+    ],
+    "reviewed_pdf_sha256": "0bb5fdf22d8e414a43ad2b8aaa38b01c63e507d676468d609ebf4114bb47dfac"
+  }
+}

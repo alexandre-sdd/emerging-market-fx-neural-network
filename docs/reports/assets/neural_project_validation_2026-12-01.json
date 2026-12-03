@@ -1,0 +1,71 @@
+{
+  "tests": 51,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "passed": 51,
+  "tested_source_sha256": {
+    "src/fx_forecasting/models/networks.py": "2c1da12b00766564c2d4a75a540545a0e081258fe375c48f0b824f121a3747ba",
+    "src/fx_forecasting/models/benchmarks.py": "9a292d57d50a456dbf5e2d6318d56c5e8a024c9c130ed2296464339d211bc439",
+    "src/fx_forecasting/evaluation/backtest.py": "61c1d5dbb78bb0f511bb168339649a4adb37c7aa2f73faa0c82aa60980f4b04e",
+    "src/fx_forecasting/evaluation/metrics.py": "e130955bdae48a42e59503c638bcfa0d195339515a6da9b1e12500ac3074824d",
+    "scripts/run_neural_project.py": "b59d5e8382dda6f2c1e6015f744633aa8ad229176d4c8cddb7f82245631e29d9",
+    "scripts/analyze_neural_project.py": "e7142637910cad62df87f3e7b0c4151eebbcd10c1825c3ad65f19d7e15e0d079",
+    "tests/test_core_backtest.py": "e2d372d975f37a0b4f75949f6de1910f3c8cb26d8fe7fc59d6e0f48712b843e3",
+    "tests/test_compact_networks.py": "90557a5d33af96dda5600e47559fa7464c561233b81b8b11b23456e1b921c05d",
+    "tests/test_core_benchmarks.py": "93d184fe093e855a13e49a8b807a4c831304c8e41cb758f17caeedbb2c1ca6e4",
+    "tests/test_core_inference.py": "2f736bb75b3c9cf76b67cf822edf32c94b22d0c88b259cdae635c3b1f1309bf4",
+    "tests/test_neural_analysis.py": "a1ef911e6abad92988ecd43259e22db3256793df686f41db21c6da5963b25125",
+    "tests/test_neural_panel.py": "d4a729404935ed86a24834f59d4a72647c47e1cf301745d1d58a0cbc089d9bf8",
+    "tests/test_neural_dataset.py": "e423e4c44dcd47e1e6428bef591a75efcd29df8141c800b1f5aaecd53f09e88e"
+  },
+  "scope": "51 core neural, inference, preprocessing, sample and matched-panel checks; not a full-suite result",
+  "junit_sha256": "891ef2d13acf5aa17c6d741ff53c916a4fda2fceb38a37e10064e6b5089440ee",
+  "runtime_package_manifest": {
+    "purpose": "Exact-version temporary runtime for offloaded project packages; original venv unchanged",
+    "packages": [
+      {
+        "package": "numpy",
+        "version": "2.5.4",
+        "wheel": "numpy-2.5.4-cp315-cp315-macosx_11_0_arm64.whl",
+        "sha256": "81e3420b27048b65eb14c3acf0c174a8cb0e023277716110347d2dcb26026dad"
+      },
+      {
+        "package": "scipy",
+        "version": "1.18.1",
+        "wheel": "scipy-1.18.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "30f464bee641fa8e282577c7dce027308403213c6ca8270bba73285c91024bc5"
+      },
+      {
+        "package": "scikit-learn",
+        "version": "1.9.1",
+        "wheel": "scikit_learn-1.9.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "e1b468241f4a7a9a7a0d6479ad3cc47681cc151a4046c530f2777c3d68f08942"
+      },
+      {
+        "package": "pandas",
+        "version": "3.1.1",
+        "wheel": "pandas-3.1.1-cp315-cp315-macosx_11_0_arm64.whl",
+        "sha256": "1e13eb2650f438ee4acda9c50ab7692ea2bc2c5fd5959d1284c83bc7eb287e5e"
+      },
+      {
+        "package": "pyarrow",
+        "version": "26.0.1",
+        "wheel": "pyarrow-26.0.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "2c118754a0abe0bf20ef17432f95534ebb0ded37a48b6e8690cdd02625a86d97"
+      },
+      {
+        "package": "joblib",
+        "version": "1.6.0",
+        "wheel": "joblib-1.6.0-py3-none-any.whl",
+        "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+      },
+      {
+        "package": "threadpoolctl",
+        "version": "3.8.0",
+        "wheel": "threadpoolctl-3.8.0-py3-none-any.whl",
+        "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da"
+      }
+    ]
+  }
+}

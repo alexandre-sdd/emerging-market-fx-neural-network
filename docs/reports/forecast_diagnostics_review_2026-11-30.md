@@ -1,0 +1,11 @@
+# Independent review of the November 30 forecast diagnostics
+
+The 18-month rerun uses mature labels and one pooled feature selection at each of four cutoffs. Pooled and grouped Ridge share the dated feature lists and tune their penalties independently on the preceding block. The gate checks both aggregate losses, currency and fold wins, and paired six- and twelve-month upper interval bounds. The intervals condition on fitted predictions from previously inspected periods.
+
+If the gate fails, the fallback selects the blend weight and Ridge penalty jointly on tuning predictions. It uses each currency’s mature initial-training mean for tuning and its mature refit-training mean for evaluation. Weight zero yields the currency-mean forecast. The tests check deterministic ties and show that later evaluation observations cannot affect the tuning choice or earlier forecasts.
+
+The diagnostic compares identical forecast keys and realized targets. Leave-one-currency-out recomputes equal-currency scores from the existing forecasts. It measures score concentration. Origin-volatility strata use thresholds from mature training observations. The realized-move strata use future outcomes for retrospective scoring only. Directional accuracy excludes near-zero targets and forecasts, so signal counts matter when comparing models.
+
+The runner now exports subgroup metrics to `strata_summary.csv` and per-row labels to `strata.csv`. Both tables are present. The analysis-only refresh used the verified saved forecasts and labels with zero refits. I verified all input, current implementation, and output hashes and confirmed that the archived runner matches the recorded fitting-source hash. The source comparison shows only export, analysis refresh, and command-line changes. [Result manifest](../../reports/forecasting/forecast_diagnostics_2026-11-30/manifest.json)
+
+The grouped rerun and blend each beat the currency mean in 12 of 39 currencies. Both have slightly lower aggregate RMSE and higher MAE. The rerun fails the progression gate, and both conditional block intervals for each model versus the mean cross zero. Omitting Argentina's score reverses the aggregate RMSE advantage for the original 18-month sensitivity, the grouped rerun, and the blend. The final report treats these results as exploratory and retains the original nine-month specification.

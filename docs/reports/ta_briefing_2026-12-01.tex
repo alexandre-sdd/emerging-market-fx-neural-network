@@ -1,0 +1,154 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.65in,top=0.57in,bottom=0.60in,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,graphicx,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{193747}\definecolor{teal}{HTML}{087F7A}
+\definecolor{blue}{HTML}{245B91}\definecolor{orange}{HTML}{A94B22}
+\definecolor{muted}{HTML}{4C616F}\definecolor{pale}{HTML}{EBF3F5}
+\color{ink}\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\color{muted}FX forecasting / TA discussion / 1 December 2026}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage\ / 7}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.14}
+\setlength{\emergencystretch}{2em}\raggedbottom\raggedright
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={FX forecasting: TA briefing}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\large\bfseries #1}\par\vspace{-2pt}}
+\newtcolorbox{callout}{colback=white,colframe=teal,boxrule=0pt,leftrule=2pt,
+  sharp corners,left=8pt,right=3pt,top=3pt,bottom=3pt,before skip=5pt,after skip=6pt}
+\tcbset{before upper=\raggedright}
+\begin{document}
+
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 01 / WEEKLY TAKEAWAY}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries No broad forecasting gain established}\par
+{\color{muted} 30 November–1 December: policy and clustering checks, followed by the core neural experiment. The chart below shows the neural result.}\par\vspace{3pt}
+\noindent\begin{minipage}[t]{0.49\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,arc=4pt,left=9pt,right=9pt,top=7pt,bottom=7pt,height=63pt]{\fontsize{24}{26}\selectfont\bfseries\color{muted}6/6}\par\vspace{-1pt}{\small\color{muted}Core experiment: full-panel comparisons led by no change}\end{tcolorbox}\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,arc=4pt,left=9pt,right=9pt,top=7pt,bottom=7pt,height=63pt]{\fontsize{24}{26}\selectfont\bfseries\color{orange}0/3}\par\vspace{-1pt}{\small\color{muted}Neural designs beating it in any full-panel comparison}\end{tcolorbox}\end{minipage}\par
+\begin{center}\includegraphics[width=\linewidth,height=210pt,keepaspectratio]{docs/reports/assets/ta_briefing_2026-12-01_best_network_bars.png}\end{center}\vspace{-5pt}
+{\small\color{muted}Best neural design in each case. Positive bars mean higher error than no change. Colors identify the network consistently across charts.\par}
+\begin{callout}\color{blue}\textbf{Neural scoring rule:} compute each currency's model RMSE / no-change RMSE, average the ratios equally, then express the difference from 1 as a percentage. +5\% means 5\% more error.\end{callout}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.160\linewidth}>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Work reviewed} & \textbf{Finding}\\[2pt]
+Policy / interactions & Dated policy additions and two stress interactions did not lower average error against their matched controls.\\[2pt]
+Clustering / features & Shared selection plus grouped Ridge improves on pooled Ridge, but not the historical mean. Longer-window gains depend on a few currencies.\\[2pt]
+Core neural models & No change leads all six full-panel comparisons. No neural design lowers average normalized error in either economy group.\\[2pt]
+\end{tabularx}\par}
+{\small\color{muted} Two different experiments: the feature screen uses three-month block forecasts from 2017 and mean absolute currency RMSE; the neural run uses monthly expanding fits from 2010 and mean currency RMSE ratios. Compare models within each experiment.\par}
+\newpage
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 02 / WHAT WAS DONE}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries What we did, step by step}\par
+{\color{muted} From the currency panel to monthly forecasts: the completed work behind the results.}\par\vspace{3pt}
+\textcolor{teal}{\large\bfseries 1.}\quad\textbf{Reused and audited the monthly dataset}\par\vspace{-3pt}Used existing FX and macro histories for 39 currencies: 16 advanced and 23 emerging/developing. Retained USD-peg and dated Argentina/China/Malaysia exclusions. Built 1-, 3- and 12-month targets within uninterrupted FX histories. No new predictor data was collected this week.\par
+\textcolor{teal}{\large\bfseries 2.}\quad\textbf{Lagged inputs and handled missing data}\par\vspace{-3pt}Used past FX changes and volatility, the REER gap, rate and inflation gaps, and the broad USD index. Applied fixed reference lags to macro inputs and a two-quarter lag to USD credit. Filled missing values from training data and kept availability flags.\par
+\textcolor{teal}{\large\bfseries 3.}\quad\textbf{Compared baselines and three network designs}\par\vspace{-3pt}Compared five baseline procedures with shared, embedding and individual networks. All networks used identical inputs, with credit on and off. Pre-2010 validation selected penalties and training epochs; neural forecasts average three preselected seeds.\par
+\textcolor{teal}{\large\bfseries 4.}\quad\textbf{Replayed each month from January 2010}\par\vspace{-3pt}At each forecast date, trained only on rows whose outcomes were already complete. Refit preprocessing and models on the expanding past, then predicted forward. Every procedure and credit mode uses matched training and scoring rows.\par
+\textcolor{teal}{\large\bfseries 5.}\quad\textbf{Scored results and checked the interpretation}\par\vspace{-3pt}Compared errors, correct directions and currency wins across six horizon/credit settings, separately for advanced and emerging/developing currencies. Added paired time-block intervals, overlap-aware Clark-West diagnostics, seed comparisons and a scoring-only Argentina omission.\par
+\vspace{6pt}\noindent
+\begin{minipage}[t]{.31\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,height=83pt,left=8pt,right=8pt]\textbf{Past training row}\par\small October 2019 origin ends January 2020\end{tcolorbox}\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,height=83pt,left=8pt,right=8pt]\textbf{Fit and forecast}\par\small January 2020 origin uses matured outcomes\end{tcolorbox}\end{minipage}\hfill\begin{minipage}[t]{.31\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,height=83pt,left=8pt,right=8pt]\textbf{Score after the fact}\par\small April 2020 outcome resolves the forecast\end{tcolorbox}\end{minipage}
+{\small\color{muted}Three-month example: the January forecast uses completed outcomes; its own April outcome is scored later.\par}
+\begin{callout}\color{blue}\textbf{What this run establishes:} a checked comparison of the original economic inputs and compact models. 51 focused checks passed. Clustering, RFE and retrospective regime labels are excluded; revised BIS histories make this a historical simulation.\end{callout}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.220\linewidth}>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Professor's follow-ups} & \textbf{Status}\\[2pt]
+Windows / noise & Nine-month primary correlations; 6/12/18-month checks. Routing and limited selector noise refits completed separately.\\[2pt]
+Exogenous policies & Reused 42 public records across 16 currencies (14 in the forecast roster). Coverage remains incomplete.\\[2pt]
+Still open & Intervention/independent-vs-Fed moves, IMF/debt and political features; real-time vintages; joint-currency neural comparison.\\[2pt]
+\end{tabularx}\par}
+\newpage
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 03 / ARCHITECTURES AND GROUPS}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries Separate networks usually perform worse}\par
+{\color{muted} Separate currency networks have the highest error among the three neural designs in 5 of 6 comparisons.}\par\vspace{3pt}
+\begin{center}\includegraphics[width=\linewidth,height=252pt,keepaspectratio]{docs/reports/assets/ta_briefing_2026-12-01_architecture_bars.png}\end{center}\vspace{-5pt}
+{\small\color{muted}Extra error vs no change. Network colors stay fixed. Hatched bars: credit off; solid bars: credit on. Same scale in every panel.\par}
+{\textbf{Shared:} one rule for all currencies. \textbf{Embedding:} a common rule plus two learned values per currency. \textbf{Individual:} a separate model per currency. All use eight tanh hidden units; forecasts average three preselected seeds.\par}
+\subhead{Neither economy group shows a neural win}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.387\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Best network, credit on} & \textbf{1 month} & \textbf{3 months} & \textbf{12 months}\\[2pt]
+Advanced (16) & +2.9\% & +4.1\% & +5.4\%\\[2pt]
+Emerging/developing (23) & +1.0\% & +1.3\% & +2.4\%\\[2pt]
+\end{tabularx}\par}
+{A small linear exception is emerging/developing elastic net at three months with credit: \textbf{0.17\% lower average error}. Its paired 95\% interval [-2.40, +2.16] percentage points crosses zero. The historical mean also has tiny short-horizon gains in this group.\par}
+\begin{callout}\color{blue}\textbf{Scope of the result:} these compact configurations did not beat no change on average. At twelve months without credit, pre-2010 validation selected only one training epoch for the individual networks. This does not rule out better neural configurations.\end{callout}
+\newpage
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 04 / USD CREDIT}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries Credit helps some models and hurts others}\par
+{\color{muted} Adding two lagged credit inputs changes the fitted procedure. The broad dollar index stays in both versions.}\par\vspace{3pt}
+{\textbf{Why test credit?} The original project brief explicitly asks for forecasts with and without dollar credit. The intended signal is global dollar financing conditions; the on/off test checks whether that information improves predictions beyond the other inputs. The main goal remains beating no change.\par}
+\begin{center}\includegraphics[width=\linewidth,height=254pt,keepaspectratio]{docs/reports/assets/ta_briefing_2026-12-01_credit_intervals_sns.png}\end{center}\vspace{-5pt}
+{\small\color{muted}Left of zero: credit helps. Right of zero: credit hurts. Lines are paired 95\% intervals from 300 resamples of 12-month calendar blocks.\par}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.252\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{12-month network} & \textbf{Error without credit} & \textbf{Error with credit} & \textbf{Change}\\[2pt]
+Shared & +7.2\% & +3.6\% & -3.6 pp\\[2pt]
+Embedding & +5.9\% & +16.1\% & +10.1 pp\\[2pt]
+Individual & +13.5\% & +10.3\% & -3.2 pp\\[2pt]
+\end{tabularx}\par}
+\begin{callout}\color{blue}\textbf{Concrete example:} the shared network falls from 7.2\% extra error to 3.6\% extra error. Credit helps that fit, but it still loses to no change and its interval crosses zero.\end{callout}
+{At twelve months, the individual-network interval lies below zero and the embedding interval lies above zero. At one and three months, every displayed interval crosses zero. There is no consistent credit benefit across architectures and horizons.\par}
+{\small\color{muted} Intervals condition on saved forecasts; they do not include the uncertainty of refitting models. Each credit mode has its own pre-2010 calibration. This is a historical simulation using revised BIS data.\par}
+{\small\color{muted} Clark-West uses calendar-aware HAC for overlapping outcomes, with a 12-month lag sensitivity. Approximate nominal references apply only to the nested AR/Taylor regressions; neural and elastic-net statistics are descriptive.\par}
+\newpage
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 05 / CLUSTERING AND POLICY SCREEN}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries Longer-window gains are concentrated}\par
+{\color{muted} Separate three-month development screen: 4,172 matched currency-month observations in three blocks from 2017 to 2026.}\par\vspace{3pt}
+\begin{center}\includegraphics[width=\linewidth,height=195pt,keepaspectratio]{docs/reports/assets/ta_briefing_2026-12-01_weekly_concentration.png}\end{center}\vspace{-5pt}
+{\small\color{muted}Change in mean currency RMSE versus the historical mean, in log-percentage-point units. Negative is better. Omitting Argentina changes scoring only; every fit retains it.\par}
+{\fontsize{9.3}{11.4}\selectfont\rowcolors{2}{white}{pale}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.389\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\rowcolor{pale}
+\textbf{Procedure} & \textbf{RMSE} & \textbf{MAE} & \textbf{Wins vs mean}\\[2pt]
+Historical mean & 4.707 & 3.514 & --\\[2pt]
+9m grouped & 4.737 & 3.552 & 5/39\\[2pt]
+18m sensitivity & 4.691 & 3.521 & 9/39\\[2pt]
+18m reselected & 4.699 & 3.530 & 12/39\\[2pt]
+18m mean blend & 4.695 & 3.525 & 12/39\\[2pt]
+\end{tabularx}\par}
+{\textbf{Primary grouping check:} shared feature selection plus grouped Ridge lowers RMSE versus pooled selection by 0.028, but its paired interval [-0.076, +0.023] crosses zero. It still trails the historical mean.\par}
+{\textbf{Longer windows:} the 18-month candidates lower average RMSE slightly, but raise MAE, improve only 9–12 of 39 currencies, and lose the RMSE advantage when Argentina's score is omitted. Do not replace the nine-month primary specification after inspecting these results.\par}
+{\small\color{muted} Routing-noise refits range from 4.734 to 4.744 RMSE. Two separate selector refits retain 8/10 features each. Stable forecast error does not establish a unique feature explanation or full-pipeline robustness.\par}
+\begin{callout}\color{blue}\textbf{Still unanswered:} grouped scalar Ridge does not test joint-currency neural forecasting. The current shared network pools weights across currency rows; it does not receive the full panel of other currencies' histories. The synchronized multi-output handoff remains untested.\end{callout}
+\newpage
+\fontsize{10.5}{13.2}\selectfont
+{\small\color{teal}\bfseries 06 / INTERPRETATION AND NEXT STEPS}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries A pooled gain can hide broad losses}\par
+{\color{muted} Three-month shared network with credit: only 5 of 39 currencies have lower error than their own no-change forecast.}\par\vspace{3pt}
+\begin{center}\includegraphics[width=\linewidth,height=132pt,keepaspectratio]{docs/reports/assets/ta_briefing_2026-12-01_currencies_sns.png}\end{center}\vspace{-5pt}
+{\small\color{muted}Teal: lower RMSE. Orange: equal or higher RMSE. Each tile is one currency.\par}
+\noindent\begin{minipage}[t]{0.49\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,arc=4pt,left=9pt,right=9pt,top=7pt,bottom=7pt,height=63pt]{\fontsize{24}{26}\selectfont\bfseries\color{orange}+2.4\%}\par\vspace{-1pt}{\small\color{muted}Mean relative error; equal currency weights}\end{tcolorbox}\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,arc=4pt,left=9pt,right=9pt,top=7pt,bottom=7pt,height=63pt]{\fontsize{24}{26}\selectfont\bfseries\color{orange}+2.9\%}\par\vspace{-1pt}{\small\color{muted}Median relative error; typical currency}\end{tcolorbox}\end{minipage}\par
+\noindent\begin{minipage}[t]{0.49\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,arc=4pt,left=9pt,right=9pt,top=7pt,bottom=7pt,height=63pt]{\fontsize{24}{26}\selectfont\bfseries\color{teal}-0.7\%}\par\vspace{-1pt}{\small\color{muted}Pooled error; all forecast rows}\end{tcolorbox}\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\begin{tcolorbox}[colback=pale,boxrule=0pt,arc=4pt,left=9pt,right=9pt,top=7pt,bottom=7pt,height=63pt]{\fontsize{24}{26}\selectfont\bfseries\color{orange}+1.7\%}\par\vspace{-1pt}{\small\color{muted}Pooled error after excluding Argentina's score}\end{tcolorbox}\end{minipage}\par
+{Pooled errors give more weight to currencies with bigger moves. The small pooled win depends on Argentina; it does not describe most currencies. Argentina remains in the primary results. This omission changes scoring only; the forecasts are unchanged.\par}
+\begin{callout}\color{blue}\textbf{Direction is a different question:} twelve-month elastic net with credit gets 60.9\% of signs right (4,424/7,260), yet has 1.8\% more average error. No change predicts zero, so it has no direction score.\end{callout}
+\subhead{Recommended next decisions}
+{\textbf{1. Keep the negative core result.} Report the tested compact models, matched samples, group exceptions and uncertainty. A random walk that wins is a valid project outcome.\par}
+{\textbf{2. Resolve the architecture question.} If clustering is meant to improve joint forecasts, predefine one synchronized all-currency versus grouped comparison. Use training-only learning curves to check the capacity and training budget first.\par}
+{\textbf{3. Fix timing and evaluation before adding features.} Complete dated policy coverage and document release availability. Previously inspected historical months are development evidence; agree genuinely new outcomes for confirmation.\par}
+\newpage
+\fontsize{10}{12.5}\selectfont
+{\small\color{teal}\bfseries 07 / REFERENCE GUIDE}\par\vspace{7pt}
+{\fontsize{24}{27}\selectfont\bfseries What the model labels mean}\par
+{\color{muted} Plain-language definitions, architecture and formulas. Each design is tested with and without USD credit.}\par\vspace{3pt}
+\subhead{Credit on / off: which information enters?}
+{\textbf{Off:} use the original economic inputs, excluding USD credit. \textbf{On:} add the log USD credit stock and its annual growth, both lagged two quarters. Other inputs and training/scoring rows stay the same; refit and calibrate each version. Off means credit information is omitted, not that credit is zero.\par}
+\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\[ \mathbf{x}^{\mathrm{on}}_{it}=\left[\mathbf{x}^{\mathrm{off}}_{it},\ \log C_{q-2},\ 100\log\!\left(\frac{C_{q-2}}{C_{q-6}}\right)\right] \]\endgroup\par
+{\small\color{muted} C is the USD credit stock; q is the quarter containing the forecast month. The second credit input compares the lagged stock with its value four quarters earlier. Brackets mean join the inputs.\par}
+\subhead{Shared network: one rule learned across currencies}
+{All currencies contribute training data to one network. It receives economic inputs without a currency ID. Identical inputs therefore produce identical predictions, regardless of the currency name.\par}
+\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\[ \widehat y^{(h)}_{it}=f_{\theta}(\mathbf{x}_{it}) \]\endgroup\par
+\subhead{Embedding network: one rule plus currency identity}
+{One common network also receives two learned numbers for each currency. This lets it treat currencies differently while learning from the whole panel. The two numbers are learned from training data, not preset economic labels.\par}
+\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\[ \widehat y^{(h)}_{it}=f_{\theta}([\mathbf{x}_{it},\mathbf e_i]),\qquad \mathbf e_i\in\mathbb R^2 \]\endgroup\par
+\subhead{Individual networks: a separate rule for each currency}
+{Each currency's network learns from that currency's own training rows. Neural weights are not shared. The networks still use the common preprocessing and training-budget rules described earlier.\par}
+\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\[ \widehat y^{(h)}_{it}=f_{\theta_i}(\mathbf{x}_{it}) \]\endgroup\par
+\subhead{Inside each network: eight hidden units}
+\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\[ \text{inputs }\mathbf z\ \longrightarrow\ 8\text{ tanh units}\ \longrightarrow\ 1\text{ linear forecast} \]\endgroup\par
+\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\[ f(\mathbf z)=b_{\mathrm{out}}+\mathbf w_{\mathrm{out}}^{\mathsf T}\tanh(W\mathbf z+\mathbf b_{\mathrm{hidden}}) \]\endgroup\par
+{\small\color{muted} i = currency; t = forecast month; h = 1, 3 or 12 months. x = economic inputs; theta = learned weights; e\_i = currency embedding. T means transpose. Formulas describe a single fit in scaled target units; forecasts are converted back and averaged across three seeds. Each horizon and credit mode has its own fitted models.\par}
+\begingroup\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\[ r_i=\frac{\mathrm{RMSE}_{i,\mathrm{model}}}{\mathrm{RMSE}_{i,\mathrm{RW}}},\quad E(\%)=100\,\overline{(r_i-1)},\quad \overline{R^2_{\mathrm{OOS}}}(\%)=100\,\overline{(1-r_i^2)} \]\endgroup\par
+{\small\color{muted} The error metric is lower-is-better; out-of-sample R-squared against no change is higher-is-better. Compute R-squared separately for each currency before averaging. Do not square the average RMSE ratio.\par}
+\end{document}

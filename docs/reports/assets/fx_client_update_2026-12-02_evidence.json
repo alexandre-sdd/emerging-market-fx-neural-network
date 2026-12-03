@@ -1,0 +1,84 @@
+{
+  "scope": "Two-page FX update; no new fitting; supplied teammate results attributed, not independently replayed",
+  "sources_sha256": {
+    "docs/reports/others/fx_results.pdf": "d18d6e4ab7bf47b47de7b1b0a884915b4d923446891caa1bff0deaff9258bef3",
+    "docs/reports/others/fx_forecasting_progress_2026-11-11 (1).pdf": "db1e008a752e1354411ea36dde63ff43fa29ca5e0878ac5e3d633a6f8f9313e4",
+    "docs/reports/others/FX_politics_synthesis.html": "7e7b5b6d597f242d57271b3630c737388fb971a14da356e4180120845bafdd23",
+    "docs/reports/others/fx_clustering_results_2026-11-17.pdf": "f6d9d727f6d884ea0d6cd92d759b9a7c687e80554c1fd5fa897792e642f7cc1c",
+    "docs/reports/assets/client_update_2026-12-02_inputs.json": "da9a463f00ff7ce211773d83f2d918d8717ca7200458dc7edccd5c37a218e1ff",
+    "docs/reports/assets/fx_client_update_2026-12-02_split_check.json": "dbfb842e035b273321f0bd2aae3bd644bbd2944ef1ca08569fa0798eda1e9e09",
+    "reports/forecasting/neural_project_2026-12-01/manifest.json": "9bba4d7553735aae9fb31ae17f5c68109dafd22573ecfbd59ec71e37f469a4cb",
+    "reports/forecasting/deep_neural_2026-12-01/manifest.json": "52341fe0a90e6570e6ab6fc7a2d61bd787008e8673504efcb334284d3c92a005"
+  },
+  "checks": {
+    "pdf_pages": 2,
+    "country_scores_verified": 88,
+    "country_list_rows": 11,
+    "unique_currencies_in_table": 10,
+    "source_qualifying_currencies": [
+      "AUD",
+      "BAM",
+      "CNY",
+      "JPY",
+      "KRW",
+      "MKD",
+      "NZD",
+      "RON",
+      "RSD"
+    ],
+    "qualifying_neural_currencies_verified": 9,
+    "all_18_deeper_means_above_rw_and_elastic_net": true,
+    "individual_improves_original_and_wide_in_all_six": true,
+    "latex_overfull_warnings": 0,
+    "neutral_text_and_metadata": true,
+    "last_update_now_present": true,
+    "editorial_milestone_removed": true,
+    "meeting_followups_present": true,
+    "credit_policy_distinction_present": true,
+    "original_chart_pixels_unchanged": true,
+    "visible_reference_block_removed": true,
+    "html_policy_values_extracted": 5,
+    "matched_credit_cells_verified": 9,
+    "network_definition_footnote_present": true,
+    "earlier_fed_check_explained": true
+  },
+  "embedded_chart": {
+    "source": "docs/reports/others/fx_results.pdf",
+    "page": 2,
+    "panel": "upper: feature at the start month",
+    "xobject": "/FormXob.41e037bfced46f232876c8aa6dfc10ee",
+    "pixels": [
+      2440,
+      460
+    ],
+    "method": "Original embedded PNG extracted without resampling or redrawing"
+  },
+  "monetary_visual": {
+    "policy_metric": "R2 point change versus policy-study reference; four 2010\u20132026 results and one 2004\u20132009 Fed check",
+    "credit_metric": "100*(mean RMSE ratio without credit minus with credit); selected deeper procedures, not causal effect"
+  },
+  "typography": {
+    "text_family": "Helvetica / Nimbus Sans",
+    "math_style": "Sans serif with scalable math symbols",
+    "sizes_pt": {
+      "titles": 22,
+      "section_headings": 12,
+      "body": 10,
+      "tables": 9,
+      "captions": 8.5,
+      "footnotes_and_footer": 8
+    },
+    "font_substitution_warnings": 0,
+    "missing_glyph_warnings": 0,
+    "original_chart_preserved": true
+  },
+  "outputs_sha256": {
+    "output/pdf/fx_client_update_2026-12-02.pdf": "48e2d136349ec69b083ef727f0cbd9ac88931af4d9afa7b416452cad52b54b94",
+    "docs/reports/client_update_2026-12-02.tex": "553c474393785796414a8909f3241369292ba3453f08dd26f56c301c39b63391",
+    "docs/reports/assets/fx_client_update_2026-12-02_original_start_month.png": "c2bc847f1fec46cea5df6ba60da3a63b04a327860223d1b4ebe7d81dc2361b57",
+    "docs/reports/assets/fx_client_update_2026-12-02_monetary_visuals.png": "0d87428bd8057b0fa1c52972a4aebfece4193756bf49ef086870c7d1c76378e5",
+    "docs/reports/assets/fx_client_update_2026-12-02_policy_numbers.csv": "5f30dfface0d5e7daefb766c4ef5e35d4d54a6ff9b20b6b64d3ff58b9c8f4ca7",
+    "docs/reports/assets/fx_client_update_2026-12-02_credit_numbers.csv": "1f4df38ca5565e6d189ebcaac963139824d32c987dc35a2ee86eb3daf655d578"
+  },
+  "builder_sha256": "52f980e7bd4bb7fa3ffc399bc44cf695391e450e9e57e523ea77be5e72d174c2"
+}

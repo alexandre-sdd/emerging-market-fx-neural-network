@@ -1,0 +1,270 @@
+{
+  "date": "2026-11-17",
+  "manifest_sha256": "6a65ff9044b120baaf039517235bdb5c1d42b53d7d7e0359e636a0da6bc6d635",
+  "report_sha256": {
+    "markdown": "a69a2e64c68fe1b938ede5e4cca48ecfab8d62699fcf4095de91ae45b8d117a6",
+    "pdf": "a9d813eb6f70b05ee56a6d7f8fa48c0095decb39e7e2f9839920f8660ee07026"
+  },
+  "checks": {
+    "source_and_implementation_hashes": true,
+    "output_hashes": 24,
+    "models": 12,
+    "matched_evaluation_cells_per_model": 4172,
+    "folds": 3,
+    "currencies": 39,
+    "targets_mature_by_each_fit": true,
+    "suite_passed": 142,
+    "pdf_pages": 2,
+    "chf_episodes_reconciled_with_monthly_data": true,
+    "visual_validation": "passed; page one and final simplified page two rendered and inspected",
+    "figures": 3,
+    "figure_formats": [
+      "PNG",
+      "SVG"
+    ],
+    "links_resolve": true,
+    "original_experiment_outputs_unchanged": true,
+    "personal_names_removed_from_report": true,
+    "supporting_figures": 1,
+    "page_two_structure": "one four-bar comparison, selection findings, next step"
+  },
+  "test_evidence_sha256": "a5cc815350ae2fbce0dae2b967c6621f70b3e2f1bbf9fd65b8e641ed7a69415d",
+  "updated_at_utc": "2026-11-17T20:01:59.498576+00:00",
+  "report_focus": "Policy data and clustering interpretation, connected to the feature-selection method",
+  "builder_sha256": "c9887890c83c2971714edb3bd56c2b7d1818711ba5207f3ab4a839709042b8a9",
+  "source_sha256": {
+    "reports/forecasting/nicole_adapted_2026-11-17/manifest.json": "6a65ff9044b120baaf039517235bdb5c1d42b53d7d7e0359e636a0da6bc6d635",
+    "reports/forecasting/nicole_adapted_2026-11-17/aggregate_summary.csv": "f972f167a512db1807107d411d265e8a28208fc74bb74dfb6bc50ef529d60ca0",
+    "reports/forecasting/nicole_adapted_2026-11-17/fold_summary.csv": "aa41050d0d88466c18c2ddc5dfd98a933d24c5a6953b1422687598f1b6d1083f",
+    "reports/forecasting/nicole_adapted_2026-11-17/selected_features.csv": "95a7380727864607b303f52073f7039196e9fd8ccf89bfbba0710e17d5746c8d",
+    "reports/forecasting/nicole_adapted_2026-11-17/noise_aggregate.csv": "2eb19854fd57f52704491ed33203115631c1b8b1c177570220244e9470aca19c",
+    "reports/forecasting/nicole_adapted_2026-11-17/paired_block_intervals.csv": "eeb21007391b5d03ee8631960e0b4ca87cbc42e091625881b4c8425826343f83",
+    "reports/forecasting/nicole_adapted_2026-11-17/currency_metrics.csv": "c25713e5fbf4c1c616d5b99542b5488dfdffe496cc6e820b74ca431b74f422e0",
+    "config/currency_policy_events.json": "07dfe59706550e43d58bfa67f583d863a48d6b1471e7b5e703b659134b3674fe",
+    "config/currency_arrangement_events.json": "dbdddbf22511844a098a7d005b4a460eb73ea11549ddb8de62614d22abbe2f52",
+    "config/forecast_dataset_v2.json": "8943289684159cbdbb4e2f891203b9c19535b9a73a32a5b3df356193bfc2b7c5",
+    "config/forecast_dataset.json": "6c8c1d6f8d89420af9a1f1a2e342ed62ce94d870c4cdf3a1580fdeec5aec36af",
+    "data/processed/forecast_dataset_v2/currency_policy_audit.csv": "0540ed6e9d87dd39f2159961d681549be31e163107511112cd2e5e4c28f87817",
+    "data/processed/forecast_dataset_v2/manifest.json": "4c31c1f0d7849468d8bf89f365e80a46033305907e608bb8aa2680edd753c369",
+    "reports/clustering/context/chf_eur/monthly.csv": "9125447d6b549e4ac716fe5bc2e05f35c3c6704fb478b8497bbb7260d08c2e5b",
+    "docs/reports/assets/weekly_progress_2026-11-16_evidence.json": "e7e74475aeef8591e66ab41e17eedb6cacf6da89764fa3937b4d31d7fbc917ab",
+    "config/feature_study_inventory.json": "22d0bc59087533c7a4f9cd3d5144cec2b7af6bf00dcf18e5e1986cdb1b2b6057",
+    "reports/clustering/context/research_sources/nicole_fx_cleaned_1fc382b.ipynb": "49da1de3b684ce804b4ae09968a6fe95c1359f5107adc6f16d3c198d3dab0c24"
+  },
+  "figures_sha256": {
+    "two_page_results_2026-11-17_forecast_rmse.png": "296fbd30889f6ed08ed67a1ffff3ae88cda2238b0f024be5c6bc3f7ab9eabb23",
+    "two_page_results_2026-11-17_chf_eur.png": "53ad3a4156cd02951c28643cc1c3defe3b4544bb7aa12ba34c3456168d0db8dd",
+    "two_page_results_2026-11-17_policy_coverage.png": "fa745fa588dbe1012dc6ea2bef4d0fe73419037c977942c2ef0f4938bf958cd4",
+    "two_page_results_2026-11-17_uncertainty.png": "acc34f39ea783a9fae123e0423c1d37ae980ef45076802a9efbb5f22d859b1ce",
+    "two_page_results_2026-11-17_forecast_rmse.svg": "eab665362882c67be032055dc4fb2aa3ce0d90aa1991fc5089d1cdce190a6450",
+    "two_page_results_2026-11-17_uncertainty.svg": "9484d643107f85db0632abba500f2c8dee03192f446bca8df249f10727dd18c9",
+    "two_page_results_2026-11-17_policy_coverage.svg": "dda071bffaf15b9cc254a510870261ddc60588afca033d4a6961017d6867cad7",
+    "two_page_results_2026-11-17_chf_eur.svg": "18f417b8e185c7ec4c56a85bdc11948009cc5b135b0cafe41c04c42b2542b355"
+  },
+  "visual_data": {
+    "policy_coverage": {
+      "CHF": {
+        "Floor": 1,
+        "Peg/board\nor EUR link": 0,
+        "Basket/\nband": 0,
+        "Float/\ncrawl": 0
+      },
+      "CZK": {
+        "Floor": 2,
+        "Peg/board\nor EUR link": 0,
+        "Basket/\nband": 0,
+        "Float/\ncrawl": 2
+      },
+      "DKK": {
+        "Floor": 0,
+        "Peg/board\nor EUR link": 2,
+        "Basket/\nband": 1,
+        "Float/\ncrawl": 0
+      },
+      "BAM": {
+        "Floor": 0,
+        "Peg/board\nor EUR link": 2,
+        "Basket/\nband": 0,
+        "Float/\ncrawl": 0
+      },
+      "MAD": {
+        "Floor": 0,
+        "Peg/board\nor EUR link": 0,
+        "Basket/\nband": 2,
+        "Float/\ncrawl": 0
+      },
+      "SGD": {
+        "Floor": 0,
+        "Peg/board\nor EUR link": 0,
+        "Basket/\nband": 2,
+        "Float/\ncrawl": 0
+      },
+      "HUF": {
+        "Floor": 0,
+        "Peg/board\nor EUR link": 2,
+        "Basket/\nband": 0,
+        "Float/\ncrawl": 2
+      },
+      "MYR": {
+        "Floor": 0,
+        "Peg/board\nor EUR link": 2,
+        "Basket/\nband": 1,
+        "Float/\ncrawl": 2
+      }
+    },
+    "chf_episode_means": [
+      {
+        "episode": "Floor: all nine return months after introduction month",
+        "start": "2012-06",
+        "end": "2014-12",
+        "return_view": "raw",
+        "endpoints": 31,
+        "mean": 0.9445593365,
+        "min": 0.8608541158,
+        "max": 0.9954841907
+      },
+      {
+        "episode": "Nine-month windows containing January 2015",
+        "start": "2015-01",
+        "end": "2015-09",
+        "return_view": "raw",
+        "endpoints": 9,
+        "mean": -0.1109287253,
+        "min": -0.3765163953,
+        "max": 0.078722676
+      },
+      {
+        "episode": "Counterexample: 2021, floor absent",
+        "start": "2021-01",
+        "end": "2021-12",
+        "return_view": "raw",
+        "endpoints": 12,
+        "mean": 0.9262347571,
+        "min": 0.9064680679,
+        "max": 0.9475751301
+      }
+    ],
+    "fixed_ten_all_shared": true,
+    "fixed_ten_inputs": [
+      "china_imports_ewm2",
+      "us_imports_ewm2",
+      "german_exports_ewm2",
+      "china_stocks_ewm2",
+      "em_stocks_ewm2",
+      "us10y_ewm2",
+      "mpu",
+      "china_cpi",
+      "sp500_ewm2",
+      "gold_ewm2"
+    ],
+    "rmse_all_models": [
+      {
+        "model": "A_baseline",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.81538002773746,
+        "mae": 3.6545276308779315
+      },
+      {
+        "model": "B_correlations",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.772738190125408,
+        "mae": 3.6120108674959694
+      },
+      {
+        "model": "C_policy_changes",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.809396776813857,
+        "mae": 3.6504143565644833
+      },
+      {
+        "model": "D_corr_policy",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.763961757790019,
+        "mae": 3.606731932726591
+      },
+      {
+        "model": "E_neer",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.815788486661759,
+        "mae": 3.6539750951542542
+      },
+      {
+        "model": "F_all43",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.783309088348858,
+        "mae": 3.6202568845910807
+      },
+      {
+        "model": "G_rfe10",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.765113544242169,
+        "mae": 3.6019360695163116
+      },
+      {
+        "model": "H_cluster_all43",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.78319797345024,
+        "mae": 3.6034350376159248
+      },
+      {
+        "model": "I_cluster_rfe10",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.7586835364338596,
+        "mae": 3.5689792431360443
+      },
+      {
+        "model": "currency_mean",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.707375467749084,
+        "mae": 3.5137828177940595
+      },
+      {
+        "model": "own_fx_ridge",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.759971129013231,
+        "mae": 3.5561770073664545
+      },
+      {
+        "model": "zero_change",
+        "observations": 4172,
+        "currencies": 39,
+        "rmse": 4.784046428881848,
+        "mae": 3.6132912658278555
+      }
+    ],
+    "cluster_rfe_vs_baseline": {
+      "model": "I_cluster_rfe10",
+      "reference": "A_baseline",
+      "rmse_difference": -0.05669649130359922,
+      "paired_block_low": -0.10701564625120737,
+      "paired_block_high": 0.03727852962182347
+    },
+    "noise_mean_rmse_increase_percent_at_10pct": {
+      "A_baseline": 0.024750061615375074,
+      "F_all43": 0.0941839021993296,
+      "G_rfe10": 0.09406765520671989
+    },
+    "latest_fold_currencies_beating_zero": 6,
+    "consistent_pooled_selections": [
+      "corr_cny",
+      "fx_change_12m",
+      "rate_diff",
+      "usd_credit_log_stock",
+      "usd_credit_yoy",
+      "usd_neer_change",
+      "volatility_12m"
+    ],
+    "announcement_fields_in_refit_selections": 0
+  }
+}

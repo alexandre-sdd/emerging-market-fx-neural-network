@@ -1,0 +1,84 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.62in,top=0.52in,bottom=0.58in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,tabularx,array,amsmath,tcolorbox,fancyhdr,hyperref,enumitem}
+\usepackage[T1]{sansmath}\sansmath
+\SetSymbolFont{largesymbols}{sans}{OMX}{lmex}{m}{n}
+\definecolor{ink}{HTML}{193747}\definecolor{teal}{HTML}{087F7A}\definecolor{muted}{HTML}{4C616F}\definecolor{pale}{HTML}{EBF3F5}
+\definecolor{good}{HTML}{D6EEDC}\definecolor{blue}{HTML}{245B91}\definecolor{orange}{HTML}{A94B22}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\color{muted}Group COST 2 | FX forecasting | 2 December 2026}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage\ / 2}
+\hypersetup{pdftitle={FX forecasting: December update},pdfauthor={Group COST 2},colorlinks=true,urlcolor=teal}
+\newcommand{\eyebrow}[1]{{\small\bfseries\color{teal}#1}\par\vspace{3pt}}
+\newcommand{\titleline}[1]{{\fontsize{22}{25}\selectfont\bfseries #1}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\fontsize{12}{14}\selectfont\bfseries #1}\par\vspace{-1pt}}
+\newcommand{\smallnote}[1]{\par{\fontsize{8.5}{10.5}\selectfont\color{muted}#1\par}}
+\setlength{\skip\footins}{6pt}
+\newtcolorbox{takeaway}{colback=pale,colframe=pale,boxrule=0pt,sharp corners,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=5pt,after skip=5pt}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.1}
+\begin{document}\fontsize{10}{12.1}\selectfont\raggedright
+\eyebrow{FX FORECASTING / UPDATE SINCE 10 NOVEMBER}
+\titleline{Since November: local neural gains}
+\smallnote{\textbf{Data reminder:} 39 currencies; 15,288 monthly panel rows (January 1994--August 2026, before filtering). \textbf{Cluster study:} 38 candidates, 15 selected inputs; eight rolling windows (2000--2019 to 2007--2026), chronological 80/10/10 training/validation/test with three-month gaps. \textbf{Core networks:} 12/14 input channels without/with credit (+2 for embeddings); calibration training through 2007, validation in 2008--2009, expanding test from January 2010 (1m calibration: 2,772 training / 851 validation rows).}
+\textbf{Nine currencies} have a neural model with validation and test $R^2>0.03$ against the training-average forecast. A broad forecasting advantage remains unproven.
+\sub{What changed since the last update?}
+{\fontsize{9}{11}\selectfont\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{.12\linewidth} >{\raggedright\arraybackslash}p{.34\linewidth} >{\raggedright\arraybackslash}X@{}}
+ & \textbf{Last update} & \textbf{Now}\\[3pt]\hline
+Models & Pooled/grouped Ridge with fixed global lists; initial neural runs generalized poorly. & Cluster-specific inputs, early-stopped 8-unit and 16--8--4 networks; XGBoost tested.\\[4pt]
+Evidence & Average Ridge test scores were negative; no broad forecasting gain. & Nine selected currencies meet the neural threshold; full-panel improvement remains unproven.\\[4pt]
+Follow-ups & Further neural comparisons were proposed. & Separate and deeper networks tested; their equal-currency averages still exceed no change.\\
+\end{tabularx}}
+\smallnote{Different experiments: this comparison describes research progress, not a matched before-and-after performance gain.}
+\sub{Cluster-based results: where the gains appear}
+The three-month study models three groups separately; inputs are selected on the first training period. Scores below are medians across the eight overlapping windows.
+\par\vspace{3pt}\textbf{Reported country subset: validation and test $R^2$}\par
+{\fontsize{9}{11}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}*{8}{>{\centering\arraybackslash}X}@{}}
+\rowcolor{pale} & \multicolumn{2}{c}{\textbf{Ridge}} & \multicolumn{2}{c}{\textbf{NN: 8}} & \multicolumn{2}{c}{\textbf{NN: 16--8--4}} & \multicolumn{2}{c}{\textbf{XGBoost}}\\
+\rowcolor{pale}\textbf{Currency} & Val & Test & Val & Test & Val & Test & Val & Test\\[2pt]\hline
+\rowcolor{pale}\multicolumn{9}{l}{\textbf{Group 0 (3 shown / 14 currencies)}}\\
+Australia (AUD) & +0.031 & -0.014 & \cellcolor{good}+0.062 & \cellcolor{good}+0.042 & +0.002 & +0.026 & +0.013 & +0.024\\
+South Korea (KRW) & \cellcolor{good}+0.211 & \cellcolor{good}+0.138 & \cellcolor{good}+0.064 & \cellcolor{good}+0.033 & -0.026 & +0.080 & -0.017 & +0.027\\
+New Zealand (NZD) & +0.074 & +0.022 & \cellcolor{good}+0.072 & \cellcolor{good}+0.060 & -0.004 & +0.040 & +0.014 & +0.026\\
+\rowcolor{pale}\multicolumn{9}{l}{\textbf{Group 1 (5 shown / 14 currencies)}}\\
+Bosnia-Herz. (BAM) & -0.126 & -0.085 & +0.014 & -0.002 & \cellcolor{good}+0.031 & \cellcolor{good}+0.040 & +0.013 & -0.006\\
+Euro area (EUR)$^\dagger$ & -0.103 & -0.080 & +0.021 & -0.002 & \cellcolor{good}+0.026 & \cellcolor{good}+0.037 & +0.006 & -0.007\\
+N. Macedonia (MKD) & -0.119 & -0.065 & +0.014 & -0.001 & \cellcolor{good}+0.037 & \cellcolor{good}+0.042 & +0.012 & -0.006\\
+Romania (RON*) & -0.138 & -0.223 & -0.023 & -0.047 & \cellcolor{good}+0.031 & \cellcolor{good}+0.045 & +0.004 & +0.000\\
+Serbia (RSD*) & -0.096 & -0.179 & +0.108 & -0.005 & \cellcolor{good}+0.033 & \cellcolor{good}+0.033 & +0.113 & +0.028\\
+\rowcolor{pale}\multicolumn{9}{l}{\textbf{Group 2 / RFECV list (2 shown / 11 currencies)}}\\
+China (CNY) & +0.125 & -0.048 & +0.025 & -0.004 & \cellcolor{good}+0.098 & \cellcolor{good}+0.058 & \cellcolor{good}+0.040 & \cellcolor{good}+0.034\\
+Japan (JPY) & +0.162 & +0.003 & +0.009 & +0.019 & \cellcolor{good}+0.051 & \cellcolor{good}+0.041 & +0.027 & +0.031\\
+\rowcolor{pale}\multicolumn{9}{l}{\textbf{Group 2 / alternative table list (Japan repeated)}}\\
+Japan (JPY) & -0.109 & -0.039 & -0.088 & -0.081 & +0.011 & +0.048 & \cellcolor{good}+0.034 & \cellcolor{good}+0.036\\
+\end{tabularx}\par}
+\smallnote{Scores are decimal $R^2$ relative to the training-average forecast. \textbf{Green = qualifying models: validation AND test $R^2>0.03$ (3\%), not merely positive scores.} $\dagger$ EUR's deeper network is the highlighted exception (0.026 / 0.037). Countries were selected using both outcomes; Japan appears under two feature lists. * High-inflation currency. Early-stopped networks; medians are not confidence bounds.}
+\textbf{Reading the result.} The 8-unit network leads the reported neural models for AUD/NZD; deeper networks show gains for several European currencies and CNY/JPY. Ridge remains stronger for KRW; no model dominates this selected screen.
+\begin{takeaway}\textbf{Benchmark matters.} Here, $R^2=3\%$ means 3\% lower \emph{squared error} than the training-average FX forecast. It does not establish improvement over a no-change forecast, and is not 3\% lower RMSE.\end{takeaway}
+\textbf{Separate all-currency check.} Deeper individual networks improve on original and wider controls in all six horizon/credit settings. Yet \textbf{none of the 18 deeper-model averages beats no change or pooled elastic net} on mean currency-relative RMSE.
+\smallnote{Each currency counts equally. No change equals the driftless random walk. Three-seed ensembles; pre-2010 selection. Revised histories and inspected evaluation months make these development results. Full-panel cluster performance and complete grouping/preprocessing timing remain unverified.}
+\newpage
+\eyebrow{FX FORECASTING / INPUTS, BENCHMARKS AND NEXT TEST}
+\titleline{From feature patterns to forecast tests}
+\sub{Which features move with unusual FX moves?}
+The start-month chart compares feature anomalies in normal versus unusual three-month FX periods, using January 2000--September 2015 training data. Emerging-market equities: 4\% versus 20\%; Shanghai equities: 6\% versus 19\%.
+\includegraphics[width=\linewidth]{docs/reports/assets/fx_client_update_2026-12-02_original_start_month.png}\par
+\smallnote{Training-only anomaly frequencies: 15 features selected from 64 candidates. This association does not establish publication-time availability, causality or out-of-sample forecasting skill.}
+\sub{US policy and dollar credit: different predictive tests}
+\textbf{What credit means:} BIS US-dollar borrowing by non-bank borrowers outside the US. We add \textbf{two inputs: log credit outstanding and annual log growth}, both lagged two quarters and shared across currencies. \textbf{Why test it:} the brief asks whether global dollar-financing conditions help predict FX changes. Fed features measure policy. Higher values indicate improvement in each panel; their units differ.
+\includegraphics[width=\linewidth]{docs/reports/assets/fx_client_update_2026-12-02_monetary_visuals.png}\par
+\smallnote{\textbf{Policy:} $R^2$-point change versus the study's reference model (34 currencies, 3m). First four bars: 2010--2026. The hatched bar tests adding the same Fed/Taylor-gap feature in 2004--2009, a period not previously used for evaluation. \textbf{Credit:} selected deeper models\footnote{\textbf{Shared:} one network learns from currencies together. \textbf{Embedding:} that shared network also receives two learned values identifying each currency. \textbf{Individual:} each currency has its own network weights.}, $100(\mathrm{ratio}_{\mathrm{without}}-\mathrm{ratio}_{\mathrm{with}})$, where ratio is mean currency model/RW RMSE. Blue means less error with credit; orange means more. Credit covers 39 currencies from January 2010; last origins: July 2026 (1m), May 2026 (3m), August 2025 (12m). Depth/stopping selected separately before 2010: a procedure comparison, not a causal effect.}
+\textbf{Decision:} the Fed gain reverses in the earlier-period check, so the extension is closed. Credit effects are mixed; a positive credit cell does not imply beating no change.
+\sub{Next steps}
+\begin{itemize}[leftmargin=12pt,itemsep=2pt,topsep=2pt,parsep=0pt]
+\item \textbf{Training:} run more random seeds; test batch size 32 and learning rate 0.001 for the cluster models, using the existing validation set without an extra 15\% holdout.
+\item \textbf{Data clarity:} record start dates, feature counts and training/validation/test sizes for each workstream.
+\item \textbf{Presentation:} prepare loss curves for around five illustrative currencies and retain full-country results in an appendix.
+\end{itemize}
+\textbf{Conclusion:} local neural gains are promising; a broad forecasting advantage remains unproven.
+\end{document}

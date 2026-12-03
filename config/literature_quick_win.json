@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "specified_on": "2026-11-30",
+  "purpose": "Isolate dated-policy value and test two country-by-global interactions motivated by the client's starting literature; exploratory adaptation, not paper replication",
+  "input_bundle": "reports/forecasting/nicole_adapted_2026-11-17",
+  "horizon": 3,
+  "folds": [
+    {"fold": 1, "initial_fit_end": "2013-12", "refit_end": "2016-12", "evaluation_end": "2019-12"},
+    {"fold": 2, "initial_fit_end": "2016-12", "refit_end": "2019-12", "evaluation_end": "2022-12"},
+    {"fold": 3, "initial_fit_end": "2019-12", "refit_end": "2022-12", "evaluation_end": "2026-08"}
+  ],
+  "ridge_mean_loss_penalties": [0.001, 0.01, 0.1, 1.0],
+  "elastic_net_alpha": [0.001, 0.01, 0.1, 1.0],
+  "elastic_net_l1_ratio": [0.25, 0.5, 0.75],
+  "elastic_net_max_iter": 20000,
+  "elastic_net_tol": 0.000001,
+  "global_stress": {
+    "name": "global_fx_stress_proxy",
+    "definition": "Cross-currency median absolute current-month 100*log FX change among observed, sample-eligible returns",
+    "minimum_observed_currencies": 20,
+    "paper_difference": "Monthly cross-sectional proxy; not the paper's average daily absolute returns or fitted AR(1) innovation"
+  },
+  "interaction_pairs": [["rate_diff", "global_fx_stress_proxy"], ["inflation_diff", "global_fx_stress_proxy"]],
+  "model_comparisons": [
+    "Ridge original 10", "Ridge + 3 correlations", "Ridge + dated policy fields", "Ridge + correlations and dated policy fields",
+    "Ridge + stress main effect", "Ridge + stress and 2 interactions",
+    "Elastic net + stress main effect", "Elastic net + stress and 2 interactions", "zero change", "currency training mean"
+  ],
+  "selection_rule": "Select each penalty on preceding tuning-period mean per-currency RMSE; choose development model from folds 1-2 before scoring fold 3",
+  "uncertainty": {"seed": 42, "reps": 500, "block_months": 6},
+  "literature": {
+    "Filippou_Rapach_Taylor_Zhou_2021": "https://www.wu.ac.at/fileadmin/wu/d/ri/isk/VSFX_2021/Papers/Rapach_SmartCarry_07-02-2021.pdf",
+    "Cheung_Chinn_GarciaPascual_Zhang_2019": "https://doi.org/10.1016/j.jimonfin.2018.03.010",
+    "Clark_West_2007": "https://doi.org/10.1016/j.jeconom.2006.05.023"
+  },
+  "limitations": [
+    "Uses previously inspected historical periods, not a new holdout",
+    "Existing revised BIS snapshot through August 2026, not new real-time vintages",
+    "Policy ledger incomplete; original peg exclusions retained",
+    "Not a reconstruction of the paper's 70 predictors, daily global measures, one-month horizon, intercept constraint, ERIC tuning or monthly recursive refits",
+    "No automatic Clark-West p-values for tuned penalized panel forecasts; conditional time-block intervals only",
+    "No carry-trade profitability claim without investable funding rates, forwards and transaction costs"
+  ]
+}

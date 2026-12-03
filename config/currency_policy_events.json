@@ -1,0 +1,622 @@
+{
+  "schema_version": 2,
+  "verified_on": "2026-11-16",
+  "scope": "Selected public policy statements across the BIS roster, paired with separate comprehensive IRR descriptive histories; not an exhaustive announcement chronology",
+  "date_convention": "public_date is the documented announcement date or conservative verified public-information date; document dates and evidence-page dates are separate",
+  "status": "Explicit last-public-assertion updates; IRR classifications remain descriptive only",
+  "events": [
+    {
+      "id": "cny_2005_reform",
+      "currency": "CNY",
+      "event_type": "managed_float_basket_reference_announced",
+      "document_date": "2005-07-21",
+      "public_date": "2005-07-21",
+      "effective_date": "2005-07-21",
+      "reference": "basket_reference_with_USD_daily_band",
+      "usd_daily_band_percent_each_side": 0.3,
+      "cny_per_usd_central_parity": 8.11,
+      "evidence_type": "dated_original_PBC_announcement_in_migrated_archive",
+      "source_urls": [
+        "https://wuhan.pbc.gov.cn/en/3688110/3688181/2025112115012569750/index.html"
+      ],
+      "notes": "Announcement explicitly dates the parity adjustment at 19:00 on 21 July 2005. Basket weights are not supplied; existing retrospective sample masks remain separate."
+    },
+    {
+      "id": "cny_2007_band",
+      "currency": "CNY",
+      "event_type": "USD_daily_band_widened",
+      "document_date": "2007-05-18",
+      "public_date": "2007-05-18",
+      "effective_date": "2007-05-21",
+      "reference": "USD_daily_central_parity",
+      "usd_daily_band_percent_each_side": 0.5,
+      "evidence_type": "PBC_public_announcement_date_confirmed_in_official_reproduced_chronology",
+      "source_urls": [
+        "https://gxt.hunan.gov.cn/xxgk_71033/gzdt/gzdt_3/200708/t20070810_2849466.html"
+      ],
+      "notes": "The chronology page is dated August 2007 and explicitly records the 18 May release and 21 May effect."
+    },
+    {
+      "id": "cny_2010_flexibility",
+      "currency": "CNY",
+      "event_type": "further_flexibility_reform_announced",
+      "document_date": "2010-06-19",
+      "public_date": "2010-06-19",
+      "effective_date": "2010-06-19",
+      "reference": "basket_reference_with_existing_USD_daily_band",
+      "evidence_type": "PBC_announcement_and_official_analysis_identifying_announcement_date",
+      "source_urls": [
+        "https://www.pbc.gov.cn/english/130721/2025080815063481973/index.html",
+        "https://nanjing.pbc.gov.cn/eportal/fileDir/publish/bangongting/1283398136725/_fileupload/15A75A4E.pdf"
+      ],
+      "notes": "Effective date denotes the policy decision; the official analysis discusses market trading from 21 June. The announcement explicitly retains the existing bands."
+    },
+    {
+      "id": "cny_2012_band",
+      "currency": "CNY",
+      "event_type": "USD_daily_band_widened",
+      "document_date": "2012-04-12",
+      "public_date": "2012-04-14",
+      "effective_date": "2012-04-16",
+      "reference": "USD_daily_central_parity",
+      "usd_daily_band_percent_each_side": 1.0,
+      "evidence_type": "original_announcement_text_and_contemporary_public_reproduction",
+      "source_urls": [
+        "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=47620",
+        "https://jingji.cntv.cn/20120414/108567.shtml"
+      ],
+      "notes": "The legal text is signed 12 April; use the verified 14 April public report as the conservative availability convention."
+    },
+    {
+      "id": "cny_2014_band",
+      "currency": "CNY",
+      "event_type": "USD_daily_band_widened",
+      "document_date": "2014-03-14",
+      "public_date": "2014-03-15",
+      "effective_date": "2014-03-17",
+      "reference": "USD_daily_central_parity",
+      "usd_daily_band_percent_each_side": 2.0,
+      "evidence_type": "official_announcement_chronology_and_contemporary_copy_of_original_text",
+      "source_urls": [
+        "https://www.ndrc.gov.cn/fggz/tzgg/byggdt/201403/t20140319_1022059.html",
+        "https://www.mizuhobank.co.jp/corporate/world/info/cndb/express/pdf/R419-0319-XF-0105.pdf"
+      ],
+      "notes": "The signed text is dated 14 March; the official chronology identifies the public announcement on 15 March."
+    },
+    {
+      "id": "cny_2015_parity",
+      "currency": "CNY",
+      "event_type": "central_parity_quotation_reformed",
+      "document_date": null,
+      "public_date": "2015-08-11",
+      "conservative_surviving_page_date": "2015-08-12",
+      "effective_date": "2015-08-11",
+      "reference": "previous_close_supply_demand_major_currency_movements",
+      "evidence_type": "PBC_statement_reproduced_by_government_and_IMF_citation_of_dated_original",
+      "source_urls": [
+        "https://www.gdjr.gov.cn/gdjr/jrzx/jryw/content/mpost_1844.html",
+        "https://www.elibrary.imf.org/abstract/journals/001/2019/050/article-A001-en.xml"
+      ],
+      "notes": "The original English URL cited by the IMF now returns 404. Preserve the surviving government page date; both dates lie within the same monthly origin."
+    },
+    {
+      "id": "dkk_1998_erm2_parameters",
+      "currency": "DKK",
+      "event_type": "ERM_II_parameters_announced",
+      "document_date": "1998-12-31",
+      "public_date": "1998-12-31",
+      "effective_date": "1999-01-01",
+      "reference": "EUR",
+      "arrangement": "ERM_II_symmetric_band",
+      "central_dkk_per_eur": 7.46038,
+      "band_percent_each_side": 2.25,
+      "lower_dkk_per_eur": 7.29252,
+      "upper_dkk_per_eur": 7.62824,
+      "evidence_type": "contemporary_ECB_parameter_announcement",
+      "source_urls": [
+        "https://www.ecb.europa.eu/press/pr/date/1998/html/pr981231_3.en.html",
+        "https://www.nationalbanken.dk/en/news-and-knowledge/publications-and-speeches/archive-publications/1999/denmarks-participation-in-erm-ii"
+      ],
+      "notes": "Participation had already been agreed in September 1998; 31 December is the public date of these exact parameters, not necessarily new information about participation."
+    },
+    {
+      "id": "myr_2005_managed_float",
+      "currency": "MYR",
+      "event_type": "managed_float_announced",
+      "document_date": "2005-07-21",
+      "public_date": "2005-07-21",
+      "effective_date": "2005-07-21",
+      "reference": "monitored_currency_basket",
+      "evidence_type": "contemporary_central_bank_announcement",
+      "source_urls": [
+        "https://www.bnm.gov.my/-/malaysia-adopts-a-managed-float-for-the-ringgit-exchange-rate"
+      ],
+      "notes": "The announcement states immediate effect; it does not supply fixed basket weights."
+    },
+    {
+      "id": "chf_2011_eur_floor",
+      "currency": "CHF",
+      "event_type": "EUR_floor_introduced",
+      "document_date": "2011-09-06",
+      "public_date": "2011-09-06",
+      "effective_date": "2011-09-06",
+      "reference": "EUR",
+      "arrangement": "one_sided_minimum_CHF_per_EUR",
+      "minimum_chf_per_eur": 1.2,
+      "evidence_type": "contemporary_SNB_and_ECB_announcements",
+      "source_urls": [
+        "https://www.snb.ch/en/publications/communication/speeches/2011/ref_20110906_pmh",
+        "https://www.ecb.europa.eu/press/pr/date/2011/html/pr110906.de.html"
+      ],
+      "notes": "A lower bound on CHF per EUR is distinct from a fixed parity. Do not attach the subsequently learned termination date to the historical introduction record."
+    },
+    {
+      "id": "chf_2015_floor_discontinued",
+      "currency": "CHF",
+      "event_type": "EUR_floor_discontinued",
+      "document_date": "2015-01-15",
+      "public_date": "2015-01-15",
+      "effective_date": "2015-01-15",
+      "reference": "EUR",
+      "evidence_type": "contemporary_SNB_announcement",
+      "source_urls": [
+        "https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115"
+      ],
+      "notes": "Discontinuing the floor does not establish an end to FX intervention."
+    },
+    {
+      "id": "czk_2013_eur_floor",
+      "currency": "CZK",
+      "event_type": "EUR_floor_introduced",
+      "document_date": "2013-11-07",
+      "public_date": "2013-11-07",
+      "effective_date": "2013-11-07",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.cnb.cz/en/monetary-policy/bank-board-decisions/CNB-Board-decisions-2013-1383829140000-00001/?tab=transcript"
+      ],
+      "notes": "One-sided minimum CZK per EUR; no future termination is attached to the introduction.",
+      "minimum_lcu_per_eur": 27
+    },
+    {
+      "id": "czk_2017_floor_exit",
+      "currency": "CZK",
+      "event_type": "EUR_floor_discontinued",
+      "document_date": "2017-04-06",
+      "public_date": "2017-04-06",
+      "effective_date": "2017-04-06",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.cnb.cz/en/monetary-policy/exit-from-the-exchange-rate-commitment/"
+      ],
+      "notes": "Immediate exit; discretionary intervention remains possible."
+    },
+    {
+      "id": "mad_2015_basket_weights",
+      "currency": "MAD",
+      "event_type": "basket_weights_changed",
+      "document_date": "2015-04-13",
+      "public_date": "2015-04-13",
+      "effective_date": "2015-04-13",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.finances.gov.ma/fr/Pages/detail-actualite.aspx?fiche=2110"
+      ],
+      "notes": "Previously 80% EUR/20% USD; do not backdate those older weights without their own dated public source."
+    },
+    {
+      "id": "mad_2018_band",
+      "currency": "MAD",
+      "event_type": "basket_band_widened",
+      "document_date": "2018-01-12",
+      "public_date": "2018-01-12",
+      "effective_date": "2018-01-15",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.finances.gov.ma/Es/Pages/detail-actualite.aspx?fiche=920"
+      ],
+      "notes": "Announcement on Friday; takes effect on Monday. Previous +/-0.3% is historical context, not backfilled."
+    },
+    {
+      "id": "mad_2020_band",
+      "currency": "MAD",
+      "event_type": "basket_band_widened",
+      "document_date": "2020-03-06",
+      "public_date": "2020-03-06",
+      "effective_date": "2020-03-09",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.finances.gov.ma/en/Pages/actualites.aspx"
+      ],
+      "notes": "Ministry dated release says effective 9 March; IMF retrospective annexes sometimes say 6 March. Preserve the discrepancy; both fall in the same monthly origin.",
+      "source_crosscheck": "https://www.elibrary.imf.org/view/journals/002/2021/002/article-A002-en.xml"
+    },
+    {
+      "id": "huf_2001_current_crawl",
+      "currency": "HUF",
+      "event_type": "current_crawl_confirmed",
+      "document_date": "2001-08-21",
+      "public_date": "2001-08-21",
+      "effective_date": "2001-08-21",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.mnb.hu/en/monetary-policy/the-monetary-council/statements/statement-on-the-monetary-council-meeting-held-on-21-august"
+      ],
+      "notes": "The statement confirms the existing crawl while announcing its future removal. No backdating to 1995."
+    },
+    {
+      "id": "huf_2001_crawl_exit",
+      "currency": "HUF",
+      "event_type": "future_crawl_termination_announced",
+      "document_date": "2001-08-21",
+      "public_date": "2001-08-21",
+      "effective_date": "2001-10-01",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.mnb.hu/en/monetary-policy/the-monetary-council/statements/statement-on-the-monetary-council-meeting-held-on-21-august"
+      ],
+      "notes": "Do not set the crawl to zero in August; future effective date is October. EUR parity then fixed at 276.1 within the band.",
+      "central_lcu_per_eur": 276.1
+    },
+    {
+      "id": "huf_2008_float",
+      "currency": "HUF",
+      "event_type": "EUR_band_abandoned",
+      "document_date": "2008-02-25",
+      "public_date": "2008-02-25",
+      "effective_date": "2008-02-26",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.mnb.hu/en/monetary-policy/the-monetary-council/press-releases/2008/press-release-on-the-abandonement-of-the-peg-to-the-euro"
+      ],
+      "notes": "No inference that all future FX intervention ceases."
+    },
+    {
+      "id": "rub_2014_float",
+      "currency": "RUB",
+      "event_type": "operational_basket_band_abolished",
+      "document_date": "2014-11-10",
+      "public_date": "2014-11-10",
+      "effective_date": "2014-11-10",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.cbr.ru/eng/press/PR/?file=10112014_122958eng_dkp2014-11-10T12_26_04.htm"
+      ],
+      "notes": "Regular band mechanism abolished; intervention for financial stability remains possible. This is a last documented assertion, not a complete post-2022 controls chronology."
+    },
+    {
+      "id": "bam_2018_board_snapshot",
+      "currency": "BAM",
+      "event_type": "currency_board_and_EUR_parity_confirmed",
+      "document_date": "2018-06-22",
+      "public_date": "2018-06-22",
+      "effective_date": "2018-06-22",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://cbbh.ba/press/ShowNews/1177"
+      ],
+      "notes": "Contemporaneous confirmation of the current board and EUR 1=KM 1.95583. Historical 1998/2002 dates belong to descriptive chronology; these feature values first enter June 2018.",
+      "central_lcu_per_eur": 1.95583
+    },
+    {
+      "id": "mkd_2014_eur_stability_snapshot",
+      "currency": "MKD",
+      "event_type": "EUR_stability_strategy_confirmed",
+      "document_date": "2014-05-16",
+      "public_date": "2014-05-16",
+      "effective_date": "2014-04-10",
+      "evidence_type": "central_bank_speech_with_conservative_BIS_publication_date",
+      "source_urls": [
+        "https://www.bis.org/speeches/20140516-foreign-investments-importance-republic-macedonias-economy"
+      ],
+      "notes": "Vice-Governor speech delivered 10 April; BIS publication is 16 May. Use the later verified public date. Do not assign a hard peg or fabricate a numeric band."
+    },
+    {
+      "id": "twd_2011_managed_float_snapshot",
+      "currency": "TWD",
+      "event_type": "managed_float_confirmed",
+      "document_date": "2011-09-04",
+      "public_date": "2011-09-04",
+      "effective_date": "2011-09-04",
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.cbc.gov.tw/en/cp-448-39231-AC33A-2.html"
+      ],
+      "notes": "Dated CBC press release. Taiwan is absent from both IRR workbooks; do not manufacture an IRR numeric code or backfill this assertion before September 2011."
+    },
+    {
+      "id": "hkd_2005_convertibility_zone",
+      "currency": "HKD",
+      "event_type": "currency_board_convertibility_refinements",
+      "document_date": "2005-05-18",
+      "public_date": "2005-05-18",
+      "effective_date": "2005-05-18",
+      "evidence_type": "official_dated_announcement_chronology",
+      "source_urls": [
+        "https://www.hkma.gov.hk/media/eng/publication-and-research/quarterly-bulletin/qb200506/ka.pdf"
+      ],
+      "notes": "Official chronology confirms announcement date. Strong side 7.75 immediate; weak side moves gradually from 7.80 to 7.85 over five weeks. Do not treat final weak-side bound as immediately effective.",
+      "strong_side_hkd_per_usd": 7.75,
+      "final_weak_side_hkd_per_usd": 7.85
+    },
+    {
+      "id": "sgd_20010222_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_initial_band/appreciation_confirmation",
+      "document_date": "2001-02-22",
+      "public_date": "2001-02-22",
+      "effective_date": "2001-02-22",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/news/monetary-policy-statements/2001/monetary-policy-statement-22-feb-01"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20010712_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_zero_slope",
+      "document_date": "2001-07-12",
+      "public_date": "2001-07-12",
+      "effective_date": "2001-07-12",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20011010_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_band_widened",
+      "document_date": "2001-10-10",
+      "public_date": "2001-10-10",
+      "effective_date": "2001-10-10",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20020102_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_band_narrowed_and_re-centred_down",
+      "document_date": "2002-01-02",
+      "public_date": "2002-01-02",
+      "effective_date": "2002-01-02",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20030710_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_re-centred_down",
+      "document_date": "2003-07-10",
+      "public_date": "2003-07-10",
+      "effective_date": "2003-07-10",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20040412_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_appreciation_resumed",
+      "document_date": "2004-04-12",
+      "public_date": "2004-04-12",
+      "effective_date": "2004-04-12",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20081010_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_zero_slope",
+      "document_date": "2008-10-10",
+      "public_date": "2008-10-10",
+      "effective_date": "2008-10-10",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/news/monetary-policy-statements/2008/monetary-policy-statement-10-oct-08"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20090414_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_re-centred_down",
+      "document_date": "2009-04-14",
+      "public_date": "2009-04-14",
+      "effective_date": "2009-04-14",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20100414_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_appreciation_resumed_and_re-centred_up",
+      "document_date": "2010-04-14",
+      "public_date": "2010-04-14",
+      "effective_date": "2010-04-14",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20101014_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_band_widened",
+      "document_date": "2010-10-14",
+      "public_date": "2010-10-14",
+      "effective_date": "2010-10-14",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20120413_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_band_narrowed",
+      "document_date": "2012-04-13",
+      "public_date": "2012-04-13",
+      "effective_date": "2012-04-13",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20160414_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_zero_slope",
+      "document_date": "2016-04-14",
+      "public_date": "2016-04-14",
+      "effective_date": "2016-04-14",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20180413_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_appreciation_slope_increased",
+      "document_date": "2018-04-13",
+      "public_date": "2018-04-13",
+      "effective_date": "2018-04-13",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20200330_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_zero_slope_and_re-centred_down",
+      "document_date": "2020-03-30",
+      "public_date": "2020-03-30",
+      "effective_date": "2020-03-30",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "sgd_20211014_policy",
+      "currency": "SGD",
+      "event_type": "NEER_band_policy_appreciation_slope_increased",
+      "document_date": "2021-10-14",
+      "public_date": "2021-10-14",
+      "effective_date": "2021-10-14",
+      "evidence_type": "dated_statement_or_official_public_announcement_calendar",
+      "source_urls": [
+        "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      ],
+      "notes": "Selected changed-policy dates from the complete official calendar. The numerical basket weights, band width and positive slope are undisclosed and remain unknown."
+    },
+    {
+      "id": "thb_1997_float",
+      "currency": "THB",
+      "event_type": "fixed_link_abandoned",
+      "document_date": "1997-07-02",
+      "public_date": "1997-07-02",
+      "effective_date": "1997-07-02",
+      "evidence_type": "official_retrospective_chronology_identifying_public_announcement",
+      "source_urls": [
+        "https://www.bot.or.th/en/our-roles/special-measures/Tom-Yum-Kung-lesson.html"
+      ],
+      "notes": "BOT official chronology explicitly identifies the 2 July public announcement. No inference that intervention was absent afterwards."
+    },
+    {
+      "id": "myr_1999_peg_snapshot",
+      "currency": "MYR",
+      "event_type": "USD_peg_confirmed",
+      "document_date": "1999-03-31",
+      "public_date": "1999-03-31",
+      "effective_date": "1999-03-31",
+      "original_peg_effective_date": "1998-09-02",
+      "reference_lcu_per_usd": 3.8,
+      "evidence_type": "dated_central_bank_public_speech",
+      "source_urls": [
+        "https://amlcft.bnm.gov.my/web/guest/-/governor-tan-sri-ali-abul-hassan-s-speech-at-the-1998-annual-report-press-conference"
+      ],
+      "notes": "The current RM3.80 USD peg is confirmed in the 31 March 1999 speech. Do not backdate this source availability to September 1998."
+    },
+    {
+      "id": "ars_2025_usd_band",
+      "currency": "ARS",
+      "event_type": "moving_USD_band_announced",
+      "document_date": "2025-04-11",
+      "public_date": "2025-04-11",
+      "effective_date": "2025-04-11",
+      "initial_lower_ars_per_usd": 1000,
+      "initial_upper_ars_per_usd": 1400,
+      "initial_monthly_lower_change_pct": -1,
+      "initial_monthly_upper_change_pct": 1,
+      "evidence_type": "dated_official_public_statement",
+      "source_urls": [
+        "https://www.bcra.gob.ar/en/news/inicio-de-la-fase-3-del-programa-economico/",
+        "https://www.bcra.gob.ar/en/exchange-rate-band-regime/"
+      ],
+      "notes": "BCRA calls 11 April the launch; market trading resumes 14 April, within the same monthly origin. Initial moving bounds are source parameters, not a static monthly level series. The 2026 inflation-linked boundary rule is described on the live framework page; no backdated reconstruction is made."
+    },
+    {
+      "id": "sar_2020_usd_peg_snapshot",
+      "currency": "SAR",
+      "event_type": "USD_peg_confirmed",
+      "document_date": "2020-05-04",
+      "public_date": "2020-05-04",
+      "effective_date": "2020-05-04",
+      "reference_lcu_per_usd": 3.75,
+      "source_date_display": "5/4/2020 6:00 PM",
+      "evidence_type": "dated_official_peg_confirmation_with_conservative_date_convention",
+      "source_urls": [
+        "https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx"
+      ],
+      "notes": "English source displays 5/4/2020; use the later possible reading, 4 May, conservatively. Confirmation does not newly introduce the peg or establish its initial public date. SAR remains outside the forecasting roster."
+    }
+  ],
+  "unresolved": [
+    {
+      "currency": "CNY",
+      "topic": "2008 de facto USD stabilization onset",
+      "public_announcement_date": null,
+      "treatment": "Retrospective descriptive annotation only; existing June-2008 sample mask is not an announcement date"
+    },
+    {
+      "currency": "all",
+      "topic": "Complete arrangement state histories for all 39 currencies",
+      "treatment": "Not supplied by this selected event registry"
+    },
+    {
+      "currency": "all",
+      "topic": "Country coverage and all regime transitions",
+      "treatment": "Use the separate pinned IRR descriptive histories. The public-assertion event list is selected, not exhaustive."
+    },
+    {
+      "currency": "TWD",
+      "topic": "No IRR column",
+      "treatment": "Keep IRR code/anchor unknown; use the dated CBC public assertion separately."
+    }
+  ]
+}

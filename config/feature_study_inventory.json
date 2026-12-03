@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "review_date": "2026-11-16",
+  "schema_version": 2,
+  "review_date": "2026-11-17",
   "study_title": "Feature selection with RFE and RFECV, then Ridge and neural networks",
   "source_filename": "rfe_selection.pdf",
   "source_sha256": "08e72b8f946ae6f55cb370be4ed48769671b01929f1f83a24332498e3cd1b387",
@@ -8,13 +8,13 @@
   "archived_pdf": "reports/clustering/context/research_sources/rfe_selection.pdf",
   "source_pages": 4,
   "declared_candidate_features": 35,
-  "identified_feature_descriptions": 20,
-  "unidentified_features": 15,
+  "identified_feature_descriptions": 35,
+  "unidentified_features": 0,
   "raw_35_feature_matrix_located": false,
-  "generating_notebook_located": false,
+  "generating_notebook_located": true,
   "scope_counts_among_identified": {
-    "global": 18,
-    "currency": 2
+    "global": 20,
+    "currency": 15
   },
   "features": [
     {
@@ -27,7 +27,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "china_imports_ewm2",
+      "notebook_recipe": "China imports positive log difference over 3 months, shifted 2 months, then EWMA half-life 2/min_periods 2",
+      "provider_recipe": "FRED XTIMVA01CNM667S",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 2,
@@ -39,7 +43,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "us_imports_ewm2",
+      "notebook_recipe": "US imports positive log difference over 3 months, shifted 2 months, then EWMA half-life 2/min_periods 2",
+      "provider_recipe": "FRED first available XTIMVA01USM667S or BOPTIMP",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 3,
@@ -51,7 +59,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "german_exports_ewm2",
+      "notebook_recipe": "German exports positive log difference over 3 months, shifted 2 months, then EWMA half-life 2/min_periods 2; explicitly a German proxy, not euro-area exports",
+      "provider_recipe": "FRED XTEXVA01DEM667S",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 4,
@@ -63,7 +75,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "china_stocks_ewm2",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo 000001.SS",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 5,
@@ -75,7 +91,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "em_stocks_ewm2",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo EEM",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 6,
@@ -87,7 +107,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "us10y_ewm2",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then plain level difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo ^TNX",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 7,
@@ -99,7 +123,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "mpu",
+      "notebook_recipe": "Log positive monetary-policy uncertainty level, shifted 1 month",
+      "provider_recipe": "FRED EPUMONETARY",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 8,
@@ -111,7 +139,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "bis_ingredients_present_recipe_needs_confirmation",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "china_cpi",
+      "notebook_recipe": "China monthly CPI log change shifted 1 month",
+      "provider_recipe": "BIS CNY CPI",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 9,
@@ -123,7 +155,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "sp500_ewm2",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo ^GSPC",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 10,
@@ -135,7 +171,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "gold_ewm2",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo GC=F",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 11,
@@ -147,7 +187,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing_BIS_NEER_is_not_a_verified_substitute",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "dxy_ewm2",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo DX-Y.NYB",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 12,
@@ -159,7 +203,11 @@
       "rfecv_windows_selected": 8,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "epu",
+      "notebook_recipe": "Log positive economic-policy uncertainty level, shifted 1 month",
+      "provider_recipe": "FRED USEPUINDXM",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 13,
@@ -171,7 +219,11 @@
       "rfecv_windows_selected": 7,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "gpr",
+      "notebook_recipe": "Log positive GPR level, shifted 1 month",
+      "provider_recipe": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls; GPR column",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 14,
@@ -183,7 +235,11 @@
       "rfecv_windows_selected": 5,
       "local_status": "canonical_rate_diff_available_with_structural_gaps",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "rate_diff",
+      "notebook_recipe": "Domestic policy level minus FRED FEDFUNDS, shifted 1 month",
+      "provider_recipe": "BIS policy; FRED FEDFUNDS",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 15,
@@ -195,7 +251,11 @@
       "rfecv_windows_selected": 7,
       "local_status": "download_recipe_in_old_notebook_raw_snapshot_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "oil_ewm2",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo CL=F",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 16,
@@ -207,7 +267,11 @@
       "rfecv_windows_selected": 7,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "vix_ewm2",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then plain level difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo ^VIX",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 17,
@@ -219,7 +283,11 @@
       "rfecv_windows_selected": 6,
       "local_status": "bis_ingredients_present_recipe_needs_confirmation",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "euro_minus_franc",
+      "notebook_recipe": "Current monthly difference of log EUR FX minus log CHF FX",
+      "provider_recipe": "BIS EUR/CHF FX",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 18,
@@ -231,7 +299,11 @@
       "rfecv_windows_selected": 6,
       "local_status": "external_source_missing",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "copper",
+      "notebook_recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference",
+      "provider_recipe": "Yahoo HG=F",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 19,
@@ -243,7 +315,11 @@
       "rfecv_windows_selected": 6,
       "local_status": "bis_ingredients_present_recipe_needs_confirmation",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "euro_fx",
+      "notebook_recipe": "Current monthly EUR FX log change",
+      "provider_recipe": "BIS EUR FX",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     },
     {
       "reported_rank": 20,
@@ -255,21 +331,21 @@
       "rfecv_windows_selected": 4,
       "local_status": "bis_ingredients_present_recipe_needs_confirmation",
       "provider_series_id": null,
-      "source_page": 2
+      "source_page": 2,
+      "notebook_id": "own_fx_lag1",
+      "notebook_recipe": "Domestic monthly FX log change shifted 1 month",
+      "provider_recipe": "BIS FX",
+      "current_recovery_status": "source_recipe_identified_numerical_snapshot_not_recovered"
     }
   ],
   "missing_for_reproduction": [
-    "Remaining 15 feature names",
-    "Saved raw external series and provider/series IDs",
-    "Complete dated 35-column feature matrix and currency/target mapping",
-    "Generating notebook or script",
-    "Exact return/growth units, price definitions and yield units",
-    "Release dates/vintages and historical data coverage",
-    "EWMA adjust/min_periods and lag order",
-    "Missing-data, scaling, clipping and target rules",
-    "Exact window boundaries, seeds, selection outputs and model settings"
+    "Saved raw external input snapshots, resolved FRED fallback IDs and retrieval hashes",
+    "Dated unscaled 35-column currency-month feature matrix and target/availability mapping",
+    "Real-time release dates and vintages; verify financial index/yield units and futures conventions",
+    "Actual per-window/cluster selections, scored rows and fitted results; RFE cells have no saved outputs",
+    "Fresh-kernel reproduction and fold-local validation corrections described in the notebook review"
   ],
-  "limits": "Descriptions are recovered from the report, not verified against a numerical feature dataset. Provider IDs must not be guessed. The 10/19 fixed lists are retrospective summaries across windows.",
+  "limits": "All 35 recipes are identified in the pinned notebook; numerical input snapshots and RFE results are not recovered. No live downloads or model fits were run. Existing PDF top-20 ranks/counts are retained as reported evidence, not newly reproduced. The fixed 10/19 lists remain retrospective across windows.",
   "repository_check": {
     "remote": "https://github.com/alexandre-sdd/emerging-market-fx-neural-network.git",
     "fetched_on": "2026-11-16",
@@ -281,11 +357,394 @@
     "notebook_sha256": "55c1384936c71250cc5042b89fed1eb757e7ca41baefba25af36c5af7d2e7fff",
     "same_as_working_copy": true,
     "RFE_or_RFECV_code_found": false,
-    "status": "No newer study found after fresh main pull, all origin refs, fork metadata and PR search; source files must come from study author",
+    "status": "Historical 16 November inspection; superseded by notebook_recovery on 17 November",
     "forks_count": 0,
     "pull_requests_found": 0,
     "inspection_method": "Isolated detached main checkout with fast-forward-only pull; inspected before publication of the context workflow"
   },
   "original_location": "Local Downloads directory; original PDF archived separately from tracked source",
-  "duplicate_filename": "rfe_selection (1).pdf"
+  "duplicate_filename": "rfe_selection (1).pdf",
+  "report_identified_feature_descriptions": 20,
+  "scope_counts_among_report_top20": {
+    "global": 18,
+    "currency": 2
+  },
+  "notebook_features": [
+    {
+      "id": "rate_diff",
+      "scope": "currency",
+      "recipe": "Domestic policy level minus FRED FEDFUNDS, shifted 1 month",
+      "provider_recipe": "BIS policy; FRED FEDFUNDS",
+      "source_cells_zero_based": [
+        6
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "infl_diff_ewm2",
+      "scope": "currency",
+      "recipe": "Domestic minus US monthly CPI log change, EWMA half-life 2/min_periods 4/default adjust=True, shifted 1 month",
+      "provider_recipe": "BIS CPI; FRED CPIAUCSL",
+      "source_cells_zero_based": [
+        7
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "infl_diff_x_gvol",
+      "scope": "currency",
+      "recipe": "Domestic minus US trailing 12-month inflation (rolling sum/min_periods 9, times 100), shifted 1 month, multiplied by current gfxvol",
+      "provider_recipe": "BIS CPI/FX; FRED CPIAUCSL",
+      "source_cells_zero_based": [
+        6
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "gfxvol",
+      "scope": "global",
+      "recipe": "Cross-currency median absolute current monthly FX log change",
+      "provider_recipe": "BIS FX",
+      "source_cells_zero_based": [
+        6
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "mpu",
+      "scope": "global",
+      "recipe": "Log positive monetary-policy uncertainty level, shifted 1 month",
+      "provider_recipe": "FRED EPUMONETARY",
+      "source_cells_zero_based": [
+        6
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "epu",
+      "scope": "global",
+      "recipe": "Log positive economic-policy uncertainty level, shifted 1 month",
+      "provider_recipe": "FRED USEPUINDXM",
+      "source_cells_zero_based": [
+        6
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "gpr",
+      "scope": "global",
+      "recipe": "Log positive GPR level, shifted 1 month",
+      "provider_recipe": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls; GPR column",
+      "source_cells_zero_based": [
+        6
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "stock_rel12",
+      "scope": "currency",
+      "recipe": "USD ETF monthly log return plus domestic FX log change, rolling 12-month sum/min_periods 9, minus S&P 500 equivalent; CNY uses Shanghai directly",
+      "provider_recipe": "Yahoo ETFs: CAD EWC, AUD EWA, MXN EWW, BRL EWZ, SEK EWD, TWD EWT, MYR EWM, SGD EWS, ZAR EZA, CLP ECH, ILS EIS, TRY TUR, PEN EPU, IDR EIDO, INR INDA, ARS ARGT; CNY 000001.SS; benchmark ^GSPC",
+      "source_cells_zero_based": [
+        7
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "own_imp_ewm3",
+      "scope": "currency",
+      "recipe": "Domestic imports positive log difference over 3 months, shifted 2 months, then EWMA half-life 3/min_periods 2",
+      "provider_recipe": "FRED XTIMVA01{country}M667S; notebook country map",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "own_exp_ewm3",
+      "scope": "currency",
+      "recipe": "Domestic exports positive log difference over 3 months, shifted 2 months, then EWMA half-life 3/min_periods 2",
+      "provider_recipe": "FRED XTEXVA01{country}M667S; notebook country map",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "own_bal_ewm2",
+      "scope": "currency",
+      "recipe": "(Exports-imports)/(exports+imports), shifted 2 months, then EWMA half-life 2/min_periods 2",
+      "provider_recipe": "Same domestic FRED trade inputs",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "imp_diff_ewm3",
+      "scope": "currency",
+      "recipe": "own_imp_ewm3 minus equivalently smoothed US import growth",
+      "provider_recipe": "Domestic FRED trade; first available XTIMVA01USM667S or BOPTIMP",
+      "source_cells_zero_based": [
+        5,
+        7
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "exp_diff_ewm3",
+      "scope": "currency",
+      "recipe": "own_exp_ewm3 minus equivalently smoothed US export growth",
+      "provider_recipe": "Domestic FRED trade; first available XTEXVA01USM667S or BOPTEXP",
+      "source_cells_zero_based": [
+        5,
+        7
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "china_imports_ewm2",
+      "scope": "global",
+      "recipe": "China imports positive log difference over 3 months, shifted 2 months, then EWMA half-life 2/min_periods 2",
+      "provider_recipe": "FRED XTIMVA01CNM667S",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "us_imports_ewm2",
+      "scope": "global",
+      "recipe": "US imports positive log difference over 3 months, shifted 2 months, then EWMA half-life 2/min_periods 2",
+      "provider_recipe": "FRED first available XTIMVA01USM667S or BOPTIMP",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "german_exports_ewm2",
+      "scope": "global",
+      "recipe": "German exports positive log difference over 3 months, shifted 2 months, then EWMA half-life 2/min_periods 2; explicitly a German proxy, not euro-area exports",
+      "provider_recipe": "FRED XTEXVA01DEM667S",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "cpi_ewm2",
+      "scope": "currency",
+      "recipe": "Domestic monthly CPI log change, EWMA half-life 2/min_periods 4/default adjust=True, shifted 1 month",
+      "provider_recipe": "BIS CPI",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "policy",
+      "scope": "currency",
+      "recipe": "Domestic current monthly policy-rate level difference; POLICY_SHIFT=0",
+      "provider_recipe": "BIS policy",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "policy_lvl",
+      "scope": "currency",
+      "recipe": "Domestic policy-rate level shifted 1 month",
+      "provider_recipe": "BIS policy",
+      "source_cells_zero_based": [
+        31
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "real_rate_gap",
+      "scope": "currency",
+      "recipe": "Domestic policy minus domestic trailing 12-month inflation, less its past 60-month rolling mean (shift 1/min_periods 24), with resulting gap shifted 1 month",
+      "provider_recipe": "BIS policy/CPI; inflation rolling sum/min_periods 9, times 100",
+      "source_cells_zero_based": [
+        31
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "own_fx_lag1",
+      "scope": "currency",
+      "recipe": "Domestic monthly FX log change shifted 1 month",
+      "provider_recipe": "BIS FX",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "own_fx_lag3",
+      "scope": "currency",
+      "recipe": "Domestic monthly FX log change shifted 1 month, then rolling 3-month mean/min_periods 2",
+      "provider_recipe": "BIS FX",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "gold_ewm2",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo GC=F",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "copper",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference",
+      "provider_recipe": "Yahoo HG=F",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "oil_ewm2",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo CL=F",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "vix_ewm2",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then plain level difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo ^VIX",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "dxy_ewm2",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo DX-Y.NYB",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "sp500_ewm2",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo ^GSPC",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "us10y_ewm2",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then plain level difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo ^TNX",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "em_stocks_ewm2",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo EEM",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "china_stocks_ewm2",
+      "scope": "global",
+      "recipe": "Daily auto_adjust=True Close, resampled to last month-end observation, then log difference, then EWMA half-life 2/min_periods 2/default adjust=True",
+      "provider_recipe": "Yahoo 000001.SS",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "euro_fx",
+      "scope": "global",
+      "recipe": "Current monthly EUR FX log change",
+      "provider_recipe": "BIS EUR FX",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "swiss_fx",
+      "scope": "global",
+      "recipe": "Current monthly CHF FX log change",
+      "provider_recipe": "BIS CHF FX",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "euro_minus_franc",
+      "scope": "global",
+      "recipe": "Current monthly difference of log EUR FX minus log CHF FX",
+      "provider_recipe": "BIS EUR/CHF FX",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    },
+    {
+      "id": "china_cpi",
+      "scope": "global",
+      "recipe": "China monthly CPI log change shifted 1 month",
+      "provider_recipe": "BIS CNY CPI",
+      "source_cells_zero_based": [
+        5
+      ],
+      "saved_numeric_snapshot_recovered": false
+    }
+  ],
+  "notebook_recovery": {
+    "date": "2026-11-17",
+    "method": "GitHub connector, immutable commit/blob; original working notebook preserved",
+    "commit": "1fc382ba917352dfaf2aad8f4c0aa524bf896b7a",
+    "commit_author": "Nicole Leffler",
+    "commit_date_utc": "2026-11-17T16:20:08Z",
+    "path": "notebooks/fx_cleaned.ipynb",
+    "url": "https://github.com/alexandre-sdd/emerging-market-fx-neural-network/blob/1fc382ba917352dfaf2aad8f4c0aa524bf896b7a/notebooks/fx_cleaned.ipynb",
+    "blob_sha1": "dc00a48e165b7f71062dc17de4f3394c103631b7",
+    "sha256": "49da1de3b684ce804b4ae09968a6fe95c1359f5107adc6f16d3c198d3dab0c24",
+    "archived_notebook": "reports/clustering/context/research_sources/nicole_fx_cleaned_1fc382b.ipynb",
+    "source_export": "reports/clustering/context/research_sources/nicole_fx_cleaned_1fc382b_source.py",
+    "cells": 34,
+    "rfe_cells_zero_based": [
+      31,
+      32,
+      33
+    ],
+    "saved_outputs_in_rfe_cells": 0,
+    "candidate_count": 35,
+    "runtime_candidate_count_may_fall_if_downloads_fail": true,
+    "per_cluster_RFE_present": false,
+    "noise_experiment_present_in_RFE_section": false
+  }
 }

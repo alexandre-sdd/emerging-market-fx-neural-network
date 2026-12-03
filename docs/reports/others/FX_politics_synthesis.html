@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>US Politics and FX Synthesis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, a key-facts line, then numbered decision tables; no charts. */
+:root {
+  --paper: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #16202b;
+  --muted: #566372;
+  --rule: #d9dee5;
+  --accent: #1f5f8b;
+  --accent-soft: #e6eef5;
+  --flag: #9a5b00;
+  --flag-soft: #fbf1e1;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --purge: #d4d7dc;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12171d; --surface: #1a2129; --ink: #e6ebf0; --muted: #9aa7b4;
+    --rule: #2c3540; --accent: #7fb6dd; --accent-soft: #1d2d3b;
+    --flag: #e2a95a; --flag-soft: #2e2416;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --purge: #3a434e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12171d; --surface: #1a2129; --ink: #e6ebf0; --muted: #9aa7b4;
+  --rule: #2c3540; --accent: #7fb6dd; --accent-soft: #1d2d3b;
+  --flag: #e2a95a; --flag-soft: #2e2416;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --purge: #3a434e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.5 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+main { max-width: 900px; margin: 0 auto; display: grid; gap: 18px; }
+.slide { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 26px 24px; display: grid; gap: 14px; }
+.slide.cover { background: var(--accent-soft); border-color: transparent; padding-block: 34px; }
+.n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4.4vw, 38px); line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 22px; margin: 0; text-wrap: balance; }
+.head { display: grid; gap: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.facts div { display: grid; }
+.facts b { font-family: var(--font-mono); font-weight: 500; font-size: 18px; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 12px; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 28px; }
+.two > * { min-width: 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--rule); }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td:first-child { font-weight: 600; white-space: nowrap; color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+code { font-family: var(--font-mono); font-size: .92em; }
+ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+li::marker { color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); list-style: none; padding: 0; margin: 0; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.formula { font-family: var(--font-mono); font-size: 15px; padding: 10px 14px; background: var(--accent-soft); border-radius: 6px; overflow-x: auto; }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; background: var(--flag-soft); color: var(--flag); margin-left: 6px; vertical-align: 1px; }
+.muted { color: var(--muted); font-size: 13px; }
+.funnel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 14px; }
+.funnel .step { display: grid; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
+.funnel .step b { font-family: var(--font-mono); font-weight: 500; font-size: 17px; font-variant-numeric: tabular-nums; }
+.funnel .step span { font-size: 12px; color: var(--muted); }
+.funnel .step.end { background: var(--accent-soft); border-color: transparent; }
+.funnel .arrow { color: var(--muted); font-size: 12px; }
+.chips { display: grid; gap: 8px; }
+.chips div { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; }
+.chips .label { font-size: 12px; font-weight: 600; color: var(--muted); min-width: 108px; }
+.chips code { padding: 1px 6px; border-radius: 3px; background: var(--paper); border: 1px solid var(--rule); font-size: 12.5px; }
+footer { font-size: 12px; color: var(--muted); text-align: center; }
+@media (max-width: 560px) { .slide { padding: 18px 16px 20px; } td:first-child { white-space: normal; } }
+.chart-wrap { overflow-x: auto; }
+.chart { width: 100%; min-width: 560px; height: auto; display: block; font-family: var(--font-body); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .axis { stroke: var(--muted); stroke-width: 1; }
+.chart .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .tick.small { font-size: 8.5px; }
+.chart .lab { fill: var(--ink); font-size: 12px; }
+.chart .val { fill: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart .s1 { fill: var(--s1); } .chart .s2 { fill: var(--s2); } .chart .s3 { fill: var(--s3); } .chart .purge { fill: var(--purge); }
+.chart rect:hover { opacity: .8; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); list-style: none; padding: 0; margin: 0; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+
+td.pos { color: var(--s3); font-weight: 600; }
+td.neg { color: var(--s2); }
+td.num { text-align: right; font-family: var(--font-mono); font-size: 13.5px; }
+th.num { text-align: right; }
+.split { border-left: 2px solid var(--rule); }
+.big { font-family: var(--font-display); font-size: 20px; line-height: 1.35; text-wrap: balance; max-width: 60ch; }
+.chipline { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.chipline span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+
+.star { color: var(--muted); font-size: 11px; margin-left: 2px; }
+td.base { color: var(--muted); }
+.verdict { font-family: var(--font-display); font-size: 21px; line-height: 1.3; text-wrap: balance; }
+.legend-line { font-size: 12.5px; color: var(--muted); }
+
+.tag-ok { color: var(--s3); font-weight: 600; }
+.tag-no { color: var(--muted); }
+.tag-lead { color: var(--flag); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+
+<section class="slide cover">
+  <div class="n">IEOR 4742 · DECEMBER 2026</div>
+  <h1>Do US politics and the Fed help forecast exchange rates?</h1>
+  <div class="chipline">
+    <span>Method fixed before each test</span><span>Retrained every year</span><span>34 currencies, 3 months</span>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="head"><div class="n">01</div><h2>Results</h2></div>
+  <div class="table-wrap"><table>
+    <tr><th>What we added</th><th class="num split">Gain 2010–2026</th><th class="split">Verdict</th></tr>
+    <tr><td>Which party is in power</td><td class="num split neg">−2.8</td><td class="split">No effect</td></tr>
+    <tr><td>Political uncertainty</td><td class="num split neg">−1.2</td><td class="split">No effect</td></tr>
+    <tr><td>Fed policy vs a Taylor rule</td><td class="num split pos">+3.2</td><td class="split">Not confirmed: −1.2 on 2004–2009</td></tr>
+    <tr><td>Follows the Fed or independent</td><td class="num split base">0.0</td><td class="split">No effect</td></tr>
+  </table></div>
+  <div class="legend-line">Points of R² gained or lost against Alexandre's reference model. 2004–2009 had never been used to evaluate any model.</div>
+</section>
+
+<section class="slide">
+  <div class="head"><div class="n">02</div><h2>Checks</h2></div>
+  <ul>
+    <li><b>Shuffled years and currencies (placebo):</b> random versions do as well, except the Fed after 2009.</li>
+    <li><b>Wider penalty, interactions, no time lag:</b> same conclusions.</li>
+    <li><b>Known fake signal:</b> the test finds it, so the method works.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="head"><div class="n">03</div><h2>Takeaway</h2></div>
+  <ul>
+    <li>US politics does not improve exchange-rate forecasts.</li>
+    <li>The Fed signal exists only after 2008 and reverses before.</li>
+    <li>Limit: for inputs common to all currencies, effects below about 1–4% cannot be detected.</li>
+  </ul>
+</section>
+
+<footer>BIS data and US uncertainty indices, October 2026</footer>
+
+</main>
+</body>
+</html>

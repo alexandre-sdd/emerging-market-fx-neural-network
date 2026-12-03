@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "specified_on": "2026-12-01",
+  "purpose": "Core client experiment: four required benchmarks, three neural architectures and a historical-mean control on matched monthly expanding samples",
+  "output_bundle": "reports/forecasting/neural_project_2026-12-01",
+  "sample_config": "config/research_sample.json",
+  "observations": "data/ingested/observations.parquet",
+  "evaluation_start": "2010-01",
+  "horizons": [1, 3, 12],
+  "credit_modes": [false, true],
+  "feature_scope": "Original seven local/three shared types only: FX changes1/3/12m,volatility12m,REERgap,rate/inflationdifferentials,USDNEERchange,USDcredit logstock/YoY. Credit ablation removes only the last two.",
+  "excluded_predictors": ["rolling correlations", "correlation regime flags", "policy announcement states", "retrospective IRR labels", "RFE selections", "clustering memberships", "advanced/EM reporting classification", "future targets", "target endpoints", "source identifiers"],
+  "minimum_training_rows_per_currency": 36,
+  "matched_credit_domain": "Both modes use identical observed-credit training and scoring rows. Optional rate/inflation gaps retain masks; no currency is dropped for absent source.",
+  "preprocessing": "Each dated fit uses pooled training-only median/mean/SD, two optional-feature missing indicators and two carry flags. No currency dummies in shared/elastic-net models; embedding adds only currency identity. Target mean/SD fitted on training rows only. No target clipping or evaluation outlier removal.",
+  "sample_weighting": "Equal total training weight per supported currency for shared networks/elastic net; each independent bank optimizes its own mean loss. Common preprocessing across network architectures.",
+  "calibration": {
+    "initial_fit_end": "2007-12",
+    "validation_start": "2008-01",
+    "validation_target_end": "2009-12",
+    "rule": "Hyperparameters and epoch counts use pre2010 validation with mature targets only; unsupported currencies excluded from both calibration training and validation. Freeze before any2010+ model scoring."
+  },
+  "elastic_net": {"alpha_grid": [0.001, 0.01, 0.1], "l1_ratio_grid": [0.25, 0.75], "max_iter": 20000, "tol": 0.00001},
+  "neural": {
+    "architectures": ["shared", "embedding", "individual"],
+    "hidden": 8,
+    "embedding_dim": 2,
+    "activation": "tanh",
+    "optimizer": "deterministic full-batch Adam, fresh seeded fit at every origin",
+    "learning_rate": 0.01,
+    "l2": 0.001,
+    "gradient_clip": 5.0,
+    "calibration_max_epochs": 80,
+    "patience": 10,
+    "seeds": [0, 1, 2],
+    "epoch_rule": "Median best epoch over all three pre2010 seed calibrations for each architecture/horizon/credit mode; fixed thereafter. Equal-weight seed mean is primary neural forecast, never best-seed selection."
+  },
+  "benchmarks": {
+    "random_walk": "Zero cumulative log change; no drift",
+    "ar1": "Currency-specific direct horizon autoregression: future h-month change on trailing h-month change plus intercept; not iterated monthly AR1",
+    "taylor": "Currency-specific Taylor-style reduced-form proxy: rate differential, inflation differential and REER gap plus intercept; output gap unavailable",
+    "elastic_net": "Pooled elastic net on identical core transformed inputs, pre2010 penalty selection, no currency indicators",
+    "currency_mean": "Extra transparent control, each currency's mean mature training target"
+  },
+  "reporting_groups": "Pinned research_sample.json:16advanced/23EMDE; static labels for reporting only",
+  "inference": {
+    "analysis_command": "scripts/analyze_neural_project.py (separate from model fitting, executed after all six cases)",
+    "cw": "Per-currency adjusted MSPE statistic with calendar-aware Bartlett HAC lag h-1, plus12-month lag sensitivity. Nominal normal-tail reference only for OLS AR/Taylor, explicitly approximate; no formal NN/elastic-net p-values.",
+    "primary_metric": "Mean currency RMSE ratio to random walk, with mean/median currency R2, RMSE/MAE, currency win counts, direction accuracy and signal counts",
+    "bootstrap": {"seed": 42, "reps": 300, "block_months": 12, "scope": "Paired monthly blocks synchronized across currencies/models, conditional on fitted forecasts"}
+  },
+  "runtime": {"blas_threads": 1, "maximum_parallel_cases": 2, "checkpoint_every_origins": 12, "resume_requires_identical_fit_code_config_and_inputs": true},
+  "limits": ["Revised BIS snapshot through August2026, not historical real-time vintages", "Past evaluation periods have previously been inspected", "Conditional inference and multiple comparisons require caution", "Dollar index is BIS broad USNEER change, not ICE DXY", "Taylor proxy lacks an observed output gap", "No neural or hyperparameter search based on post2010 outcomes"]
+}

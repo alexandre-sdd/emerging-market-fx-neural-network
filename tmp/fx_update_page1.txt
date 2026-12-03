@@ -1,0 +1,53 @@
+FX FORECASTING / UPDATE SINCE 10 NOVEMBER
+Since November: local neural gains
+The strongest new evidence comes from cluster-based neural models. Nine highlighted currencies have a neural
+model with validation and test R2 > 0.03 against the training-average forecast. An advantage across all currencies
+remains unproven. [2]
+What changed since the last update?
+Last update Now
+Models Pooled/grouped Ridge with fixed global
+lists; initial neural runs generalized poorly.
+Cluster-specific inputs, early-stopped 8-unit and 16–8–4
+networks; XGBoost tested.
+Evidence Average Ridge test scores were negative;
+no broad forecasting gain.
+Nine selected currencies meet the neural threshold; full-panel
+improvement remains unproven.
+Follow-ups Further neural comparisons were
+proposed.
+Separate and deeper networks tested; their equal-currency
+averages still exceed no change.
+Different experiments: this comparison describes research progress, not a matched before-and-after performance gain. [1–3]
+Cluster-based results: where the gains appear
+The three-month study models three currency groups separately. Top-15 feature lists are selected on the first training
+period (January 2000–September 2015). Shanghai equities and trade growth remain prominent; gold leads group 2.
+Scores below are medians across eight overlapping windows. [2]
+Reported country subset: validation and test R2
+Ridge NN: 8 NN: 16–8–4 XGBoost
+Currency Val Test Val Test Val Test Val Test
+Group 0 (3 shown / 14 currencies)
+Australia (AUD) +0.031 -0.014 +0.062 +0.042 +0.002 +0.026 +0.013 +0.024
+South Korea (KRW) +0.211 +0.138 +0.064 +0.033 -0.026 +0.080 -0.017 +0.027
+New Zealand (NZD) +0.074 +0.022 +0.072 +0.060 -0.004 +0.040 +0.014 +0.026
+Group 1 (5 shown / 14 currencies)
+Bosnia-Herz. (BAM) -0.126 -0.085 +0.014 -0.002 +0.031 +0.040 +0.013 -0.006
+Euro area (EUR) -0.103 -0.080 +0.021 -0.002 +0.026 +0.037 +0.006 -0.007
+N. Macedonia (MKD) -0.119 -0.065 +0.014 -0.001 +0.037 +0.042 +0.012 -0.006
+Romania (RON*) -0.138 -0.223 -0.023 -0.047 +0.031 +0.045 +0.004 +0.000
+Serbia (RSD*) -0.096 -0.179 +0.108 -0.005 +0.033 +0.033 +0.113 +0.028
+Group 2 / RFECV list (2 shown / 11 currencies)
+China (CNY) +0.125 -0.048 +0.025 -0.004 +0.098 +0.058 +0.040 +0.034
+Japan (JPY) +0.162 +0.003 +0.009 +0.019 +0.051 +0.041 +0.027 +0.031
+Group 2 / alternative table list (Japan repeated)
+Japan (JPY) -0.109 -0.039 -0.088 -0.081 +0.011 +0.048 +0.034 +0.036
+Scores are decimal R2, relative to the training-average forecast. Green pairs have both validation and test R2 > 0.03. The source selects
+countries using these outcomes; EUR is an explicit exception. Japan appears twice under different feature lists, not as two currencies. *
+Source flags high inflation. Networks use early stopping.
+Reading the result. The 8-unit network leads the reported neural models for AUD/NZD; deeper networks show gains
+for several European currencies and CNY/JPY. Ridge remains stronger for KRW; no model dominates this selected
+screen. [2]
+Benchmark matters. Here, R2 = 3% means 3% lower squared error than the training-average FX forecast. It
+does not establish improvement over a no-change forecast, and is not 3% lower RMSE.
+The supplied table omits other currencies and a full-panel aggregate. Complete grouping dates and preprocessing/model exports still need
+verification.
+Group COST 2 | FX forecasting | 2 December 2026 1 / 2

@@ -475,6 +475,28 @@ The repository includes a download helper that:
 - normalizes filenames and creates the required local folder structure;
 - keeps raw, ingested, and processed datasets out of Git via `.gitignore`, while retaining data documentation.
 
+## Expanded forecasting dataset
+
+Run `.venv/bin/python scripts/build_forecast_dataset.py` to build the versioned
+39-currency monthly panel and neural sequences under
+`data/processed/forecast_dataset_v1/`. The export has 26 local and 4 shared
+predictors: the original baseline, lagged domestic NEER, correlation/policy
+features, training-fitted regime flags and selected dated announcement fields.
+It includes a feature dictionary, source provenance, coverage, split-mature
+targets, masks, fixed groups, hashes and consistency checks. Sparse announcement
+fields represent last documented assertions, not a complete current regime panel.
+See [the dataset guide](docs/data/forecast_dataset.md) for schemas and loader use.
+
+The [policy-enriched v2 audit](docs/data/currency_policy_audit.md) checks the full
+39-currency roster plus AED/HKD/SAR, adds dated public policy assertions and
+preserves two pinned IRR regime/anchor histories for descriptive analysis. Build
+it with `.venv/bin/python scripts/build_currency_policy_dataset.py --archive`
+after running `scripts/download_regime_data.py`. Retrospective IRR labels stay
+outside forecasting inputs; the original v1 bundle is preserved.
+
+The [weekly progress draft for 16–22 November](docs/reports/weekly_progress_2026-11-16.md)
+summarizes the economic case study, current forecast results, dataset and next experiments.
+
 ## Notes on the BIS series
 
 Default source archives are listed on [BIS bulk downloads](https://data.bis.org/bulkdownload).
@@ -498,3 +520,149 @@ Starting references from the project brief; verify bibliographic details before 
 - Store results and raw datasets outside version control.
 - Keep notebooks focused and well commented.
 - Raise issues for missing dataset files or model reproduction steps.
+
+### Nicole-method follow-up and two-page results
+
+The [17 November results](docs/reports/two_page_results_2026-11-17.md) adapt her
+RFE/cluster Ridge approach to our available policy dataset. They use matched
+chronological folds and original held-out returns, with fit-specific memberships,
+preprocessing and feature selection. This is distinct from reproducing her
+35-feature external input study. The numerical gains do not pass the development
+gate for increasing neural complexity.
+
+```bash
+.venv/bin/python scripts/run_nicole_adapted_experiment.py
+.venv/bin/python scripts/build_two_page_results.py
+```
+
+The experiment requires the local BIS snapshot and v2 feature dictionary/metadata.
+It exports predictions, selections, tuning scores, fitted metadata, input-noise
+sensitivity and paired block intervals to `reports/forecasting/nicole_adapted_2026-11-17/`.
+The report builder uses optional report dependencies (`pip install -e '.[reports]'`).
+
+### Client-literature follow-up: 30 November
+
+The [new results note](docs/reports/literature_check_2026-11-30.md) isolates the
+dated-policy fields and tests two domestic-fundamental by global-stress
+interactions, with Ridge and elastic net. The [literature bridge](docs/data/client_literature_bridge.md)
+links the client's three starting papers to the design and its limitations.
+All ten models use the same 4,172 targets, and the original Ridge forecasts
+reproduce to 1e-10. The additions do not improve aggregate errors in this screen.
+
+```bash
+.venv/bin/python scripts/run_literature_quick_win.py
+.venv/bin/python scripts/build_literature_readout.py
+```
+
+The run uses the verified cached chronological input bundle from 17 November;
+it does not download a new predictor dataset. Predictions, per-currency skill,
+directional counts, fitted coefficients, coverage and hashes are exported under
+`reports/forecasting/literature_screen_2026-11-30/`. The results note documents
+the temporary runtime used to work around macOS-offloaded environment files.
+
+### Incremental clustering checks: 30 November
+
+The [new clustering readout](docs/reports/clustering_iteration_2026-11-30.md)
+separates group-specific fitting from group-specific feature selection using
+the saved pooled ten-feature lists. The matched grouped model scores 4.737 mean
+currency RMSE versus 4.765 pooled and 4.707 for the simple currency mean. It also
+reports window/disclosure sensitivities, noisy membership/routing refits and a
+bounded selection diagnostic. Historical results remain exploratory.
+
+```bash
+.venv/bin/python scripts/run_clustering_iteration.py
+.venv/bin/python scripts/build_clustering_iteration_readout.py
+```
+
+See [reproduction instructions](docs/reports/clustering_iteration_reproduction.md)
+for dependencies, scoped checks and the existing local runtime workaround.
+
+### Multi-angle diagnostics and the next bounded action
+
+The [new analysis](docs/reports/forecast_diagnostics_2026-11-30.md) diagnoses
+the 18-month sensitivity, reruns feature selection at that window and then tests
+a tuning-selected blend with the currency mean. The apparent average gain is
+concentrated: omitting Argentina's score reverses it. The reselected grouped
+model and blend win only 12/39 currencies and have worse MAE than the mean.
+Neither clears the predefined progression gate.
+
+```bash
+.venv/bin/python scripts/run_forecast_diagnostics.py
+.venv/bin/python scripts/build_forecast_diagnostics_report.py
+```
+
+The builder creates a two-page PDF and detailed Markdown analysis. Use
+`--analysis-only` on the runner to regenerate verified diagnostic tables without
+repeating fits. See [commands and scope](docs/reports/forecast_diagnostics_reproduction.md).
+
+### Core neural forecasting experiment: 1 December
+
+The original project comparison is now executed: 39 currencies, monthly expanding
+fits from January 2010, horizons 1/3/12 months, four required benchmarks and shared,
+currency-embedding and independent neural networks. A historical-mean control is
+also retained. The credit ablation uses matched training and forecast rows.
+Clustering, RFE, announcement and retrospective regime inputs are excluded.
+
+The [16-page report and Markdown companion](docs/reports/neural_project_2026-12-01.md)
+open with six visual results pages, followed by ten appendix pages. They
+show that the random walk leads all six full-panel comparisons on mean currency
+RMSE ratios. Small EMDE linear-benchmark wins and mixed credit effects are
+reported separately. Epoch counts and elastic-net penalties use pre-2010 data; the primary
+neural forecast averages three seeds. 51 focused tests and an independent review
+support the run. CW interpretation distinguishes nominal OLS references from
+descriptive penalized/neural statistics.
+
+For a live discussion, use the [weekly TA briefing](docs/reports/ta_briefing_2026-12-01.md)
+and its PDF in `output/pdf/fx_ta_briefing_2026-12-01.pdf`. It condenses the same
+frozen results across the week's policy, clustering and neural work, explains the
+completed work, and gives concrete next decisions. Six presentation pages lead
+into a reference page defining credit on/off, the network architectures and the metrics.
+The [content review and presenter notes](docs/reports/weekly_review_2026-12-01.md)
+explain which claims are supported, reconcile the metrics, and give a five-minute talk track.
+The separate [TA-reviewed version 2](docs/reports/ta_briefing_v2_2026-12-01.md)
+foregrounds progress and elastic-net benchmarks, adds saved training/validation
+histories, capacity and seed diagnostics, and retains explicit pending work.
+See the [TA feedback response table](docs/reports/ta_feedback_response_2026-12-01.md).
+Rebuild this version with `MPLBACKEND=Agg .venv/bin/python scripts/build_ta_revision.py`.
+For the ten-minute meeting, use the [four-page version](docs/reports/ta_10min_2026-12-01.md)
+and [timed delivery notes](docs/reports/ta_10min_2026-12-01_notes.md). Keep version 2
+as backup. Rebuild with `MPLBACKEND=Agg .venv/bin/python scripts/build_ta_ten_minute.py`.
+The [combined meeting version](docs/reports/ta_meeting_blend_2026-12-01.md)
+keeps the ten-minute pacing and restores the original architecture, group and
+currency-level visuals. Four presentation pages are followed by a plain-language
+network appendix for questions. Its two source reports remain unchanged. Rebuild with
+`MPLBACKEND=Agg .venv/bin/python scripts/build_ta_meeting_blend.py`.
+Seaborn generates the vertical bar charts with fixed network colors; pdfLaTeX
+typesets the report from the generated `.tex` source alongside the Markdown. Rebuild it with
+`MPLBACKEND=Agg .venv/bin/python scripts/build_ta_briefing.py`.
+
+```bash
+.venv/bin/python scripts/run_neural_project.py
+.venv/bin/python scripts/analyze_neural_project.py
+MPLBACKEND=Agg .venv/bin/python scripts/build_neural_project_report.py
+```
+
+See [reproduction and runtime instructions](docs/reports/neural_project_reproduction.md)
+for safe resume, parallel cases, exclusions, matched support and the archived outputs.
+
+The separate [deeper-network follow-up](docs/reports/deep_neural_2026-12-01.md)
+compares a 16-unit width control with validation-selected 16→8 or 16→8→4 networks
+on the original matched forecast support. Individual models improve versus their
+original versions in all six settings, but no deeper model beats no change or
+elastic net on full-panel mean currency RMSE ratios. The original forecasts are
+preserved. This is historical development evidence, not a fresh holdout.
+Use [the cached-results notebook](notebooks/06_deeper_network_results.ipynb) to
+inspect scores, selection, groups and paired uncertainty without training.
+See [the follow-up reproduction guide](docs/reports/deep_neural_reproduction.md)
+for frozen selection rules, checkpointing, limitations and commands.
+
+The latest two-page FX update is
+[`fx_client_update_2026-12-02.pdf`](output/pdf/fx_client_update_2026-12-02.pdf).
+It compares progress since November and centers the supplied cluster-neural
+results, alongside the separate depth comparison and Fed-feature negative
+result. Benchmarks are kept separate, and follow-ups reflect the TA meeting notes.
+The update restores the full supplied validation/test table and original
+start-month feature chart, with separate numeric Fed-policy and dollar-credit
+visuals. Visible references are omitted; source provenance remains in the audit.
+[Source audit and reproduction](docs/reports/client_update_2026-12-02_review.md)
+document which claims were verified and which teammate outputs still need full exports.

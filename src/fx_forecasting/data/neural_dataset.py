@@ -88,7 +88,11 @@ def _fit_transform(values: np.ndarray, dates: pd.PeriodIndex, cutoff: pd.Period,
 
 def build_neural_dataset(panel: FeaturePanel, groups: dict, *, lookback: int = 12,
                          horizons: tuple[int, ...] = (1, 3, 12),
-                         fit_end: str = "2019-12", validation_end: str = "2022-12") -> NeuralDataset:
+                         fit_end: str = "2019-12", validation_end: str = "2022-12",
+                         local_features: tuple[str, ...] = LOCAL_FEATURES,
+                         global_features: tuple[str, ...] = GLOBAL_FEATURES,
+                         optional_local: tuple[str, ...] = OPTIONAL_LOCAL,
+                         optional_global: tuple[str, ...] = ()) -> NeuralDataset:
     """Build one full-history bundle; masks enforce split-specific target maturity.
 
     Learned transforms use only monthly feature cells available by fit_end.
@@ -99,6 +103,13 @@ def build_neural_dataset(panel: FeaturePanel, groups: dict, *, lookback: int = 1
         raise ValueError("lookback must be a positive integer")
     if not horizons or len(set(horizons)) != len(horizons) or any(isinstance(h, bool) or not isinstance(h, int) or h < 1 for h in horizons):
         raise ValueError("horizons must be distinct positive integers")
+    for names, optional, frame in ((local_features, optional_local, panel.local),
+                                    (global_features, optional_global, panel.global_features)):
+        if (not names or len(set(names)) != len(names) or len(set(optional)) != len(optional)
+                or not set(optional).issubset(names)):
+            raise ValueError("Feature schema must be unique and contain its optional fields")
+        if not set(names).issubset(frame.columns):
+            raise KeyError(f"Feature columns missing: {sorted(set(names)-set(frame.columns))}")
     dates = panel.fx.index
     if len(dates) < lookback or not dates.equals(pd.period_range(dates.min(), dates.max(), freq="M")):
         raise ValueError("Need a complete ascending monthly calendar at least as long as lookback")
@@ -114,19 +125,21 @@ def build_neural_dataset(panel: FeaturePanel, groups: dict, *, lookback: int = 1
             if [currencies[i] for i in group["indices"]] != group["currencies"]:
                 raise ValueError("Group channel indices do not match currency IDs")
     index = pd.MultiIndex.from_product([dates, currencies], names=["period", "currency"])
-    local = panel.local.reindex(index)[list(LOCAL_FEATURES)].to_numpy(dtype=float).reshape(len(dates), len(currencies), -1)
-    global_values = panel.global_features.reindex(dates)[list(GLOBAL_FEATURES)].to_numpy(dtype=float)
-    local_values, local_mask, local_stats = _fit_transform(local, dates, train_end, LOCAL_FEATURES, OPTIONAL_LOCAL)
-    global_scaled, global_mask, global_stats = _fit_transform(global_values, dates, train_end, GLOBAL_FEATURES)
+    local = panel.local.reindex(index)[list(local_features)].to_numpy(dtype=float).reshape(len(dates), len(currencies), -1)
+    global_values = panel.global_features.reindex(dates)[list(global_features)].to_numpy(dtype=float)
+    local_values, local_mask, local_stats = _fit_transform(local, dates, train_end, local_features, optional_local)
+    global_scaled, global_mask, global_stats = _fit_transform(global_values, dates, train_end, global_features, optional_global)
     carried = np.zeros(local.shape, dtype=bool)
     provenance = panel.provenance.reindex(index)
     for feature, flags in (("rate_diff", ("policy_carried_domestic", "policy_carried_us")),
                            ("inflation_diff", ("inflation_carried_domestic", "inflation_carried_us"))):
+        if feature not in local_features:
+            continue
         flag = np.zeros(len(index), dtype=bool)
         for name in flags:
             if name in provenance:
                 flag |= provenance[name].fillna(False).to_numpy(dtype=bool)
-        j = LOCAL_FEATURES.index(feature)
+        j = local_features.index(feature)
         carried[..., j] = flag.reshape(len(dates), len(currencies)) & local_mask[..., j]
     origin_positions = np.arange(lookback-1, len(dates))
     origins = dates[origin_positions]
@@ -155,8 +168,9 @@ def build_neural_dataset(panel: FeaturePanel, groups: dict, *, lookback: int = 1
     if not all(np.isfinite(arrays[name]).all() for name in ("X_local", "X_global", "Y")):
         raise ValueError("Nonfinite numeric tensor encountered")
     metadata = {
-        "schema_version": 1, "currencies": currencies, "local_features": list(LOCAL_FEATURES),
-        "global_features": list(GLOBAL_FEATURES), "optional_local": list(OPTIONAL_LOCAL),
+        "schema_version": 1, "currencies": currencies, "local_features": list(local_features),
+        "global_features": list(global_features), "optional_local": list(optional_local),
+        "optional_global": list(optional_global),
         "horizons": list(horizons), "lookback": lookback,
         "fit_end": fit_end, "validation_end": validation_end, "data_end": str(dates.max()),
         "preprocessing": {"local": local_stats, "global": global_stats, "fit_end": fit_end,
@@ -214,10 +228,16 @@ def save_neural_dataset(dataset: NeuralDataset, output_dir: Path) -> list[str]:
 
 
 def _view(metadata: dict, feature_view: str, with_credit: bool):
-    if feature_view not in ("fx", "macro"):
-        raise ValueError("feature_view must be 'fx' or 'macro'")
-    local = [i for i, name in enumerate(metadata["local_features"]) if feature_view == "macro" or name.startswith("fx_change_") or name == "volatility_12m"]
-    global_columns = [] if feature_view == "fx" else list(range(len(metadata["global_features"]))) if with_credit else [metadata["global_features"].index("usd_neer_change")]
+    if feature_view not in ("fx", "macro", "context"):
+        raise ValueError("feature_view must be 'fx', 'macro' or 'context'")
+    baseline = metadata.get("baseline_features", {"local": metadata["local_features"],
+                                                   "global": metadata["global_features"]})
+    local = [i for i, name in enumerate(metadata["local_features"])
+             if feature_view == "context" or (feature_view == "macro" and name in baseline["local"])
+             or (feature_view == "fx" and (name.startswith("fx_change_") or name == "volatility_12m"))]
+    global_columns = [i for i, name in enumerate(metadata["global_features"])
+                      if feature_view != "fx" and (feature_view == "context" or name in baseline["global"])
+                      and (with_credit or name not in ("usd_credit_log_stock", "usd_credit_yoy"))]
     mandatory = [i for i in local if metadata["local_features"][i] not in metadata["optional_local"]]
     return local, global_columns, mandatory
 
@@ -248,8 +268,9 @@ def select_cluster_dataset(dataset: NeuralDataset, *, method: str = "adjusted_av
     take = np.ones(len(a["origins"]), dtype=bool) if split == "all" else a["split"] == split
     if complete_inputs:
         take &= a["X_local_mask"][:, :, ids, :][:, :, :, mandatory].all(axis=(1, 2, 3))
-        if glob:
-            take &= a["X_global_mask"][:, :, glob].all(axis=(1, 2))
+        mandatory_global = [i for i in glob if meta["global_features"][i] not in meta.get("optional_global", [])]
+        if mandatory_global:
+            take &= a["X_global_mask"][:, :, mandatory_global].all(axis=(1, 2))
     target_mask = a["Y_mask"][:, ids, :][:, :, hs]
     take &= target_mask.all(axis=(1, 2)) if require_all_targets else target_mask.any(axis=(1, 2))
     return NeuralBatch(
@@ -282,11 +303,15 @@ def eligibility_tables(dataset: NeuralDataset) -> tuple[pd.DataFrame, pd.DataFra
         for group in definition["clusters"]:
             ids = group["indices"]
             target = a["Y_mask"][:, ids, :]
-            for view, with_credit, label in (("fx", False, "fx"), ("macro", False, "macro_without_credit"), ("macro", True, "macro")):
+            views = [("fx", False, "fx"), ("macro", False, "macro_without_credit"), ("macro", True, "macro")]
+            if "baseline_features" in meta:
+                views += [("context", False, "context_without_credit"), ("context", True, "context")]
+            for view, with_credit, label in views:
                 _, global_columns, mandatory = _view(meta, view, with_credit)
                 eligible = a["X_local_mask"][:, :, ids, :][:, :, :, mandatory].all(axis=(1, 2, 3))
-                if global_columns:
-                    eligible &= a["X_global_mask"][:, :, global_columns].all(axis=(1, 2))
+                mandatory_global = [i for i in global_columns if meta["global_features"][i] not in meta.get("optional_global", [])]
+                if mandatory_global:
+                    eligible &= a["X_global_mask"][:, :, mandatory_global].all(axis=(1, 2))
                 for j, horizon in enumerate(meta["horizons"]):
                     frame = pd.DataFrame({"method": definition["method"], "k": definition["k"],
                                           "cluster": group["cluster"], "n_currencies": len(ids), "view": label,
