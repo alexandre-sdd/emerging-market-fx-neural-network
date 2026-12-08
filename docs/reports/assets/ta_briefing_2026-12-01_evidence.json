@@ -1,0 +1,81 @@
+{
+  "created_at_utc": "2026-12-01T15:33:13.134092+00:00",
+  "pdf_pages": 7,
+  "page_words": [
+    212,
+    377,
+    197,
+    255,
+    228,
+    243,
+    402
+  ],
+  "fit_manifest_sha256": "9bba4d7553735aae9fb31ae17f5c68109dafd22573ecfbd59ec71e37f469a4cb",
+  "analysis_manifest_sha256": "0bb8199bf8ccdc956fb88241370260fbcccbc0542b0a7bd8916716b27990c899",
+  "validation_sha256": "b2a3924c5edb4940bb764e9cd9f4583283994c959277634b416afa05a159ce31",
+  "focused_tests_passed_in_frozen_study": 51,
+  "models_refitted": false,
+  "full_report_preserved": {
+    "output/pdf/fx_neural_project_2026-12-01.pdf": "f833df8f578aa7c227f1de7b3961a54d0d8d31b05595adbb09ee697d50927f60",
+    "docs/reports/neural_project_2026-12-01.md": "86ec2e99a51ba9fbe548ef4d75225e4666c91373815622d8c7841dcf18243a3a",
+    "docs/reports/assets/neural_project_2026-12-01_evidence.json": "d6306cfa6a7fa9ee42f3ae0b95fdd148b0dc9b8590af2234e90664cedc692268"
+  },
+  "source_report_builder_sha256": "acd40cbd19532abc46b35843cc0d59ff7ae81fe7ba72ace1b7696af0fe5c6ef7",
+  "builder_sha256": "0825d5bd46300a9f2813d0f13d0bf1668f9deb48521a8a7d72f8f2c80871f0e2",
+  "typesetting_engine": "pdfLaTeX",
+  "plotting_library": "seaborn 0.13.2",
+  "network_colors": {
+    "nn_shared": "#245B91",
+    "nn_embedding": "#087F7A",
+    "nn_individual": "#A94B22"
+  },
+  "latex_source_sha256": "6dfb8cc04c272deee673ca0a2bba48d0edef4bed10cfbcd58769fa264548ea80",
+  "latex_log_sha256": "2a4ada4908790470f47468ef321363711d4423d06ff46396cb15e25e0703450b",
+  "helper_sha256": {
+    "ta_briefing_latex.py": "5333c58c892b79e853de726952550d94fdc43db01b26c338bca5b50f8f212a7c",
+    "ta_briefing_visuals.py": "842b3002ba74d40f725f400a284f3f9deec67350246377caa76715698d69137b",
+    "review_weekly_results.py": "99cf4d8e0f2e8a166249fbb4c50fe9667611f4ef01bce8350511f73ea9f77f2f"
+  },
+  "weekly_review_sha256": "5a56336efac914372e643024278642aebcdf1b56d7c0b341f4213ae74eed99a4",
+  "pdf_sha256": "2f213c61201f43023b9950baeeae3709ac1edfc0400ed3da82265b75c30e3de5",
+  "markdown_sha256": "2fc6a884368c9d2f86321baf2e435ccac4f593ecf8633e31ea278546b1707895",
+  "figures": {
+    "docs/reports/assets/ta_briefing_2026-12-01_best_network_bars.png": "d9452ee3a4f41afa5074948bd80d1e40fc5d03dbdd5dbda15e45b27777845dd1",
+    "docs/reports/assets/neural_project_2026-12-01_target_timeline.png": "fb51721aa59890bf7b8b391b7bcad90987993ae6ef8aefd5076e3105da37ee6b",
+    "docs/reports/assets/ta_briefing_2026-12-01_architecture_bars.png": "613d468b0613536517674d81e9073de685bb9afcc8fabe80a4eb08469d849b06",
+    "docs/reports/assets/ta_briefing_2026-12-01_credit_intervals_sns.png": "143c4fe4265ddd9dd5802a577fdb82e10dae5a48e2a5559d8106c79e331395f9",
+    "docs/reports/assets/ta_briefing_2026-12-01_weekly_concentration.png": "3c36bb61479aa829b0f8e23644bfa82a413f62b926be4a53801dc7c77792827f",
+    "docs/reports/assets/ta_briefing_2026-12-01_currencies_sns.png": "c91998904d82f2a6e80922d0bc077b39f5937dc5c30cae7596a416982339ad21"
+  },
+  "rendered_pages": {
+    "tmp/pdfs/ta_briefing_2026-12-01/page-01.png": "a6d70ef40a61f985ae7e70d157e923f430aeb237bab2859f45e424862e38f0c0",
+    "tmp/pdfs/ta_briefing_2026-12-01/page-02.png": "2bc8d169cd8c6a58f200e7cb5892bf37897f0499aef59f11536e09f2778ca3e8",
+    "tmp/pdfs/ta_briefing_2026-12-01/page-03.png": "223cc62bc953c903ce3db50ff6a0365fd6a5a114c29fac1be97f0e931a830705",
+    "tmp/pdfs/ta_briefing_2026-12-01/page-04.png": "d884838d022de022100953576fbc408777fca0dd046cf8920bce1871c0820fb9",
+    "tmp/pdfs/ta_briefing_2026-12-01/page-05.png": "7f872fb4ddee6d0a1c8fff0488e80cae4dde4b5b557b332b2cc4a712266537ce",
+    "tmp/pdfs/ta_briefing_2026-12-01/page-06.png": "7ca49d617dc899e9ab34974f480a205de4c57ab845bf01f70ea2293568d0966e",
+    "tmp/pdfs/ta_briefing_2026-12-01/page-07.png": "d35f3433f245f0365f289f17b07db46fd48772387adffd35492234fd92c76a16"
+  },
+  "presentation_review": {
+    "completed_at_utc": "2026-12-01T15:33:33.210240+00:00",
+    "changed_pages_inspected": [
+      4
+    ],
+    "unchanged_content_pages_previously_inspected": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "checks": [
+      "Credit rationale added before results",
+      "Seven-page layout retained; no clipping or overlaps",
+      "Original project question and intended financing signal distinguished",
+      "Numerical results and long report unchanged"
+    ],
+    "reviewed_pdf_sha256": "2f213c61201f43023b9950baeeae3709ac1edfc0400ed3da82265b75c30e3de5",
+    "presenter_notes_sha256": "e6ff95ed9a61d460a473885b1a02fed17a31459b0471cfcfc8587a3e44c17f40"
+  }
+}

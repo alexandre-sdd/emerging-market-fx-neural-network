@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset_version": "context-v1",
+  "fit_start": "2011-01",
+  "fit_end": "2019-12",
+  "validation_end": "2022-12",
+  "lookback": 12,
+  "horizons": [1, 3, 12],
+  "correlation_window": 9,
+  "return_view": "raw",
+  "peer_method": "adjusted_average",
+  "peer_k": 3,
+  "minimum_peers": 2,
+  "minimum_threshold_months": 36,
+  "neer_reference_lag_months": 1,
+  "announcement_delay_months": 0,
+  "announcement_recent_months": 3,
+  "seed": 42,
+  "arrangement_feature_updates": {
+    "cny_2005_reform": {"announced_basket_reference": 1, "announced_usd_daily_band_pct": 0.3},
+    "cny_2007_band": {"announced_usd_daily_band_pct": 0.5},
+    "cny_2010_flexibility": {"announced_basket_reference": 1},
+    "cny_2012_band": {"announced_usd_daily_band_pct": 1.0},
+    "cny_2014_band": {"announced_usd_daily_band_pct": 2.0},
+    "cny_2015_parity": {},
+    "dkk_1998_erm2_parameters": {"announced_eur_band_pct": 2.25},
+    "myr_2005_managed_float": {"announced_basket_reference": 1},
+    "chf_2011_eur_floor": {"announced_eur_floor_active": 1, "announced_eur_floor_level": 1.2},
+    "chf_2015_floor_discontinued": {"announced_eur_floor_active": 0, "announced_eur_floor_level": null}
+  }
+}

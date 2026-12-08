@@ -1,0 +1,156 @@
+FULL PANEL EXTRA ERROR (%)
+model           nn_deep_embedding  nn_deep_individual  nn_deep_shared
+horizon credit                                                       
+1       False               1.803               2.455           1.483
+        True                1.949               2.193          14.418
+3       False              10.147               3.481           2.905
+        True                4.493               4.420          15.483
+12      False               8.457               8.515           5.976
+        True                2.071               5.429          11.632
+GROUP DEEP BELOW RW {'advanced': 0, 'all': 0, 'emerging_and_developing': 0}
+CURRENCY WINS              model  horizon  credit  n_currencies_beating_rw  direction_accuracy  rmse_ratio_vs_rw
+ nn_deep_embedding        1   False                        6            0.503893          1.007975
+ nn_deep_embedding        1    True                        3            0.504282          1.004295
+ nn_deep_embedding        3   False                        0            0.483681          1.069870
+ nn_deep_embedding        3    True                        4            0.507275          1.020229
+ nn_deep_embedding       12   False                        4            0.470937          0.991220
+ nn_deep_embedding       12    True                       10            0.533333          0.962892
+nn_deep_individual        1   False                        5            0.504153          1.004003
+nn_deep_individual        1    True                        3            0.510771          1.004296
+nn_deep_individual        3   False                        5            0.506357          0.987734
+nn_deep_individual        3    True                        3            0.516581          1.013144
+nn_deep_individual       12   False                        8            0.510193          0.986140
+nn_deep_individual       12    True                        6            0.535537          0.956043
+    nn_deep_shared        1   False                        5            0.486504          1.012841
+    nn_deep_shared        1    True                        1            0.506878          1.072153
+    nn_deep_shared        3   False                        2            0.489972          1.021398
+    nn_deep_shared        3    True                        2            0.523398          1.076731
+    nn_deep_shared       12   False                        6            0.488705          1.037352
+    nn_deep_shared       12    True                       12            0.574518          1.031773
+PAIRED random_walk n 18 below 0 CI below 0 CI above 16
+PAIRED elastic_net n 18 below 0 CI below 0 CI above 15
+PAIRED nn_shared n 6 below 2 CI below 0 CI above 2
+PAIRED nn_embedding n 6 below 1 CI below 1 CI above 2
+PAIRED nn_individual n 6 below 6 CI below 3 CI above 0
+PAIRED nn_wide_shared n 6 below 0 CI below 0 CI above 2
+PAIRED nn_wide_embedding n 6 below 4 CI below 1 CI above 1
+PAIRED nn_wide_individual n 6 below 6 CI below 4 CI above 0
+SHARED DELTAS vs OLD
+ horizon  credit  difference      low    high
+       1   False    -0.00241 -0.00945 0.00589
+       1    True     0.12508  0.07972 0.17688
+       3   False     0.00222 -0.01013 0.01295
+       3    True     0.13044  0.05543 0.20759
+      12   False    -0.01245 -0.06402 0.02486
+      12    True     0.08028 -0.07737 0.21735
+SEED RANGE EXTRA (%)
+                                     min    max
+horizon credit model                           
+1       False  nn_deep_embedding    1.80   3.51
+               nn_deep_individual   4.04   5.41
+               nn_deep_shared       3.43   7.55
+        True   nn_deep_embedding    1.98   3.52
+               nn_deep_individual   3.85   4.44
+               nn_deep_shared       4.21  58.77
+3       False  nn_deep_embedding    5.81  40.56
+               nn_deep_individual   6.96   8.42
+               nn_deep_shared       5.24  16.12
+        True   nn_deep_embedding    4.35  24.93
+               nn_deep_individual   9.68  12.83
+               nn_deep_shared       5.62  62.29
+12      False  nn_deep_embedding    8.19  10.26
+               nn_deep_individual  13.53  18.41
+               nn_deep_shared      10.34  27.52
+        True   nn_deep_embedding    4.33   9.40
+               nn_deep_individual  12.34  13.10
+               nn_deep_shared       3.69  64.37
+CURRENCY COLS ['model', 'horizon', 'credit', 'seed', 'currency', 'group', 'n', 'mse', 'mae', 'rw_mse', 'n_directional', 'n_direction_correct', 'n_near_zero_actual', 'n_near_zero_prediction', 'rmse', 'rw_rmse', 'rmse_ratio_vs_rw', 'r2_vs_rw_pct', 'direction_accuracy']
+Historical development follow-up; conditional uncertainty, no formal neural p-values
+model            ar1  currency_mean  ...  random_walk  taylor
+horizon credit                       ...                     
+1       False   0.87           0.20  ...          0.0    1.46
+        True    0.87           0.20  ...          0.0    1.46
+3       False   1.77           0.72  ...          0.0    4.47
+        True    1.77           0.72  ...          0.0    4.47
+12      False   8.34           4.50  ...          0.0   14.18
+        True    8.34           4.50  ...          0.0   14.18
+
+[6 rows x 14 columns]
+    horizon  credit  ...  validation_ratio  parameter_count
+0         1   False  ...          1.001350              353
+1         1   False  ...          1.020147              225
+2         1   False  ...          1.006971              463
+3         1   False  ...          1.008616              335
+4         1   False  ...          1.030962            15015
+5         1   False  ...          1.049759             8775
+6         1    True  ...          0.981141              417
+7         1    True  ...          1.010023              257
+8         1    True  ...          1.028547              495
+9         1    True  ...          1.014585              367
+10        1    True  ...          1.046821            16263
+11        1    True  ...          1.053899            10023
+12        3   False  ...          1.011057              353
+13        3   False  ...          1.043374              225
+14        3   False  ...          1.030636              495
+15        3   False  ...          1.033208              335
+16        3   False  ...          1.049757            15015
+17        3   False  ...          1.075417             8775
+18        3    True  ...          0.958889              417
+19        3    True  ...          1.048592              257
+20        3    True  ...          1.029907              527
+21        3    True  ...          1.046581              367
+22        3    True  ...          1.061570            15015
+23        3    True  ...          1.067194            10023
+24       12   False  ...          1.124228              353
+25       12   False  ...          1.152109              225
+26       12   False  ...          1.157367              463
+27       12   False  ...          1.136372              335
+28       12   False  ...          1.185370            15015
+29       12   False  ...          1.215466             8775
+30       12    True  ...          0.998522              417
+31       12    True  ...          1.057544              257
+32       12    True  ...          1.133475              495
+33       12    True  ...          1.053265              367
+34       12    True  ...          1.186347            15015
+35       12    True  ...          1.183634            10023
+
+[36 rows x 8 columns]
+     horizon  credit               model  ...  difference_pp  low_pp  high_pp
+0          1   False   nn_deep_embedding  ...           1.80    0.51     3.00
+1          1   False   nn_deep_embedding  ...           1.08    0.26     1.79
+2          1   False   nn_deep_embedding  ...           0.25   -0.50     0.91
+3          1   False   nn_deep_embedding  ...          -0.50   -1.57     0.34
+4          1   False  nn_deep_individual  ...           2.45    1.61     3.40
+..       ...     ...                 ...  ...            ...     ...      ...
+322       12    True  nn_deep_individual  ...          -4.67   -7.90    -0.35
+323       12    True      nn_deep_shared  ...          11.63   -4.09    27.55
+324       12    True      nn_deep_shared  ...           9.85    0.74    18.10
+325       12    True      nn_deep_shared  ...           8.03   -7.74    21.73
+326       12    True      nn_deep_shared  ...           7.80   -1.58    19.72
+
+[72 rows x 7 columns]
+                       group  ...  direction_accuracy
+234                 advanced  ...            0.514123
+235                      all  ...            0.523398
+236  emerging_and_developing  ...            0.529924
+
+[3 rows x 6 columns]
+               model  horizon  ...  r2_vs_rw_pct  direction_accuracy
+3042  nn_deep_shared        3  ...     -7.415108            0.426396
+3043  nn_deep_shared        3  ...    -16.372997            0.502538
+3044  nn_deep_shared        3  ...    -34.022507            0.522843
+3045  nn_deep_shared        3  ...      2.036878            0.512690
+3046  nn_deep_shared        3  ...    -40.072555            0.553299
+3047  nn_deep_shared        3  ...    -57.838723            0.467005
+3048  nn_deep_shared        3  ...     -5.954206            0.548223
+3049  nn_deep_shared        3  ...   -111.646448            0.479730
+3050  nn_deep_shared        3  ...     -5.688213            0.520408
+3051  nn_deep_shared        3  ...    -23.462678            0.512690
+3052  nn_deep_shared        3  ...    -30.768420            0.558376
+3053  nn_deep_shared        3  ...    -60.978961            0.639594
+3054  nn_deep_shared        3  ...    -29.893174            0.568528
+3055  nn_deep_shared        3  ...    -32.796637            0.517766
+3056  nn_deep_shared        3  ...     -6.395927            0.517766
+
+[15 rows x 19 columns]
+ALL NOTEBOOK CODE CELLS EXECUTED

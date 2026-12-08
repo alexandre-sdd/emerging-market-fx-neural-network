@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "dataset_version": "context-v2-policies",
+  "fit_start": "2011-01",
+  "fit_end": "2019-12",
+  "validation_end": "2022-12",
+  "lookback": 12,
+  "horizons": [
+    1,
+    3,
+    12
+  ],
+  "correlation_window": 9,
+  "return_view": "raw",
+  "peer_method": "adjusted_average",
+  "peer_k": 3,
+  "minimum_peers": 2,
+  "minimum_threshold_months": 36,
+  "neer_reference_lag_months": 1,
+  "announcement_delay_months": 0,
+  "announcement_recent_months": 3,
+  "seed": 42,
+  "arrangement_feature_updates": {
+    "cny_2005_reform": {
+      "announced_basket_reference": 1,
+      "announced_usd_daily_band_pct": 0.3,
+      "announced_usd_peg_active": 0,
+      "announced_managed_float": 1,
+      "announced_exchange_band_active": 1
+    },
+    "cny_2007_band": {
+      "announced_usd_daily_band_pct": 0.5
+    },
+    "cny_2010_flexibility": {
+      "announced_basket_reference": 1
+    },
+    "cny_2012_band": {
+      "announced_usd_daily_band_pct": 1.0
+    },
+    "cny_2014_band": {
+      "announced_usd_daily_band_pct": 2.0
+    },
+    "cny_2015_parity": {},
+    "dkk_1998_erm2_parameters": {
+      "announced_eur_band_pct": 2.25,
+      "announced_exchange_band_active": 1,
+      "announced_eur_stability_target": 1
+    },
+    "myr_2005_managed_float": {
+      "announced_basket_reference": 1,
+      "announced_usd_peg_active": 0,
+      "announced_managed_float": 1
+    },
+    "chf_2011_eur_floor": {
+      "announced_eur_floor_active": 1,
+      "announced_eur_floor_level": 1.2
+    },
+    "chf_2015_floor_discontinued": {
+      "announced_eur_floor_active": 0,
+      "announced_eur_floor_level": null
+    },
+    "czk_2013_eur_floor": {
+      "announced_eur_floor_active": 1,
+      "announced_eur_floor_level": 27
+    },
+    "czk_2017_floor_exit": {
+      "announced_eur_floor_active": 0,
+      "announced_eur_floor_level": null,
+      "announced_floating_regime": 1
+    },
+    "mad_2015_basket_weights": {
+      "announced_basket_reference": 1,
+      "announced_basket_eur_weight": 0.6,
+      "announced_basket_usd_weight": 0.4
+    },
+    "mad_2018_band": {
+      "announced_basket_reference": 1,
+      "announced_exchange_band_active": 1,
+      "announced_basket_band_pct": 2.5,
+      "announced_basket_eur_weight": 0.6,
+      "announced_basket_usd_weight": 0.4
+    },
+    "mad_2020_band": {
+      "announced_exchange_band_active": 1,
+      "announced_basket_band_pct": 5
+    },
+    "huf_2001_current_crawl": {
+      "announced_crawl_active": 1
+    },
+    "huf_2001_crawl_exit": {
+      "announced_crawl_active": 0,
+      "announced_eur_stability_target": 1
+    },
+    "huf_2008_float": {
+      "announced_exchange_band_active": 0,
+      "announced_eur_stability_target": 0,
+      "announced_eur_band_pct": null,
+      "announced_floating_regime": 1
+    },
+    "rub_2014_float": {
+      "announced_exchange_band_active": 0,
+      "announced_basket_reference": 0,
+      "announced_basket_band_pct": null,
+      "announced_basket_eur_weight": null,
+      "announced_basket_usd_weight": null,
+      "announced_floating_regime": 1
+    },
+    "bam_2018_board_snapshot": {
+      "announced_currency_board": 1,
+      "announced_eur_peg_active": 1
+    },
+    "mkd_2014_eur_stability_snapshot": {
+      "announced_eur_stability_target": 1
+    },
+    "twd_2011_managed_float_snapshot": {
+      "announced_managed_float": 1,
+      "announced_floating_regime": 1
+    },
+    "hkd_2005_convertibility_zone": {
+      "announced_currency_board": 1,
+      "announced_usd_peg_active": 1,
+      "announced_exchange_band_active": 1
+    },
+    "sgd_20010222_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 0
+    },
+    "sgd_20010712_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 1
+    },
+    "sgd_20011010_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1
+    },
+    "sgd_20020102_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1
+    },
+    "sgd_20030710_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1
+    },
+    "sgd_20040412_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 0
+    },
+    "sgd_20081010_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 1
+    },
+    "sgd_20090414_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1
+    },
+    "sgd_20100414_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 0
+    },
+    "sgd_20101014_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1
+    },
+    "sgd_20120413_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1
+    },
+    "sgd_20160414_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 1
+    },
+    "sgd_20180413_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 0
+    },
+    "sgd_20200330_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 1
+    },
+    "sgd_20211014_policy": {
+      "announced_basket_reference": 1,
+      "announced_neer_band_policy": 1,
+      "announced_exchange_band_active": 1,
+      "announced_neer_slope_zero": 0
+    },
+    "thb_1997_float": {
+      "announced_floating_regime": 1
+    },
+    "myr_1999_peg_snapshot": {
+      "announced_usd_peg_active": 1
+    },
+    "ars_2025_usd_band": {
+      "announced_exchange_band_active": 1,
+      "announced_usd_peg_active": 0
+    },
+    "sar_2020_usd_peg_snapshot": {
+      "announced_usd_peg_active": 1
+    }
+  },
+  "descriptive_regime_history": true,
+  "additional_arrangement_features": {
+    "announced_currency_board": {
+      "description": "Last documented statement specifies a currency-board arrangement",
+      "units": "indicator"
+    },
+    "announced_usd_peg_active": {
+      "description": "Last documented statement explicitly retains or ends a single-USD peg",
+      "units": "indicator"
+    },
+    "announced_eur_peg_active": {
+      "description": "Last documented statement specifies a fixed EUR parity or its removal",
+      "units": "indicator"
+    },
+    "announced_eur_stability_target": {
+      "description": "Last documented statement specifies an EUR exchange-rate stability target",
+      "units": "indicator"
+    },
+    "announced_floating_regime": {
+      "description": "Last documented statement adopts a floating exchange-rate framework",
+      "units": "indicator"
+    },
+    "announced_managed_float": {
+      "description": "Last documented statement explicitly describes managed floating",
+      "units": "indicator"
+    },
+    "announced_crawl_active": {
+      "description": "Last documented statement retains or terminates preannounced crawling devaluation",
+      "units": "indicator"
+    },
+    "announced_neer_band_policy": {
+      "description": "Last documented statement uses an effective-exchange-rate policy band",
+      "units": "indicator"
+    },
+    "announced_neer_slope_zero": {
+      "description": "Last documented statement sets a zero appreciation slope (1) or positive appreciation (0)",
+      "units": "indicator"
+    },
+    "announced_exchange_band_active": {
+      "description": "Last documented statement retains or ends a daily, bilateral or basket band; basis stays in registry",
+      "units": "indicator"
+    },
+    "announced_basket_band_pct": {
+      "description": "Last documented basket-reference band half-width; not a bilateral daily limit",
+      "units": "percent each side"
+    },
+    "announced_basket_eur_weight": {
+      "description": "Explicitly published EUR weight in a policy basket",
+      "units": "fraction"
+    },
+    "announced_basket_usd_weight": {
+      "description": "Explicitly published USD weight in a policy basket",
+      "units": "fraction"
+    }
+  }
+}

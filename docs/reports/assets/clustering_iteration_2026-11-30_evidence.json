@@ -1,0 +1,24 @@
+{
+  "experiment_manifest": "reports/forecasting/clustering_iteration_2026-11-30/manifest.json",
+  "manifest_sha256": "d005cb4665eade67b181558c05301a477abb6ac61de2eaa61ab5de9a124cd225",
+  "report_sha256": "aedb6b5771ad03abd8322e0c677ff3834b2df15bbc27413ce5734e9b30c0e280",
+  "focused_tests_passed": 38,
+  "optional_dtw_deselected": true,
+  "primary_rmse": {
+    "A_baseline": 4.81538002773746,
+    "B_correlations": 4.772738190125408,
+    "F_all43": 4.783309088348858,
+    "G_rfe10": 4.765113544242169,
+    "H_cluster_all43": 4.78319797345024,
+    "I_cluster_rfe10": 4.7586835364338596,
+    "J_cluster_pooled_selection": 4.7372772375771115,
+    "currency_mean": 4.707375467749084,
+    "zero_change": 4.784046428881848
+  },
+  "figures": {
+    "docs/reports/assets/clustering_iteration_2026-11-30_primary.png": "99a921b7ab463c3429fe85c2ba99a34b4e96d2a16151d3c110eba6f02f0abe58",
+    "docs/reports/assets/clustering_iteration_2026-11-30_robustness.png": "04b541f218ad5dbed89b35e894cb7d7ca39d94a8f7223f5c904c161f863b5f36"
+  },
+  "feature_coverage_sha256": "22805dcb65272edb268e65b87db800b99422276535ecd31fecea5b6927dbe93a",
+  "builder_sha256": "5168de58d4a0f45dddc7045b23750e7adf36a972556814efac598fd0e7d67d96"
+}

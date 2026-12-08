@@ -1,0 +1,10 @@
+{
+  "checked_on": "2026-12-02",
+  "notebook_url": "https://github.com/alexandre-sdd/emerging-market-fx-neural-network/blob/main/notebooks/fx_cleaned.ipynb",
+  "notebook_cells": 68,
+  "scope": "Read current main through GitHub connector; only calendar split protocol verified. Worktree was not merged; new notebook scores do not replace supplied PDF results.",
+  "window_definition": "WINDOWS = [(y, y + 19) for y in range(2000, 2008)]",
+  "horizon_and_gap_months": 3,
+  "code_cell": 61,
+  "roll_masks_source": "def roll_masks(y0, y1, gap):\n    months = np.where((yrs >= y0) & (yrs <= y1))[0]; n = len(months)\n    n_tr, n_va = int(round(0.8 * n)), int(round(0.1 * n))\n    parts = {\"tr\": months[: n_tr - gap], \"va\": months[n_tr: n_tr + n_va - gap], \"te\": months[n_tr + n_va:]}\n    out = {}\n    for k, ix in parts.items():\n        m = np.zeros(T, bool); m[ix] = True; out[k] = m\n    return out\n"
+}

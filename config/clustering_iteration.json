@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "specified_on": "2026-11-30",
+  "purpose": "Incremental matched-feature clustering and component-refit stability checks, using only prior snapshots",
+  "input_bundle": "reports/forecasting/nicole_adapted_2026-11-17",
+  "announcement_bundle": "reports/forecasting/literature_screen_2026-11-30",
+  "pair_cache": "reports/clustering/context/rolling_correlations.parquet",
+  "output_bundle": "reports/forecasting/clustering_iteration_2026-11-30",
+  "horizon": 3,
+  "forecast_origin": "After all origin-month observations used by the original revised-history feature builder; month-end research convention, not a claim of release-time availability",
+  "fit_start": "2011-01",
+  "peer_k": 3,
+  "correlation_window": 9,
+  "l2_grid": [0.001, 0.01, 0.1, 1.0],
+  "primary_new_model": "J_cluster_pooled_selection",
+  "selection_rule": "Use the saved pooled RFE feature list separately at each initial and refit cutoff; tune grouped Ridge on preceding block. Never use a refit list in an earlier initial fit.",
+  "cached_models": ["A_baseline", "B_correlations", "F_all43", "G_rfe10", "H_cluster_all43", "I_cluster_rfe10", "zero_change", "currency_mean"],
+  "primary_pairs": [["H_cluster_all43", "F_all43"], ["J_cluster_pooled_selection", "G_rfe10"], ["I_cluster_rfe10", "J_cluster_pooled_selection"], ["J_cluster_pooled_selection", "currency_mean"], ["J_cluster_pooled_selection", "zero_change"]],
+  "folds": [
+    {"fold": 1, "initial_fit_end": "2013-12", "refit_end": "2016-12", "evaluation_end": "2019-12"},
+    {"fold": 2, "initial_fit_end": "2016-12", "refit_end": "2019-12", "evaluation_end": "2022-12"},
+    {"fold": 3, "initial_fit_end": "2019-12", "refit_end": "2022-12", "evaluation_end": "2026-08"}
+  ],
+  "window_sensitivity": {"windows": [6, 12, 18], "models": ["B_correlations", "J_cluster_pooled_selection"], "selection_refit": false},
+  "announcement_sensitivity": {"model": "C_announcements", "delay_months": [0, 1], "recent_months": 3, "effect_rule": "max(public month + delay, effective month)"},
+  "refit_noise": {
+    "fractions": [0.05, 0.10],
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "scope": "Recluster through each cutoff, rebuild peer descriptors and flags, perturb observed unbounded continuous training features, refit preprocessing and retune Ridge on clean tuning inputs. Saved pooled RFE lists remain frozen. This is not a full RFE-pipeline refit or a coherent primitive-data simulation.",
+    "membership_scale": "Each currency return SD over Jan2011..fit cutoff, ddof=0",
+    "global_shocks": "One innovation per feature/month, shared across currencies",
+    "continuous_blocks": ["baseline", "neer", "policy"],
+    "excluded": ["targets", "missingness", "currency identities", "carry flags", "correlations", "regime flags", "announcement states"]
+  },
+  "selection_noise": {"cutoff": "2016-12", "evaluation_fold": 1, "fraction": 0.10, "seeds": [0, 1], "scope": "Pooled 43-to-10 original forest RFE plus Ridge refit; clean memberships/descriptors and previously chosen clean penalty. Separate component diagnostic, not a full joint pipeline or a Monte Carlo confidence interval."},
+  "uncertainty": {"seed": 42, "reps": 500, "block_months": 6},
+  "limits": ["Previously inspected historical periods; all results are exploratory", "Revised BIS data and retrospective sample masks", "No new sources or untouched holdout", "Incomplete announcement ledger", "No neural or carry-profit claims", "Two selection-refit seeds are a bounded diagnostic, not ten-seed selection robustness"]
+}

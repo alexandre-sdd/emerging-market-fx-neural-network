@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "author_page": "https://www.ilzetzki.com/irr-data",
+  "citation": "Ilzetzki, Reinhart and Rogoff (2019), Exchange Arrangements Entering the 21st Century: Which Anchor Will Hold?, Quarterly Journal of Economics 134(2), 599-646",
+  "use": "Retrospective descriptive classifications and anchors; never forecast-eligible by historical reference date alone",
+  "files": {
+    "irr_regimes_2026_beta.xlsx": {"release": "October 2026 beta", "kind": "regime", "end": "2025-12", "url": "https://www.ilzetzki.com/_files/ugd/b3763a_3ca6759e41694e34a7c8d2be1f03f6d2.xlsx?dn=ERA_Classification_Monthly_1940-2025.xlsx"},
+    "irr_anchors_2026_beta.xlsx": {"release": "October 2026 beta", "kind": "anchor", "end": "2025-12", "url": "https://www.ilzetzki.com/_files/ugd/b3763a_4c0cbdb614a54dbda4ce87db5e20a0ee.xlsx?dn=Anchor_monthly_1946-2025.xlsx"},
+    "irr_regimes_2021_stable.xlsx": {"release": "November 2021 stable", "kind": "regime", "end": "2019-12", "url": "https://www.ilzetzki.com/_files/ugd/b3763a_242513d0fba24aa1a64be41c8f73d887.xlsx?dn=ERA_Classification_Monthly_1940-2019.xlsx"},
+    "irr_anchors_2021_stable.xlsx": {"release": "November 2021 stable", "kind": "anchor", "end": "2019-12", "url": "https://www.ilzetzki.com/_files/ugd/b3763a_7b72377cfe184f72ba0ad77dabbabae0.xlsx?dn=Anchor_monthly_1946-2019.xlsx"},
+    "irr_chronologies_2021.pdf": {"release": "August 2021 chronology", "kind": "chronology", "end": "2019-12", "url": "https://www.ilzetzki.com/_files/ugd/b3763a_41602460c30445c8b80a68b20bb68b10.pdf"}
+  }
+}

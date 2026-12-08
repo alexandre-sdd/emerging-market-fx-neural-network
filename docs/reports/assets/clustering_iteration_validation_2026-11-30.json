@@ -1,0 +1,71 @@
+{
+  "tests": 38,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "passed": 38,
+  "optional_dtw_deselected": true,
+  "scope": "Relevant forecasting, clustering, selection and perturbation invariants; no full-suite claim",
+  "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 MPLBACKEND=Agg MPLCONFIGDIR=/private/tmp/fx-context-mpl LOKY_MAX_CPU_COUNT=1 .venv/bin/python -S -u /private/tmp/fx-runtime-20261130/run.py -m pytest tests/test_clustering_iteration.py tests/test_iteration_stability.py tests/test_adapted_rfe.py tests/test_currency_context.py tests/test_literature_screen.py tests/test_currency_clustering.py -k 'not dtw_optional' -q",
+  "tested_source_sha256": {
+    "scripts/run_clustering_iteration.py": "e7260436b5bdcf5c978e170a5980c92f21dafea907c39cf7060be649e23475dc",
+    "src/fx_forecasting/evaluation/iteration_stability.py": "ba95baf5ac3c509c956cffba8482b16ac971e04b93af13fe1587320dc728db16",
+    "src/fx_forecasting/evaluation/adapted_rfe.py": "c4720558db2cd9311310232eb90dbe921092ed0c5983c7f8383deb89148874c4",
+    "src/fx_forecasting/evaluation/literature_screen.py": "53576a6103da9b128f9b204b28d2ef06da9ac425404615621ecd31cba92c03cd",
+    "tests/test_clustering_iteration.py": "8b69c2790f54fc9da937934836b1632cd13a756addf7daff67dc4a7c0b5fdc62",
+    "tests/test_iteration_stability.py": "d52883437cd1e17007749c02689fb2ea9073a32c6839f87cf3cc531dc33ca9d8",
+    "tests/test_adapted_rfe.py": "7c8b87146a995138678e227e8c2e2696d8af730b24b9bc7536d83649dd742af6",
+    "tests/test_currency_context.py": "9ff438929fb2581b5786150907b21ba8eb4e2de18b4944c29a2f069ea4e8365b",
+    "tests/test_literature_screen.py": "4bb07d521713cdbb014d5df3b7e72d44821d3cb6116779a103b19a3d09ede5cd",
+    "tests/test_currency_clustering.py": "db5db8741eb80cd4a800f7a433f3e2bf35955c0817cc230d78c850ed71665df2"
+  },
+  "junit_sha256": "37c8b22f35e4f97ff53974e5bbb03ffb4f9efaae6573c69343e9ca77f2624379",
+  "runtime_package_manifest": {
+    "purpose": "Exact-version temporary runtime for offloaded project packages; original venv unchanged",
+    "packages": [
+      {
+        "package": "numpy",
+        "version": "2.5.4",
+        "wheel": "numpy-2.5.4-cp315-cp315-macosx_11_0_arm64.whl",
+        "sha256": "81e3420b27048b65eb14c3acf0c174a8cb0e023277716110347d2dcb26026dad"
+      },
+      {
+        "package": "scipy",
+        "version": "1.18.1",
+        "wheel": "scipy-1.18.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "30f464bee641fa8e282577c7dce027308403213c6ca8270bba73285c91024bc5"
+      },
+      {
+        "package": "scikit-learn",
+        "version": "1.9.1",
+        "wheel": "scikit_learn-1.9.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "e1b468241f4a7a9a7a0d6479ad3cc47681cc151a4046c530f2777c3d68f08942"
+      },
+      {
+        "package": "pandas",
+        "version": "3.1.1",
+        "wheel": "pandas-3.1.1-cp315-cp315-macosx_11_0_arm64.whl",
+        "sha256": "1e13eb2650f438ee4acda9c50ab7692ea2bc2c5fd5959d1284c83bc7eb287e5e"
+      },
+      {
+        "package": "pyarrow",
+        "version": "26.0.1",
+        "wheel": "pyarrow-26.0.1-cp315-cp315-macosx_12_0_arm64.whl",
+        "sha256": "2c118754a0abe0bf20ef17432f95534ebb0ded37a48b6e8690cdd02625a86d97"
+      },
+      {
+        "package": "joblib",
+        "version": "1.6.0",
+        "wheel": "joblib-1.6.0-py3-none-any.whl",
+        "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+      },
+      {
+        "package": "threadpoolctl",
+        "version": "3.8.0",
+        "wheel": "threadpoolctl-3.8.0-py3-none-any.whl",
+        "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da"
+      }
+    ]
+  },
+  "result_files_replayed_exactly": 20
+}

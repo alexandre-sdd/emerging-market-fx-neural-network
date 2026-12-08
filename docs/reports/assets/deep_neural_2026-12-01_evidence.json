@@ -1,0 +1,14 @@
+{
+  "fit_manifest_sha256": "52341fe0a90e6570e6ab6fc7a2d61bd787008e8673504efcb334284d3c92a005",
+  "counts": {
+    "below_rw": 0,
+    "improves_old": 9,
+    "improves_wide": 10,
+    "improves_enet": 0
+  },
+  "figures": {
+    "docs/reports/assets/deep_neural_2026-12-01_bars.png": "44c9bd3360b2c87d73b901d841522cae96a3ca86a3989afac2c5f92dac7fa16e",
+    "docs/reports/assets/deep_neural_2026-12-01_training.png": "6fae9f989278344ff441cde2c76083a0d7b3d573eef504ba6583e6afc1d3e7d0"
+  },
+  "pdf_sha256": "2983e0a1758f24dc0ebd6f4af87cd6e86290a37a3e4e12957320d33b648428d1"
+}

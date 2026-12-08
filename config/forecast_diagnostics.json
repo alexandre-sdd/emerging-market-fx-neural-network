@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "specified_on": "2026-11-30",
+  "purpose": "Multi-angle diagnosis and bounded reruns of the already inspected 18-month candidate; no new sources and no fresh-holdout claim",
+  "base_bundle": "reports/forecasting/nicole_adapted_2026-11-17",
+  "iteration_bundle": "reports/forecasting/clustering_iteration_2026-11-30",
+  "output_bundle": "reports/forecasting/forecast_diagnostics_2026-11-30",
+  "pair_cache": "reports/clustering/context/rolling_correlations.parquet",
+  "horizon": 3,
+  "correlation_window": 18,
+  "rfe_keep": 10,
+  "l2_grid": [0.001, 0.01, 0.1, 1.0],
+  "forest": {"n_estimators": 60, "max_depth": 5, "min_samples_leaf": 40, "max_features": 0.5, "n_jobs": 1, "random_state": 0},
+  "folds": [
+    {"fold": 1, "initial_fit_end": "2013-12", "refit_end": "2016-12", "evaluation_end": "2019-12"},
+    {"fold": 2, "initial_fit_end": "2016-12", "refit_end": "2019-12", "evaluation_end": "2022-12"},
+    {"fold": 3, "initial_fit_end": "2019-12", "refit_end": "2022-12", "evaluation_end": "2026-08"}
+  ],
+  "round_1": {
+    "models": ["K_pooled18_reselected", "L_grouped18_reselected"],
+    "selection": "Rerun the unchanged 43-to-10 pooled forest selector separately at all four cutoffs using rebuilt 18-month correlations and flags. Share these dated lists between pooled/grouped Ridge; tune each procedure independently on preceding tuning data.",
+    "diagnostic_angles": ["period", "currency", "equal_currency_and_pooled_losses", "relative_currency_skill", "leave_one_currency_out_scoring", "large_realized_moves", "origin_volatility", "direction", "bias_and_prediction_amplitude", "feature_list_stability", "six_and_twelve_month_paired_blocks"]
+  },
+  "progression_gate": {
+    "candidate": "L_grouped18_reselected",
+    "reference": "currency_mean",
+    "rule": "All required: aggregate mean-currency RMSE and MAE lower than reference, RMSE lower in at least two of three folds, at least20 of39 currency RMSE wins, and negative upper conditional paired interval under both6 and12 month blocks. This is an exploratory progression gate, not formal post-selection significance.",
+    "minimum_currency_wins": 20,
+    "minimum_fold_wins": 2
+  },
+  "round_2": {
+    "trigger": "Run baseline-anchored shrinkage if round_1 fails the frozen progression gate; do not widen the model search",
+    "model": "M_grouped18_mean_blend",
+    "weights": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "rule": "Forecast = weight * grouped prediction + (1-weight) * currency training mean. Jointly choose weight and Ridge penalty on preceding tuning block only; final fit uses the selected pair and mature refit labels. RFE lists remain round_1's dated selections.",
+    "tie_break": "Lower model weight, then larger Ridge penalty",
+    "non_inferiority_fallback": "Weight zero is an explicit currency-mean fallback, never labeled learned-model success"
+  },
+  "strata": {
+    "origin_volatility": "High if origin volatility_12m exceeds the currency-specific 80th percentile among mature training observations at the fold refit cutoff",
+    "large_realized_move": "Absolute realized target exceeds the currency-specific 90th percentile of absolute mature training targets; descriptive ex-post outcome stratum, excluded from predictors"
+  },
+  "uncertainty": {"seed": 42, "reps": 500, "block_months": [6, 12]},
+  "completion": "Stop after diagnosing the candidate, the full dated selection rerun, the conditional shrinkage round, review and report. Satisfactory means correct reproducible evidence and a documented decision, not a positive score.",
+  "limits": ["Previously inspected historical evaluation periods", "Revised BIS data and retrospective sample masks", "No new predictor downloads or historical real-time vintages", "Leave-one-currency-out is score sensitivity, not refitting", "No neural model or carry-profit inference"]
+}

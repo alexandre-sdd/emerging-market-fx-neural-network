@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "specified_on": "2026-11-17",
+  "purpose": "Exploratory adaptation of Nicole's RFE and cluster Ridge to the available 43-type policy dataset; not reproduction of her external 35-feature matrix",
+  "nicole_commit": "1fc382ba917352dfaf2aad8f4c0aa524bf896b7a",
+  "horizon": 3,
+  "fit_start": "2011-01",
+  "peer_k": 3,
+  "correlation_window": 9,
+  "l2_grid": [0.001, 0.01, 0.1, 1.0],
+  "rfe_keep": 10,
+  "forest": {"n_estimators": 60, "max_depth": 5, "min_samples_leaf": 40, "max_features": 0.5, "n_jobs": 1, "random_state": 0},
+  "folds": [
+    {"fold": 1, "initial_fit_end": "2013-12", "refit_end": "2016-12", "evaluation_end": "2019-12"},
+    {"fold": 2, "initial_fit_end": "2016-12", "refit_end": "2019-12", "evaluation_end": "2022-12"},
+    {"fold": 3, "initial_fit_end": "2019-12", "refit_end": "2022-12", "evaluation_end": "2026-08"}
+  ],
+  "noise_scales": [0.05, 0.10],
+  "noise_seeds": [0,1,2,3,4,5,6,7,8,9],
+  "noise_scope": "Fixed clean-fitted model, continuous observed evaluation inputs only; shared noise synchronized by month; no selection-refit stability claim",
+  "uncertainty": {"seed": 42, "reps": 500, "block_months": 6},
+  "limitations": ["Previously inspected historical periods; exploratory", "Revised BIS data and retrospective sample masks", "Incomplete public policy ledger", "Not Nicole's saved 35-feature numerical inputs", "No joint neural model or membership-noise claim"]
+}

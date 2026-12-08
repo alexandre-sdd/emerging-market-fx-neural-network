@@ -13,7 +13,7 @@ dynamic = ["dependencies"]
 [project.optional-dependencies]
 clustering = ["tslearn>=0.10,<0.11"]
 dev = ["pytest>=8", "nbclient>=0.10"]
-reports = ["reportlab>=4", "pypdfium2>=4"]
+reports = ["reportlab>=4", "pypdfium2>=4", "seaborn>=0.13.2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

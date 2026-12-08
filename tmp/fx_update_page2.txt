@@ -1,0 +1,43 @@
+FX FORECASTING / INPUTS, BENCHMARKS AND NEXT TEST
+From feature patterns to forecast tests
+Immediate milestone. Evaluate the cluster-based neural networks against no change on identical forecast
+observations across all 39 currencies. This determines whether the promising country results extend beyond
+their training-average benchmark.
+Which features move with unusual FX moves?
+The original start-month chart below compares feature anomalies in normal and unusual three-month FX periods,
+using January 2000–September 2015 training data. Emerging-market equities are unusual in 4% versus 20% of those
+periods; Shanghai equities in 6% versus 19%. [2]
+Exact original chart from [2], p. 2, upper panel; graphics and labels unchanged. Bars show the frequency of a feature anomaly, not forecast
+accuracy. The 15 features were selected from 64 candidates. Start-month alignment does not establish publication-time availability,
+causality or out-of-sample forecasting value.
+Dollar credit and Fed policy are different inputs
+USD CREDIT / FINANCING
+Credit stock and growth, lagged two quarters. The project
+brief requires a with/without-credit check. Forecast effects
+are mixed; this input comparison remains open. [3]
+FED / POLITICS / POLICY
+Fed-feature gain: +3.2 R2 points in 2010–2026, −1.2 in
+2004–2009 versus its reference model (34 currencies, 3m).
+Political/Fed-following inputs add no robust gain. Extension
+closed. [4]
+The Fed negative result does not close the credit-input comparison. Their metrics and samples differ.
+Separate all-currency check: depth helps, but not enough
+Deeper individual networks improve on original and wider controls in all six horizon/credit settings. Yet none of the 18
+deeper-model averages beats no change or pooled elastic net on mean currency-relative RMSE. [3] Each currency
+counts equally. No change equals the driftless random walk. Shared/embedding/individual models; 1/3/12m; three seeds; pre-2010
+selection and expanding fits from 2010. Revised histories and inspected evaluation months make these development results; initialization
+sensitivity remains unresolved.
+Next: one matched scorecard
+• Match evidence: all-country predictions, split/grouping dates and input timing; common rows for both simple
+benchmarks.
+• Check stability: batch 32, learning rate 0.001 and ten predefined seeds, using training/validation only; record
+updates as well as epochs. Planned checks.
+• Report breadth: equal-currency error, country wins and coverage; validate chosen settings on an uninspected
+holdout.
+What the evidence supports
+There are promising country-level neural results, but no demonstrated broad forecasting edge. The next deliverable is
+one matched full-panel scorecard showing whether those gains survive the no-change benchmark and stable training.
+Sources: [1] Group COST 2, progress update, 10 Nov 2026 (supplied file dated 11 Nov). [2] Supplied FX results, pp. 1–3, received 2 Dec;
+three-month horizon from the TA summary. [3] Frozen core/deeper forecast bundles and deeper-network report, 1 Dec. [4] Supplied US
+Politics and FX Synthesis, December 2026. Samples and benchmarks differ; scores are not combined.
+Group COST 2 | FX forecasting | 2 December 2026 2 / 2
