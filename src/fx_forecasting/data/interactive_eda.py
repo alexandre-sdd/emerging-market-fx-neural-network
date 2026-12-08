@@ -203,11 +203,14 @@ def styled(fig, title, ytitle=None, height=420):
 
 
 def build_report(output_dir: Path | None = None) -> Path:
+    from fx_forecasting.data.decision_report import build_decision_report
+
     report_root = Path(output_dir) if output_dir else PROJECT_ROOT / "reports" / "eda"
     output = report_root / "interactive"
     output.mkdir(parents=True, exist_ok=True)
     earlier_reports = PROJECT_ROOT / "reports" / "eda"
     build_quality_report(report_root,source_dir=earlier_reports)
+    build_decision_report(report_root)
     datasets = load_project_datasets()
     if any(d.audit["invalid_numeric_tokens"] or d.audit["raw_duplicate_series_rows"] for d in datasets.values()):
         raise ValueError("Resolve invalid tokens or duplicate source series before analysis")
