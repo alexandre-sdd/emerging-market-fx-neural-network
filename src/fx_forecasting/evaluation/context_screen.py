@@ -95,6 +95,7 @@ def _prepare(data: pd.DataFrame, train: np.ndarray, features: tuple[str, ...]):
 def run_context_screen(
     table: pd.DataFrame, *, fit_end: str = "2019-12", validation_end: str = "2022-12",
     l2_grid: tuple[float, ...] = (.001, .01, .1, 1.), minimum_training_months: int = 36,
+    models: dict[str, tuple[str, ...]] | None = None,
 ) -> ContextScreen:
     """Fit through fit_end; select l2 on equal-currency validation RMSE only.
 
@@ -102,6 +103,7 @@ def run_context_screen(
     target must mature by validation_end; test targets must already be observed.
     No post-training refit or monthly updating is performed in this prototype.
     Ridge alpha=n_train*l2 gives comparable mean-loss regularization across fits.
+    `models` optionally replaces the default feature sets (name -> features).
     """
     if table.index.names != ["period", "currency"] or not table.index.is_unique:
         raise ValueError("Screen needs unique (period, currency) rows")
@@ -122,7 +124,7 @@ def run_context_screen(
         raise ValueError("Need sufficient mature training months and nonempty validation/test samples")
     y = data.target.to_numpy(dtype=float)
     currency = data.index.get_level_values("currency")
-    models = {
+    models = models or {
         "A_existing": BASE_FEATURES,
         "B_correlation": (*BASE_FEATURES, *CORRELATION_FEATURES),
         "C_policy_only": (*BASE_FEATURES, *POLICY_FEATURES),

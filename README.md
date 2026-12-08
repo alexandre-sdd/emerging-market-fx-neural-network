@@ -346,6 +346,21 @@ twenty published predictor descriptions from the team's RFE report. The full
 35-feature data matrix and generating notebook remain unavailable in the inspected
 source snapshot. Raw data and generated report outputs remain local.
 
+## US political and Fed context
+
+Tests whether US party control, policy uncertainty (EPU, GPR), the Fed's
+stance against a Taylor rule, or whether a central bank follows the Fed
+improve the pooled Ridge reference model. Method, data sources, results and
+limitations: [docs/us_politics/README.md](docs/us_politics/README.md).
+Settings are in `config/us_politics.json`.
+
+```bash
+python scripts/build_us_political_features.py --download
+python scripts/run_us_politics.py            # or one experiment, e.g. fed_confirmation
+```
+
+Outputs go to `reports/us_politics/<experiment>/`.
+
 ## Joint forecasting: fixed clusters and teammate handoff
 
 Start with [the main comparison notebook](notebooks/05_r2kmeans_methodology_audit.ipynb).
