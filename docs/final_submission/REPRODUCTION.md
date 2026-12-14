@@ -82,3 +82,11 @@ PY
 ```
 
 Keep the score deltas with the refit log and record any differences before reporting C1. The test compares the original forecasts with newly fitted forecasts only when the six fits have run from an empty output path. A cache-to-cache check establishes the scoring path.
+
+## Bounded Prompt 4 verification
+
+December 14, 2026. A fresh local clone at `988661c` had no staged BIS data, core or depth bundles, saved core table, or Fed timing CSV. On macOS 26.6.2 arm64, a fresh Python 3.15.2 environment installed the core pins from a local wheel cache. `pip check` passed and the data-free smoke command passed all four tests.
+
+After staging the verified BIS observations, `scripts/run_neural_project.py --prepare` rebuilt the inputs. The existing `rescore.py` audited 768,672 cached forecast rows, including 361,728 primary rows. All 48 headline scores matched exactly. The rebuilt `headline_six_cases.csv` was byte-identical to the saved reference, with SHA-256 `04286c94c116f2d86ab51d82f1da6720b020dadf1faf81590f8011e5f255e6f5`. Pandas emitted a deprecation warning for the existing scorer's CSV float-roundtrip option. The clean six-case refit remains a separate release check for C1.
+
+The BIS snapshot, core cache, saved table and depth bundle were available locally. An authorized distribution location for the ignored artifacts remains to be confirmed. The December Fed workbooks were absent from the local project, along with Nicole's historical external inputs and forecast export. The bounded verification covered the core smoke, preparation and cached headline.
