@@ -1,0 +1,24 @@
+{
+  "epu": {
+    "url": "https://www.policyuncertainty.com/media/US_Policy_Uncertainty_Data.xlsx",
+    "file": "US_Policy_Uncertainty_Data.xlsx",
+    "retrieved_file_mtime_utc": "2026-12-08T19:04:10+00:00",
+    "sha256": "62797c0d11bbf77e3ccdeba225d694c5fcf31af7ea9c2caab46d6ca946f7c3aa",
+    "converted_sha256": "f2f87f50c84a00e226ca5dc8ea39d343ec7625a4f3220ec2a13d17419842f20c",
+    "first": "1900-01",
+    "last": "2026-11",
+    "months": 1523,
+    "missing_calendar_months": 0
+  },
+  "gpr": {
+    "url": "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls",
+    "file": "data_gpr_export.xls",
+    "retrieved_file_mtime_utc": "2026-12-08T19:04:15+00:00",
+    "sha256": "78b4329f756fc51aed4f06371e78212aa27e05b5ed2ed4751d1a80eed1bf9c7d",
+    "converted_sha256": "a3fc8cbd6e438abe7f10fb12e3d5350c3ec97c7f0f3fae71b21ec126c3910ee5",
+    "first": "1985-01",
+    "last": "2026-11",
+    "months": 503,
+    "missing_calendar_months": 0
+  }
+}

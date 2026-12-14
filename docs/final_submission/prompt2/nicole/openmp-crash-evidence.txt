@@ -1,0 +1,60 @@
+python3.13-2026-12-08-141426.ips 2026-12-08 14:14:00.0515 -0500 pid 46384
+{'codes': '0x0000000000000001, 0x0000000000000580', 'rawCodes': [1, 1408], 'type': 'EXC_BAD_ACCESS', 'signal': 'SIGSEGV', 'subtype': 'KERN_INVALID_ADDRESS at 0x0000000000000580'}
+OpenMP images ['libomp.dylib', 'libomp.dylib']
+Faulting thread:
+libomp.dylib __kmp_suspend_initialize_thread
+libomp.dylib void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*)
+libomp.dylib kmp_flag_64<false, true>::wait(kmp_info*, int, void*)
+libomp.dylib __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*)
+libomp.dylib __kmp_fork_barrier(int, int)
+libomp.dylib __kmp_launch_thread
+libomp.dylib __kmp_launch_worker(void*)
+libsystem_pthread.dylib _pthread_start
+libsystem_pthread.dylib thread_start
+Main thread:
+libomp.dylib __kmp_task_team_sync
+libomp.dylib __kmp_fork_barrier(int, int)
+libomp.dylib __kmp_fork_call
+libomp.dylib __kmpc_fork_call
+libxgboost.dylib auto void xgboost::DispatchDType<2, void xgboost::(anonymous namespace)::CopyTensorInfoImpl<2, float>(xgboost::Context const*, xgboost::Json, xgboost::linalg::Tensor<float, 2>*)::'lambda'(auto&&)>(xgboost::ArrayInterface<2, 2 == 1>, xgboost::DeviceOrd, float)::'lambda'(auto)::operator()<double>(auto) const
+libxgboost.dylib void xgboost::(anonymous namespace)::CopyTensorInfoImpl<2, float>(xgboost::Context const*, xgboost::Json, xgboost::linalg::Tensor<float, 2>*)
+libxgboost.dylib xgboost::MetaInfo::SetInfoFromHost(xgboost::Context const*, xgboost::StringView, xgboost::Json)
+libxgboost.dylib xgboost::MetaInfo::SetInfo(xgboost::Context const&, xgboost::StringView, xgboost::StringView)
+libxgboost.dylib XGDMatrixSetInfoFromInterface
+libffi.8.dylib ffi_call_SYSV
+libffi.8.dylib ffi_call_int
+_ctypes.cpython-313-darwin.so _ctypes_callproc
+_ctypes.cpython-313-darwin.so PyCFuncPtr_call
+python3.13 _PyEval_EvalFrameDefault
+python3.13 method_vectorcall
+
+python3.13-2026-12-08-141451.ips 2026-12-08 14:14:48.9915 -0500 pid 48049
+{'codes': '0x0000000000000001, 0x0000000000000580', 'rawCodes': [1, 1408], 'type': 'EXC_BAD_ACCESS', 'signal': 'SIGSEGV', 'subtype': 'KERN_INVALID_ADDRESS at 0x0000000000000580'}
+OpenMP images ['libomp.dylib', 'libomp.dylib']
+Faulting thread:
+libomp.dylib __kmp_suspend_initialize_thread
+libomp.dylib void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*)
+libomp.dylib kmp_flag_64<false, true>::wait(kmp_info*, int, void*)
+libomp.dylib __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*)
+libomp.dylib __kmp_fork_barrier(int, int)
+libomp.dylib __kmp_launch_thread
+libomp.dylib __kmp_launch_worker(void*)
+libsystem_pthread.dylib _pthread_start
+libsystem_pthread.dylib thread_start
+Main thread:
+python3.13 _PyObject_Malloc
+python3.13 func_descr_get
+python3.13 _PyEval_EvalFrameDefault
+python3.13 PyEval_EvalCode
+python3.13 builtin_exec
+python3.13 _PyEval_EvalFrameDefault
+python3.13 gen_send_ex2
+python3.13 gen_send_ex
+python3.13 _PyEval_EvalFrameDefault
+python3.13 method_vectorcall
+python3.13 _PyEval_EvalFrameDefault
+python3.13 gen_send_ex2
+_asyncio.cpython-313-darwin.so task_step_impl
+_asyncio.cpython-313-darwin.so task_step
+_asyncio.cpython-313-darwin.so task_wakeup
+

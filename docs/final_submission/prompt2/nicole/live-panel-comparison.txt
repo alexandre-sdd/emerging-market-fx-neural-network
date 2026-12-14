@@ -1,0 +1,11 @@
+(15288, 123) (15288, 123)
+valid 12163 12163
+columns missing from capped retry []
+columns added in capped retry []
+raw actual equality True
+stock_rel12 difference count 3634 missing count 0 max abs diff 1.0895675111033398e-06
+stock_rel12_e2 difference count 4044 missing count 0 max abs diff 8.13426975360132e-07
+stock_rel12_r6 difference count 3988 missing count 0 max abs diff 7.84348067522922e-07
+em_stocks difference count 9555 missing count 0 max abs diff 1.474968130743548e-06
+em_stocks_e2 difference count 10881 missing count 0 max abs diff 2.675627456504015e-07
+em_stocks_r6 difference count 9555 missing count 0 max abs diff 1.6205358396859104e-07

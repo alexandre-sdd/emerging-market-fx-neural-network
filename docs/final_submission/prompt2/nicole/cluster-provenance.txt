@@ -1,0 +1,7 @@
+29 c37f10a1 exact ordered equality against reports/clustering/handoff/groups.json adjusted_average:k3
+41 142f979f exact ordered equality against reports/clustering/handoff/groups.json adjusted_average:k3
+groups file SHA-256 4358631d596c83af0adbbed2bc1bc269321393af4ac735dddddcf7bc6235f740
+source fit: 2011-01 2019-12 frozen: True
+0 ZAR ARS, AUD, BRL, CAD, CLP, COP, INR, KRW, MXN, NOK, NZD, RUB, TRY, ZAR
+1 EUR BAM, CHF, CZK, DKK, EUR, GBP, HUF, ISK, MAD, MKD, PLN, RON, RSD, SEK
+2 CNY CNY, DZD, IDR, ILS, JPY, MYR, PEN, PHP, SGD, THB, TWD

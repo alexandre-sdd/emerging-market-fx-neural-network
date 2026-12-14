@@ -1,0 +1,520 @@
+Original /private/tmp/fx-prompt2-nicole.iDfXny/executed-tcp.ipynb
+  File "/opt/anaconda3/lib/python3.13/site-packages/nbclient/client.py", line 1009, in async_execute_cell
+    raise DeadKernelError("Kernel died") from None
+nbclient.exceptions.DeadKernelError: Kernel died
+real 547.27
+user 283.56
+sys 31.44
+Cell 6 [358564d3]
+trade data (exports and imports) by country; no data = that currency runs without its own trade inputs:
+           status    first     last  missing_since_start
+currency                                                
+AUD            ok  1994-01  2026-08                  0.0
+BRL            ok  1994-01  2026-08                  0.0
+CAD            ok  1994-01  2026-08                  0.0
+CHF            ok  1994-01  2026-08                  0.0
+CLP            ok  1996-01  2026-08                  0.0
+CNY            ok  1994-01  2026-08                  0.0
+COP       NO DATA        -        -                  NaN
+CZK            ok  1994-01  2026-08                  0.0
+DKK            ok  1994-01  2026-08                  0.0
+EUR            ok  1994-01  2026-08                  0.0
+GBP            ok  1994-01  2026-08                  0.0
+HUF            ok  1994-01  2026-08                  0.0
+IDR            ok  1994-01  2026-08                  0.0
+ILS            ok  1994-01  2026-08                  0.0
+INR            ok  1994-01  2026-08                  0.0
+ISK            ok  1994-01  2026-08                  0.0
+JPY            ok  1994-01  2026-08                  0.0
+KRW            ok  1994-01  2026-08                  0.0
+MXN            ok  1994-01  2026-08                  0.0
+NOK            ok  1994-01  2026-08                  0.0
+NZD            ok  1994-01  2026-08                  0.0
+PLN            ok  1994-01  2026-08                  0.0
+RUB            ok  1994-01  2026-08                  0.0
+SEK            ok  1994-01  2026-08                  0.0
+TRY            ok  1994-01  2026-08                  0.0
+ZAR            ok  1994-01  2026-08                  0.0
+US             ok  1994-01  2026-08                  0.0
+
+Cell 7 [b7dfd9b3]
+downloaded: {'US CPI': True, 'US rate': True, 'EPU': True, 'MPU': True, 'GPR': True}
+
+the new features (use these names in a feature list):
+                          kind  coverage    first     last currencies_with_data
+feature                                                                        
+gfxvol                  shared      1.00  2000-01  2026-08                  all
+epu                     shared      1.00  2000-01  2026-08                  all
+mpu                     shared      1.00  2000-01  2026-08                  all
+gpr                     shared      1.00  2000-01  2026-08                  all
+rate_diff         per currency      0.87        -        -             35 of 39
+infl_diff_x_gvol  per currency      0.94        -        -             37 of 39
+
+no policy rate, so no rate_diff or infl_diff_x_gvol for: ['BAM', 'DZD', 'SGD', 'TWD']
+
+gpr coverage: 1.0 | first 2000-01 | last 2026-08
+gold_ewm2              first 2000-10   last 2026-08
+copper                 first 2000-09   last 2026-08
+oil_ewm2               first 2000-10   last 2026-08
+vix_ewm2               first 2000-02   last 2026-08
+china_cpi              first 1995-03   last 2026-08
+china_imports_ewm2     first 1994-07   last 2026-08
+gfxvol                 first 1994-02   last 2026-08
+epu                    first 1994-02   last 2026-08
+mpu                    first 1994-02   last 2026-08
+gpr                    first 1994-02   last 2026-08
+
+Cell 8 [f6ac9da3]
+currencies with at least 60% coverage since 2000
+  rate_diff        35 of 39
+  infl_diff_ewm2   37 of 39
+  imp_diff_ewm3    25 of 39
+  exp_diff_ewm3    25 of 39
+  stock_rel12      14 of 39
+
+Cell 19 [48f732ab]
+reserves found for 16 currencies
+
+Cell 20 [4dfc2072]
+status 200 | [{"page":1,"pages":1,"per_page":5000,"total":1147,"sourceid":"2","lastupdated":"2026-11-11"},[{"indicator":{"id":"DT.DOD.DECT.GN.ZS","value":"External
+
+external debt found for 18 currencies: ['ARS', 'BAM', 'BRL', 'CNY', 'COP', 'DZD', 'IDR', 'INR', 'MAD', 'MKD', 'MXN', 'PEN', 'PHP', 'RSD', 'RUB', 'THB', 'TRY', 'ZAR']
+no data for: ['AUD', 'CAD', 'CHF', 'CLP', 'CZK', 'DKK', 'GBP', 'HUF', 'ILS', 'ISK', 'JPY', 'KRW', 'MYR', 'NOK', 'NZD', 'PLN', 'RON', 'SEK', 'SGD', 'TWD']
+
+Cell 23 [185b8b71]
+fiscal_gdp: found for 34 currencies | no data for: ['CNY', 'DZD', 'JPY', 'TWD']
+
+tot_chg: found for 37 currencies | no data for: ['TWD']
+
+m2_growth: found for 37 currencies | no data for: ['TWD']
+
+debt_serv: found for 18 currencies | no data for: ['AUD', 'CAD', 'CHF', 'CLP', 'CZK', 'DKK', 'GBP', 'HUF', 'ILS', 'ISK', 'JPY', 'KRW', 'MYR', 'NOK', 'NZD', 'PLN', 'RON', 'SEK', 'SGD', 'TWD']
+
+Cell 28 [669914ce]
+base features with variants: 38 of 38
+not built, left out: none
+39 currencies pooled, 118 candidate features
+<class 'dict'> 39
+
+Cell 39 [8eea0242]
+renamed: {}
+not available: none
+31 currencies, 38 candidate features | training months 2000-2019 window
+
+
+  cluster 0 seed 0: 37 features selected | 0.2 min
+
+  cluster 0 seed 1: 18 features selected | 0.4 min
+
+  cluster 0 seed 2: 34 features selected | 0.6 min
+
+cluster 0: features picked, out of 3 seeds (then mean importance)
+                     seeds  importance
+china_stocks_ewm2        3       0.316
+china_imports_ewm2       3       0.135
+us_imports_ewm2          3       0.127
+gold_ewm2                3       0.096
+german_exports_ewm2      3       0.081
+em_stocks_ewm2           3       0.046
+own_imp_ewm3             3       0.026
+sp500_ewm2               3       0.026
+mpu                      3       0.015
+gfxvol                   3       0.015
+gpr                      3       0.013
+epu                      3       0.012
+extdebt_gni              3       0.012
+oil_ewm2                 3       0.011
+china_cpi                3       0.009
+reserves_ewm2            3       0.009
+dxy_ewm2                 3       0.008
+own_exp_ewm3             3       0.007
+euro_minus_franc         2       0.010
+policy_lvl               2       0.006
+us10y_ewm2               2       0.006
+vix_ewm2                 2       0.005
+swiss_fx                 2       0.004
+copper                   2       0.003
+own_fx_lag1              2       0.003
+imp_diff_ewm3            2       0.003
+real_rate_gap            2       0.003
+infl_diff_x_gvol         2       0.002
+euro_fx                  2       0.002
+own_fx_lag3              2       0.002
+policy                   2       0.001
+own_bal_ewm2             2       0.001
+stock_rel12              2       0.000
+rate_diff                1       0.002
+exp_diff_ewm3            1       0.002
+infl_diff_ewm2           1       0.001
+m2_growth                1       0.000
+cpi_ewm2                 1       0.000
+-> in all 3 seeds (18): ['china_stocks_ewm2', 'china_imports_ewm2', 'us_imports_ewm2', 'gold_ewm2', 'german_exports_ewm2', 'em_stocks_ewm2', 'own_imp_ewm3', 'sp500_ewm2', 'mpu', 'gfxvol', 'gpr', 'epu', 'extdebt_gni', 'oil_ewm2', 'china_cpi', 'reserves_ewm2', 'dxy_ewm2', 'own_exp_ewm3'] 
+
+
+  cluster 1 seed 0: 34 features selected | 0.8 min
+
+  cluster 1 seed 1: 29 features selected | 1.1 min
+
+  cluster 1 seed 2: 12 features selected | 1.3 min
+
+cluster 1: features picked, out of 3 seeds (then mean importance)
+                     seeds  importance
+china_stocks_ewm2        3       0.281
+us_imports_ewm2          3       0.095
+china_imports_ewm2       3       0.093
+em_stocks_ewm2           3       0.081
+vix_ewm2                 3       0.059
+german_exports_ewm2      3       0.058
+gold_ewm2                3       0.048
+us10y_ewm2               3       0.044
+china_cpi                3       0.039
+mpu                      3       0.036
+sp500_ewm2               3       0.033
+dxy_ewm2                 3       0.028
+gpr                      2       0.025
+oil_ewm2                 2       0.022
+epu                      2       0.020
+copper                   2       0.019
+euro_minus_franc         2       0.012
+infl_diff_x_gvol         2       0.010
+policy_lvl               2       0.009
+rate_diff                2       0.009
+gfxvol                   2       0.007
+m2_growth                2       0.006
+swiss_fx                 2       0.004
+own_fx_lag3              2       0.003
+euro_fx                  2       0.003
+own_fx_lag1              2       0.002
+real_rate_gap            2       0.002
+own_bal_ewm2             2       0.001
+own_imp_ewm3             2       0.001
+imp_diff_ewm3            1       0.002
+infl_diff_ewm2           1       0.001
+cpi_ewm2                 1       0.000
+exp_diff_ewm3            1       0.000
+own_exp_ewm3             1       0.000
+-> in all 3 seeds (12): ['china_stocks_ewm2', 'us_imports_ewm2', 'china_imports_ewm2', 'em_stocks_ewm2', 'vix_ewm2', 'german_exports_ewm2', 'gold_ewm2', 'us10y_ewm2', 'china_cpi', 'mpu', 'sp500_ewm2', 'dxy_ewm2'] 
+
+
+  cluster 2 seed 0: 38 features selected | 1.5 min
+
+  cluster 2 seed 1: 30 features selected | 1.8 min
+
+  cluster 2 seed 2: 16 features selected | 2.2 min
+
+cluster 2: features picked, out of 3 seeds (then mean importance)
+                     seeds  importance
+gold_ewm2                3       0.252
+china_stocks_ewm2        3       0.100
+china_imports_ewm2       3       0.100
+mpu                      3       0.087
+dxy_ewm2                 3       0.070
+em_stocks_ewm2           3       0.068
+german_exports_ewm2      3       0.042
+us_imports_ewm2          3       0.042
+us10y_ewm2               3       0.029
+copper                   3       0.027
+rate_diff                3       0.026
+sp500_ewm2               3       0.026
+epu                      3       0.022
+china_cpi                3       0.020
+gfxvol                   3       0.017
+vix_ewm2                 3       0.011
+gpr                      2       0.014
+own_fx_lag3              2       0.012
+euro_fx                  2       0.011
+swiss_fx                 2       0.008
+m2_growth                2       0.007
+euro_minus_franc         2       0.007
+oil_ewm2                 2       0.006
+real_rate_gap            2       0.005
+cpi_ewm2                 2       0.005
+stock_rel12              2       0.005
+infl_diff_x_gvol         2       0.003
+own_fx_lag1              2       0.003
+extdebt_gni              2       0.002
+policy_lvl               2       0.002
+infl_diff_ewm2           1       0.002
+policy                   1       0.000
+exp_diff_ewm3            1       0.000
+imp_diff_ewm3            1       0.000
+own_bal_ewm2             1       0.000
+own_exp_ewm3             1       0.000
+own_imp_ewm3             1       0.000
+reserves_ewm2            1       0.000
+-> in all 3 seeds (16): ['gold_ewm2', 'china_stocks_ewm2', 'china_imports_ewm2', 'mpu', 'dxy_ewm2', 'em_stocks_ewm2', 'german_exports_ewm2', 'us_imports_ewm2', 'us10y_ewm2', 'copper', 'rate_diff', 'sp500_ewm2', 'epu', 'china_cpi', 'gfxvol', 'vix_ewm2'] 
+
+
+Cell 41 [142f979f]
+{0: 15, 1: 15, 2: 15, 3: 15}
+0 ['china_stocks_e2', 'china_imports_e2', 'us_imports_e2', 'gold_e2', 'german_exports_e2', 'em_stocks_e2', 'own_imp_e2', 'sp500_e2', 'dxy_e2', 'mpu', 'gpr', 'extdebt_gni', 'epu', 'own_exp_e2', 'china_cpi']
+1 ['china_stocks_e2', 'us_imports_e2', 'china_imports_e2', 'em_stocks_e2', 'us10y_e2', 'vix_e2', 'mpu', 'german_exports_e2', 'gold_e2', 'china_cpi', 'sp500_e2', 'dxy_e2', 'oil_e2', 'epu', 'copper']
+2 ['gold_e2', 'china_stocks_e2', 'china_imports_e2', 'mpu', 'em_stocks_e2', 'dxy_e2', 'german_exports_e2', 'us_imports_e2', 'copper', 'us10y_e2', 'sp500_e2', 'rate_diff', 'epu', 'china_cpi', 'gfxvol']
+3 ['cpi_ewm2', 'rate_diff', 'own_exp_e2', 'imp_diff_ewm3_e2', 'imp_diff_ewm3', 'em_stocks_e2', 'china_imports_e2', 'cpi_ewm2_e2', 'us_imports', 'rate_diff_e2', 'policy_lvl', 'infl_diff_ewm2', 'german_exports', 'sp500', 'own_exp']
+{0: 0.88, 1: 0.87, 2: 0.86} average share of usable months kept per cluster
+
+
+Export /private/tmp/fx-prompt2-nicole.iDfXny/export-run/executed.ipynb
+  File "/opt/anaconda3/lib/python3.13/site-packages/nbclient/client.py", line 1009, in async_execute_cell
+    raise DeadKernelError("Kernel died") from None
+nbclient.exceptions.DeadKernelError: Kernel died
+real 445.03
+user 320.07
+sys 31.19
+Cell 6 [358564d3]
+trade data (exports and imports) by country; no data = that currency runs without its own trade inputs:
+           status    first     last  missing_since_start
+currency                                                
+AUD            ok  1994-01  2026-08                  0.0
+BRL            ok  1994-01  2026-08                  0.0
+CAD            ok  1994-01  2026-08                  0.0
+CHF            ok  1994-01  2026-08                  0.0
+CLP            ok  1996-01  2026-08                  0.0
+CNY            ok  1994-01  2026-08                  0.0
+COP       NO DATA        -        -                  NaN
+CZK            ok  1994-01  2026-08                  0.0
+DKK            ok  1994-01  2026-08                  0.0
+EUR            ok  1994-01  2026-08                  0.0
+GBP            ok  1994-01  2026-08                  0.0
+HUF            ok  1994-01  2026-08                  0.0
+IDR            ok  1994-01  2026-08                  0.0
+ILS            ok  1994-01  2026-08                  0.0
+INR            ok  1994-01  2026-08                  0.0
+ISK            ok  1994-01  2026-08                  0.0
+JPY            ok  1994-01  2026-08                  0.0
+KRW            ok  1994-01  2026-08                  0.0
+MXN            ok  1994-01  2026-08                  0.0
+NOK            ok  1994-01  2026-08                  0.0
+NZD            ok  1994-01  2026-08                  0.0
+PLN            ok  1994-01  2026-08                  0.0
+RUB            ok  1994-01  2026-08                  0.0
+SEK            ok  1994-01  2026-08                  0.0
+TRY            ok  1994-01  2026-08                  0.0
+ZAR            ok  1994-01  2026-08                  0.0
+US             ok  1994-01  2026-08                  0.0
+
+Cell 7 [b7dfd9b3]
+downloaded: {'US CPI': True, 'US rate': True, 'EPU': True, 'MPU': True, 'GPR': True}
+
+the new features (use these names in a feature list):
+                          kind  coverage    first     last currencies_with_data
+feature                                                                        
+gfxvol                  shared      1.00  2000-01  2026-08                  all
+epu                     shared      1.00  2000-01  2026-08                  all
+mpu                     shared      1.00  2000-01  2026-08                  all
+gpr                     shared      1.00  2000-01  2026-08                  all
+rate_diff         per currency      0.87        -        -             35 of 39
+infl_diff_x_gvol  per currency      0.94        -        -             37 of 39
+
+no policy rate, so no rate_diff or infl_diff_x_gvol for: ['BAM', 'DZD', 'SGD', 'TWD']
+
+gpr coverage: 1.0 | first 2000-01 | last 2026-08
+gold_ewm2              first 2000-10   last 2026-08
+copper                 first 2000-09   last 2026-08
+oil_ewm2               first 2000-10   last 2026-08
+vix_ewm2               first 2000-02   last 2026-08
+china_cpi              first 1995-03   last 2026-08
+china_imports_ewm2     first 1994-07   last 2026-08
+gfxvol                 first 1994-02   last 2026-08
+epu                    first 1994-02   last 2026-08
+mpu                    first 1994-02   last 2026-08
+gpr                    first 1994-02   last 2026-08
+
+Cell 8 [f6ac9da3]
+currencies with at least 60% coverage since 2000
+  rate_diff        35 of 39
+  infl_diff_ewm2   37 of 39
+  imp_diff_ewm3    25 of 39
+  exp_diff_ewm3    25 of 39
+  stock_rel12      14 of 39
+
+Cell 19 [48f732ab]
+reserves found for 16 currencies
+
+Cell 20 [4dfc2072]
+status 200 | [{"page":1,"pages":1,"per_page":5000,"total":1147,"sourceid":"2","lastupdated":"2026-11-11"},[{"indicator":{"id":"DT.DOD.DECT.GN.ZS","value":"External
+
+external debt found for 18 currencies: ['ARS', 'BAM', 'BRL', 'CNY', 'COP', 'DZD', 'IDR', 'INR', 'MAD', 'MKD', 'MXN', 'PEN', 'PHP', 'RSD', 'RUB', 'THB', 'TRY', 'ZAR']
+no data for: ['AUD', 'CAD', 'CHF', 'CLP', 'CZK', 'DKK', 'GBP', 'HUF', 'ILS', 'ISK', 'JPY', 'KRW', 'MYR', 'NOK', 'NZD', 'PLN', 'RON', 'SEK', 'SGD', 'TWD']
+
+Cell 23 [185b8b71]
+fiscal_gdp: found for 34 currencies | no data for: ['CNY', 'DZD', 'JPY', 'TWD']
+
+tot_chg: found for 37 currencies | no data for: ['TWD']
+
+m2_growth: found for 37 currencies | no data for: ['TWD']
+
+debt_serv: found for 18 currencies | no data for: ['AUD', 'CAD', 'CHF', 'CLP', 'CZK', 'DKK', 'GBP', 'HUF', 'ILS', 'ISK', 'JPY', 'KRW', 'MYR', 'NOK', 'NZD', 'PLN', 'RON', 'SEK', 'SGD', 'TWD']
+
+Cell 28 [669914ce]
+base features with variants: 38 of 38
+not built, left out: none
+39 currencies pooled, 118 candidate features
+<class 'dict'> 39
+
+Cell 39 [8eea0242]
+renamed: {}
+not available: none
+
+31 currencies, 38 candidate features | training months 2000-2019 window
+
+
+  cluster 0 seed 0: 37 features selected | 0.3 min
+
+  cluster 0 seed 1: 18 features selected | 0.7 min
+
+  cluster 0 seed 2: 34 features selected | 1.3 min
+
+cluster 0: features picked, out of 3 seeds (then mean importance)
+                     seeds  importance
+china_stocks_ewm2        3       0.316
+china_imports_ewm2       3       0.135
+us_imports_ewm2          3       0.127
+gold_ewm2                3       0.096
+german_exports_ewm2      3       0.081
+em_stocks_ewm2           3       0.046
+own_imp_ewm3             3       0.026
+sp500_ewm2               3       0.026
+mpu                      3       0.015
+gfxvol                   3       0.015
+gpr                      3       0.013
+epu                      3       0.012
+extdebt_gni              3       0.012
+oil_ewm2                 3       0.011
+china_cpi                3       0.009
+reserves_ewm2            3       0.009
+dxy_ewm2                 3       0.008
+own_exp_ewm3             3       0.007
+euro_minus_franc         2       0.010
+policy_lvl               2       0.006
+us10y_ewm2               2       0.006
+vix_ewm2                 2       0.005
+swiss_fx                 2       0.004
+copper                   2       0.003
+own_fx_lag1              2       0.003
+imp_diff_ewm3            2       0.003
+real_rate_gap            2       0.003
+infl_diff_x_gvol         2       0.002
+euro_fx                  2       0.002
+own_fx_lag3              2       0.002
+policy                   2       0.001
+own_bal_ewm2             2       0.001
+stock_rel12              2       0.000
+rate_diff                1       0.002
+exp_diff_ewm3            1       0.002
+infl_diff_ewm2           1       0.001
+m2_growth                1       0.000
+cpi_ewm2                 1       0.000
+-> in all 3 seeds (18): ['china_stocks_ewm2', 'china_imports_ewm2', 'us_imports_ewm2', 'gold_ewm2', 'german_exports_ewm2', 'em_stocks_ewm2', 'own_imp_ewm3', 'sp500_ewm2', 'mpu', 'gfxvol', 'gpr', 'epu', 'extdebt_gni', 'oil_ewm2', 'china_cpi', 'reserves_ewm2', 'dxy_ewm2', 'own_exp_ewm3'] 
+
+
+  cluster 1 seed 0: 34 features selected | 1.6 min
+
+  cluster 1 seed 1: 29 features selected | 1.9 min
+
+  cluster 1 seed 2: 12 features selected | 2.3 min
+
+cluster 1: features picked, out of 3 seeds (then mean importance)
+                     seeds  importance
+china_stocks_ewm2        3       0.281
+us_imports_ewm2          3       0.095
+china_imports_ewm2       3       0.093
+em_stocks_ewm2           3       0.081
+vix_ewm2                 3       0.059
+german_exports_ewm2      3       0.058
+gold_ewm2                3       0.048
+us10y_ewm2               3       0.044
+china_cpi                3       0.039
+mpu                      3       0.036
+sp500_ewm2               3       0.033
+dxy_ewm2                 3       0.028
+gpr                      2       0.025
+oil_ewm2                 2       0.022
+epu                      2       0.020
+copper                   2       0.019
+euro_minus_franc         2       0.012
+infl_diff_x_gvol         2       0.010
+policy_lvl               2       0.009
+rate_diff                2       0.009
+gfxvol                   2       0.007
+m2_growth                2       0.006
+swiss_fx                 2       0.004
+own_fx_lag3              2       0.003
+euro_fx                  2       0.003
+own_fx_lag1              2       0.002
+real_rate_gap            2       0.002
+own_bal_ewm2             2       0.001
+own_imp_ewm3             2       0.001
+imp_diff_ewm3            1       0.002
+infl_diff_ewm2           1       0.001
+cpi_ewm2                 1       0.000
+exp_diff_ewm3            1       0.000
+own_exp_ewm3             1       0.000
+-> in all 3 seeds (12): ['china_stocks_ewm2', 'us_imports_ewm2', 'china_imports_ewm2', 'em_stocks_ewm2', 'vix_ewm2', 'german_exports_ewm2', 'gold_ewm2', 'us10y_ewm2', 'china_cpi', 'mpu', 'sp500_ewm2', 'dxy_ewm2'] 
+
+
+  cluster 2 seed 0: 38 features selected | 2.5 min
+
+  cluster 2 seed 1: 30 features selected | 2.8 min
+
+  cluster 2 seed 2: 16 features selected | 3.1 min
+
+cluster 2: features picked, out of 3 seeds (then mean importance)
+                     seeds  importance
+gold_ewm2                3       0.252
+china_stocks_ewm2        3       0.100
+china_imports_ewm2       3       0.100
+mpu                      3       0.087
+dxy_ewm2                 3       0.070
+em_stocks_ewm2           3       0.068
+german_exports_ewm2      3       0.042
+us_imports_ewm2          3       0.042
+us10y_ewm2               3       0.029
+copper                   3       0.027
+rate_diff                3       0.026
+sp500_ewm2               3       0.026
+epu                      3       0.022
+china_cpi                3       0.020
+gfxvol                   3       0.017
+vix_ewm2                 3       0.011
+gpr                      2       0.014
+own_fx_lag3              2       0.012
+euro_fx                  2       0.011
+swiss_fx                 2       0.008
+m2_growth                2       0.007
+euro_minus_franc         2       0.007
+oil_ewm2                 2       0.006
+real_rate_gap            2       0.005
+cpi_ewm2                 2       0.005
+stock_rel12              2       0.005
+infl_diff_x_gvol         2       0.003
+own_fx_lag1              2       0.003
+extdebt_gni              2       0.002
+policy_lvl               2       0.002
+infl_diff_ewm2           1       0.002
+policy                   1       0.000
+exp_diff_ewm3            1       0.000
+imp_diff_ewm3            1       0.000
+own_bal_ewm2             1       0.000
+own_exp_ewm3             1       0.000
+own_imp_ewm3             1       0.000
+reserves_ewm2            1       0.000
+-> in all 3 seeds (16): ['gold_ewm2', 'china_stocks_ewm2', 'china_imports_ewm2', 'mpu', 'dxy_ewm2', 'em_stocks_ewm2', 'german_exports_ewm2', 'us_imports_ewm2', 'us10y_ewm2', 'copper', 'rate_diff', 'sp500_ewm2', 'epu', 'china_cpi', 'gfxvol', 'vix_ewm2'] 
+
+
+Cell 41 [142f979f]
+{0: 15, 1: 15, 2: 15, 3: 15}
+0 ['china_stocks_e2', 'china_imports_e2', 'us_imports_e2', 'gold_e2', 'german_exports_e2', 'em_stocks_e2', 'own_imp_e2', 'sp500_e2', 'dxy_e2', 'mpu', 'gpr', 'extdebt_gni', 'epu', 'own_exp_e2', 'china_cpi']
+1 ['china_stocks_e2', 'us_imports_e2', 'china_imports_e2', 'em_stocks_e2', 'us10y_e2', 'vix_e2', 'mpu', 'german_exports_e2', 'gold_e2', 'china_cpi', 'sp500_e2', 'dxy_e2', 'oil_e2', 'epu', 'copper']
+2 ['gold_e2', 'china_stocks_e2', 'china_imports_e2', 'mpu', 'em_stocks_e2', 'dxy_e2', 'german_exports_e2', 'us_imports_e2', 'copper', 'us10y_e2', 'sp500_e2', 'rate_diff', 'epu', 'china_cpi', 'gfxvol']
+3 ['cpi_ewm2', 'rate_diff', 'own_exp_e2', 'imp_diff_ewm3_e2', 'imp_diff_ewm3', 'em_stocks_e2', 'china_imports_e2', 'cpi_ewm2_e2', 'us_imports', 'rate_diff_e2', 'policy_lvl', 'infl_diff_ewm2', 'german_exports', 'sp500', 'own_exp']
+{0: 0.88, 1: 0.87, 2: 0.86} average share of usable months kept per cluster
+
+
+Thread-limited /private/tmp/fx-prompt2-nicole.iDfXny/thread-limited-run/executed.ipynb
+end 1 ok 6.64s
+start 3 [fc7291c5] 8.41s
+end 3 ok 0.69s
+start 4 [50c695ae] 9.10s
+end 4 ok 1.07s
+start 6 [358564d3] 10.17s

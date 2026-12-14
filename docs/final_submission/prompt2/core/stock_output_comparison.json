@@ -1,0 +1,56 @@
+{
+  "predictions.parquet": {
+    "original_sha256": "b9c642b16390c43f18ad64a5d90d4faf15f34dda0d600c79171b4ce06bc7f8e0",
+    "regenerated_sha256": "b9c642b16390c43f18ad64a5d90d4faf15f34dda0d600c79171b4ce06bc7f8e0",
+    "byte_identical": true
+  },
+  "primary_predictions.parquet": {
+    "original_sha256": "e84cc9f9dbef2bc9aee0fd855b7aca3bf71962c990ad00e348843f703c36fcf0",
+    "regenerated_sha256": "e84cc9f9dbef2bc9aee0fd855b7aca3bf71962c990ad00e348843f703c36fcf0",
+    "byte_identical": true
+  },
+  "summary.csv": {
+    "original_sha256": "a1450d54d70d3899d4995cfb9e1f883aacdd96c07d4682fe03c9ce2b7a95d0da",
+    "regenerated_sha256": "a1450d54d70d3899d4995cfb9e1f883aacdd96c07d4682fe03c9ce2b7a95d0da",
+    "byte_identical": true
+  },
+  "currency_metrics.csv": {
+    "original_sha256": "90935ceaeb9f8f347e4e4a57777c30bfcc7e46b1f4068cea115f5f9c9d567a51",
+    "regenerated_sha256": "90935ceaeb9f8f347e4e4a57777c30bfcc7e46b1f4068cea115f5f9c9d567a51",
+    "byte_identical": true
+  },
+  "clark_west.csv": {
+    "original_sha256": "8ca678b5fe7a8a438478e3e5c9903c07f26f7510cfbc5f29c2e449d939e791b8",
+    "regenerated_sha256": "7ed1df273178276a8b02d85508bf662e1a0022acab8325949bae2975fb283013",
+    "byte_identical": false,
+    "max_absolute_difference_by_numeric_column": {
+      "horizon": 0.0,
+      "seed": 0.0,
+      "n": 0.0,
+      "cw_adjusted_mspe_mean": 0.0,
+      "hac_lag": 0.0,
+      "hac_standard_error": 5.684341886080802e-14,
+      "statistic": 8.881784197001252e-16,
+      "one_sided_p_nominal": 1.1102230246251565e-16
+    },
+    "rows": 1638,
+    "numeric_match_tolerance": 1e-12
+  },
+  "clark_west_hac12.csv": {
+    "original_sha256": "43062faec999f0811ffc8f0471a10ce6a927dd601367cd868c63a247df8df536",
+    "regenerated_sha256": "b768cd855789809ad48d104b824add01f6ca20eb38d3b497102098c04723e602",
+    "byte_identical": false,
+    "max_absolute_difference_by_numeric_column": {
+      "horizon": 0.0,
+      "seed": 0.0,
+      "n": 0.0,
+      "cw_adjusted_mspe_mean": 0.0,
+      "hac_lag": 0.0,
+      "hac_standard_error": 1.1368683772161603e-13,
+      "statistic": 1.7763568394002505e-15,
+      "one_sided_p_nominal": 2.220446049250313e-16
+    },
+    "rows": 1638,
+    "numeric_match_tolerance": 1e-12
+  }
+}

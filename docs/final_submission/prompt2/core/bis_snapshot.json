@@ -1,0 +1,97 @@
+{
+  "ingested_at_utc": "2026-10-08T05:10:24.750041+00:00",
+  "monthly_sample": {
+    "start": "1994-01",
+    "end": "2026-08"
+  },
+  "credit_sample": {
+    "start": "2000Q1",
+    "end": "2026Q2"
+  },
+  "sources": {
+    "WS_XRU": {
+      "file": "data/raw/WS_XRU.csv",
+      "sha256": "8db52e059f7153e2799e98729225876a43424e421587554c5b73610f923e8efd",
+      "source_url": "https://data.bis.org/static/bulk/WS_XRU_csv_col.zip",
+      "downloaded_at_utc": "2026-10-08T04:52:57.494019+00:00"
+    },
+    "WS_EER": {
+      "file": "data/raw/WS_EER.csv",
+      "sha256": "a5ebda204a17f1a403e525dd0a8d6c16241e8cc77f6d93c570c4055779872b16",
+      "source_url": "https://data.bis.org/static/bulk/WS_EER_csv_col.zip",
+      "downloaded_at_utc": "2026-10-08T04:53:03.888541+00:00"
+    },
+    "WS_CBPOL": {
+      "file": "data/raw/WS_CBPOL.csv",
+      "sha256": "7d0b06d6891d7cfbee61fa5ae8a04ccb1fd5e3a2e9a167183a957a26992ca92a",
+      "source_url": "https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip",
+      "downloaded_at_utc": "2026-10-08T04:53:04.798312+00:00"
+    },
+    "WS_LONG_CPI": {
+      "file": "data/raw/WS_LONG_CPI.csv",
+      "sha256": "f5af23e5d08a24eebe5591f51603c228ea02ea5aa00ecb22611627e4ae5ea885",
+      "source_url": "https://data.bis.org/static/bulk/WS_LONG_CPI_csv_col.zip",
+      "downloaded_at_utc": "2026-10-08T04:53:05.855748+00:00"
+    },
+    "WS_GLI": {
+      "file": "data/raw/WS_GLI.csv",
+      "sha256": "63bb116cac25adc542f2d4f5949f270e9073729c558053b51d253996882f81ea",
+      "source_url": "https://data.bis.org/static/bulk/WS_GLI_csv_col.zip",
+      "downloaded_at_utc": "2026-10-08T04:53:06.663602+00:00"
+    }
+  },
+  "components": {
+    "fx": {
+      "dataset": "WS_XRU",
+      "series": 192,
+      "rows": 75264,
+      "nonmissing_values": 73923,
+      "missing_values": 1341
+    },
+    "reer": {
+      "dataset": "WS_EER",
+      "series": 64,
+      "rows": 25088,
+      "nonmissing_values": 25088,
+      "missing_values": 0
+    },
+    "neer": {
+      "dataset": "WS_EER",
+      "series": 64,
+      "rows": 25088,
+      "nonmissing_values": 25088,
+      "missing_values": 0
+    },
+    "policy": {
+      "dataset": "WS_CBPOL",
+      "series": 49,
+      "rows": 19208,
+      "nonmissing_values": 14704,
+      "missing_values": 4504
+    },
+    "cpi": {
+      "dataset": "WS_LONG_CPI",
+      "series": 63,
+      "rows": 24696,
+      "nonmissing_values": 24086,
+      "missing_values": 610
+    },
+    "usd_credit": {
+      "dataset": "WS_GLI",
+      "series": 13,
+      "rows": 1378,
+      "nonmissing_values": 1365,
+      "missing_values": 13
+    }
+  },
+  "outputs": {
+    "observations.parquet": {
+      "sha256": "91b8d8bb6f246ace06ad1504aa975dfa11ea3faab3a58ee237b1fd452be2f45e",
+      "rows": 170722
+    },
+    "series.parquet": {
+      "sha256": "12ed11c5b0a5221ecff56becccdab3bb36ec5eb140da57089f9e33b9a9f9d0c2",
+      "rows": 445
+    }
+  }
+}

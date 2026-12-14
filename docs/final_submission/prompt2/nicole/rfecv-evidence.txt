@@ -1,0 +1,15 @@
+Saved feature counts by cluster then seed [38, 30, 33, 23, 11, 15, 38, 18, 16]
+Saved 0 top 15 overlap with hard-coded R15 15 ordered equality True
+china_stocks_ewm2(3) china_imports_ewm2(3) us_imports_ewm2(3) gold_ewm2(3) german_exports_ewm2(3) em_stocks_ewm2(3) own_imp_ewm3(3) sp500_ewm2(3) dxy_ewm2(3) mpu(3) gpr(3) extdebt_gni(3) epu(3) own_exp_ewm3(3) china_cpi(3)
+Saved 1 top 15 overlap with hard-coded R15 15 ordered equality True
+china_stocks_ewm2(3) us_imports_ewm2(3) china_imports_ewm2(3) em_stocks_ewm2(3) us10y_ewm2(3) vix_ewm2(3) mpu(3) german_exports_ewm2(3) gold_ewm2(3) china_cpi(3) sp500_ewm2(2) dxy_ewm2(2) oil_ewm2(2) epu(2) copper(2)
+Saved 2 top 15 overlap with hard-coded R15 15 ordered equality True
+gold_ewm2(3) china_stocks_ewm2(3) china_imports_ewm2(3) mpu(3) em_stocks_ewm2(3) dxy_ewm2(3) german_exports_ewm2(3) us_imports_ewm2(3) copper(3) us10y_ewm2(3) sp500_ewm2(3) rate_diff(3) epu(3) china_cpi(3) gfxvol(3)
+Live uncapped feature counts by cluster then seed [37, 18, 34, 34, 29, 12, 38, 30, 16]
+Live uncapped 0 top 15 overlap with hard-coded R15 13 ordered equality False
+china_stocks_ewm2(3) china_imports_ewm2(3) us_imports_ewm2(3) gold_ewm2(3) german_exports_ewm2(3) em_stocks_ewm2(3) own_imp_ewm3(3) sp500_ewm2(3) mpu(3) gfxvol(3) gpr(3) epu(3) extdebt_gni(3) oil_ewm2(3) china_cpi(3)
+Live uncapped 1 top 15 overlap with hard-coded R15 14 ordered equality False
+china_stocks_ewm2(3) us_imports_ewm2(3) china_imports_ewm2(3) em_stocks_ewm2(3) vix_ewm2(3) german_exports_ewm2(3) gold_ewm2(3) us10y_ewm2(3) china_cpi(3) mpu(3) sp500_ewm2(3) dxy_ewm2(3) gpr(2) oil_ewm2(2) epu(2)
+Live uncapped 2 top 15 overlap with hard-coded R15 15 ordered equality False
+gold_ewm2(3) china_stocks_ewm2(3) china_imports_ewm2(3) mpu(3) dxy_ewm2(3) em_stocks_ewm2(3) german_exports_ewm2(3) us_imports_ewm2(3) us10y_ewm2(3) copper(3) rate_diff(3) sp500_ewm2(3) epu(3) china_cpi(3) gfxvol(3)
+Alternate group 3 list matches saved cell 37 rank after omitting: debt_serv_e2, debt_serv_r6, debt_serv, own_imp_r6, imp_diff_ewm3_r6

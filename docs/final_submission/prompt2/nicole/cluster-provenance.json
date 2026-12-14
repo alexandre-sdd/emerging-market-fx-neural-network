@@ -1,0 +1,101 @@
+{
+  "method": "adjusted_average",
+  "fit_start": "2011-01",
+  "fit_end": "2019-12",
+  "monthly_returns": 108,
+  "exact_membership_match": true,
+  "rebuilt": {
+    "0": [
+      "ARS",
+      "AUD",
+      "BRL",
+      "CAD",
+      "CLP",
+      "COP",
+      "INR",
+      "KRW",
+      "MXN",
+      "NOK",
+      "NZD",
+      "RUB",
+      "TRY",
+      "ZAR"
+    ],
+    "1": [
+      "BAM",
+      "CHF",
+      "CZK",
+      "DKK",
+      "EUR",
+      "GBP",
+      "HUF",
+      "ISK",
+      "MAD",
+      "MKD",
+      "PLN",
+      "RON",
+      "RSD",
+      "SEK"
+    ],
+    "2": [
+      "CNY",
+      "DZD",
+      "IDR",
+      "ILS",
+      "JPY",
+      "MYR",
+      "PEN",
+      "PHP",
+      "SGD",
+      "THB",
+      "TWD"
+    ]
+  },
+  "notebook": {
+    "0": [
+      "ARS",
+      "AUD",
+      "BRL",
+      "CAD",
+      "CLP",
+      "COP",
+      "INR",
+      "KRW",
+      "MXN",
+      "NOK",
+      "NZD",
+      "RUB",
+      "TRY",
+      "ZAR"
+    ],
+    "1": [
+      "BAM",
+      "CHF",
+      "CZK",
+      "DKK",
+      "EUR",
+      "GBP",
+      "HUF",
+      "ISK",
+      "MAD",
+      "MKD",
+      "PLN",
+      "RON",
+      "RSD",
+      "SEK"
+    ],
+    "2": [
+      "CNY",
+      "DZD",
+      "IDR",
+      "ILS",
+      "JPY",
+      "MYR",
+      "PEN",
+      "PHP",
+      "SGD",
+      "THB",
+      "TWD"
+    ]
+  }
+}

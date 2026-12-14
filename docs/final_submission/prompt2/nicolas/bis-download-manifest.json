@@ -1,0 +1,62 @@
+{
+  "WS_XRU": {
+    "source_url": "https://data.bis.org/static/bulk/WS_XRU_csv_col.zip",
+    "downloaded_at_utc": "2026-10-08T04:52:57.494019+00:00",
+    "file": "WS_XRU.csv",
+    "source_member": "WS_XRU_csv_col.csv",
+    "bytes": 52173530,
+    "sha256": "8db52e059f7153e2799e98729225876a43424e421587554c5b73610f923e8efd",
+    "http_headers": {
+      "Last-Modified": "Wed, 30 Sep 2026 08:29:14 GMT",
+      "ETag": "W/\"4a427a-1a0f16ea0f1\""
+    }
+  },
+  "WS_EER": {
+    "source_url": "https://data.bis.org/static/bulk/WS_EER_csv_col.zip",
+    "downloaded_at_utc": "2026-10-08T04:53:03.888541+00:00",
+    "file": "WS_EER.csv",
+    "source_member": "WS_EER_csv_col.csv",
+    "bytes": 10431747,
+    "sha256": "a5ebda204a17f1a403e525dd0a8d6c16241e8cc77f6d93c570c4055779872b16",
+    "http_headers": {
+      "Last-Modified": "Wed, 30 Sep 2026 08:28:41 GMT",
+      "ETag": "W/\"1fc450-1a0f16e205e\""
+    }
+  },
+  "WS_CBPOL": {
+    "source_url": "https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip",
+    "downloaded_at_utc": "2026-10-08T04:53:04.798312+00:00",
+    "file": "WS_CBPOL.csv",
+    "source_member": "WS_CBPOL_csv_col.csv",
+    "bytes": 5531518,
+    "sha256": "7d0b06d6891d7cfbee61fa5ae8a04ccb1fd5e3a2e9a167183a957a26992ca92a",
+    "http_headers": {
+      "Last-Modified": "Wed, 30 Sep 2026 08:28:25 GMT",
+      "ETag": "W/\"45720-1a0f16de3c0\""
+    }
+  },
+  "WS_LONG_CPI": {
+    "source_url": "https://data.bis.org/static/bulk/WS_LONG_CPI_csv_col.zip",
+    "downloaded_at_utc": "2026-10-08T04:53:05.855748+00:00",
+    "file": "WS_LONG_CPI.csv",
+    "source_member": "WS_LONG_CPI_csv_col.csv",
+    "bytes": 1383845,
+    "sha256": "f5af23e5d08a24eebe5591f51603c228ea02ea5aa00ecb22611627e4ae5ea885",
+    "http_headers": {
+      "Last-Modified": "Wed, 30 Sep 2026 08:29:09 GMT",
+      "ETag": "W/\"70e58-1a0f16e8dbc\""
+    }
+  },
+  "WS_GLI": {
+    "source_url": "https://data.bis.org/static/bulk/WS_GLI_csv_col.zip",
+    "downloaded_at_utc": "2026-10-08T04:53:06.663602+00:00",
+    "file": "WS_GLI.csv",
+    "source_member": "WS_GLI_csv_col.csv",
+    "bytes": 287530,
+    "sha256": "63bb116cac25adc542f2d4f5949f270e9073729c558053b51d253996882f81ea",
+    "http_headers": {
+      "Last-Modified": "Wed, 30 Sep 2026 08:28:41 GMT",
+      "ETag": "W/\"19981-1a0f16e21f9\""
+    }
+  }
+}
