@@ -124,7 +124,7 @@ This is why the releases are kept separate.
 ## Files and reproduction
 
 ```bash
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements/research.txt
 .venv/bin/python scripts/download_regime_data.py
 .venv/bin/python scripts/build_currency_policy_dataset.py --archive
 ```

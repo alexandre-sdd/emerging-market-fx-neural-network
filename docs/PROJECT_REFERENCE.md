@@ -87,6 +87,7 @@ The planned project workflow is:
 ├── README.md
 ├── pyproject.toml
 ├── requirements.txt
+├── requirements/research.txt
 ├── .gitignore
 ├── scripts/
 │   ├── download_data.py
@@ -188,7 +189,7 @@ python -m pip install -e .
 ```
 
 The editable installation makes `fx_forecasting` importable in scripts and
-notebooks. Dependencies remain in `requirements.txt`, which supplies the package
+notebooks. Dependencies remain in `requirements/research.txt`, which supplies the package
 metadata. Select the virtual environment when running notebooks.
 
 ### 4) Download the dataset if it is missing

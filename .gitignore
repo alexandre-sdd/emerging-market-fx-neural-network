@@ -4,6 +4,8 @@ __pycache__/
 *.pyo
 *.pyd
 .venv/
+.venv-*/
+.pytest_cache/
 venv/
 env/
 
@@ -41,7 +43,9 @@ reports/figures/*.svg
 /reports/progress/
 /reports/clustering/
 /reports/forecasting/
-/tmp/pdfs/
+/tmp/
+/reports/us_politics/
+/data/external/
 /output/
 *.log
 

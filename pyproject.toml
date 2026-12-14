@@ -19,7 +19,7 @@ reports = ["reportlab>=4", "pypdfium2>=4", "seaborn>=0.13.2"]
 where = ["src"]
 
 [tool.setuptools.dynamic]
-dependencies = {file = ["requirements.txt"]}
+dependencies = {file = ["requirements/research.txt"]}
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

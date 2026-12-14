@@ -25,11 +25,11 @@ confirmed. See "Results" below.
 
 ## Reproduce
 
-Python 3.10+ (tested with 3.13.5), packages of `requirements.txt`
+Python 3.10+ (tested with 3.13.5), packages of `requirements/research.txt`
 (`openpyxl` and `xlrd` read the two Excel files).
 
 ```bash
-pip install -r requirements.txt && pip install -e .
+pip install -r requirements/research.txt && pip install -e .
 python scripts/download_data.py          # BIS data (team pipeline)
 python scripts/process_data.py           # data/ingested/
 python scripts/build_us_political_features.py --download
