@@ -1,0 +1,35 @@
+Core refit at b9f74ac, 2026-12-14, macOS 26.6.2 arm64, Python 3.15.2
+python scripts/run_neural_project.py (252.02 s wall time)
+Selected runner output
+CALIBRATED h=1, credit=False: epochs {'shared': 12, 'embedding': 10, 'individual': 13}; elastic alpha 0.01
+COMPLETE h=1, credit=False, 131155 forecasts
+CALIBRATED h=1, credit=True: epochs {'shared': 19, 'embedding': 24, 'individual': 15}; elastic alpha 0.1
+COMPLETE h=1, credit=True, 131155 forecasts
+CALIBRATED h=3, credit=False: epochs {'shared': 11, 'embedding': 8, 'individual': 9}; elastic alpha 0.1
+COMPLETE h=3, credit=False, 129761 forecasts
+CALIBRATED h=3, credit=True: epochs {'shared': 13, 'embedding': 26, 'individual': 9}; elastic alpha 0.1
+COMPLETE h=3, credit=True, 129761 forecasts
+CALIBRATED h=12, credit=False: epochs {'shared': 9, 'embedding': 6, 'individual': 1}; elastic alpha 0.1
+COMPLETE h=12, credit=False, 123420 forecasts
+CALIBRATED h=12, credit=True: epochs {'shared': 15, 'embedding': 4, 'individual': 8}; elastic alpha 0.1
+COMPLETE h=12, credit=True, 123420 forecasts
+SUMMARY
+
+Fresh run SHA-256 values (time-dependent manifests identify this run only)
+2b704818743055c44f5ac5f43fc5b1557db1c36ad88a8e51f52ed9d017a6be2a  manifest.json
+2f2f89f7337f7b5ba2f3ca1beed593b7d42b6ca1f886881444076256b9950a90  predictions.parquet
+d2c8526a4f9abe3225f92be8d3d23b816bdcf1be8f35e55d41d114917d08880c  primary_predictions.parquet
+c369e7a0ce5c163cf606872e315019f431371370ac2b1d3cc611c52aca25c828  summary.csv
+9a50fd299899ed5c671e9f1e96f5c445fe5f366cd09b402e0559005d3b906a4f  h12_credit0/complete.json
+2a8860757cee330aa76ec8be7414208e8e42b31eaf6cdfc5afde54465ccf1582  h12_credit1/complete.json
+0bb06f7fba53f9ab8d022a58a1d30667127b14a4475e9abeb8a5ee83680e1fbc  h1_credit0/complete.json
+a80cc9d2518c250a0fd7c1cd3d149cc5c1e3757de7d70f2e92507826ca2540fb  h1_credit1/complete.json
+f1fa4a079e603266030587c69342e4c7b74c3c9271478da4ef0f9e8b3cb18bd4  h3_credit0/complete.json
+798ffeec89fbabf6ddd84d5ac44260e3f3f9c14d9449461498275da003168f2c  h3_credit1/complete.json
+04286c94c116f2d86ab51d82f1da6720b020dadf1faf81590f8011e5f255e6f5  headline_six_cases.csv
+f66fadcd2702875fb7ee952082d19cccc74a3f75055d07b43a6c2ce2c6f2ee4e  refit_deltas.csv
+
+compare_refit.py at cd299be against the archived December 1 bundle
+768,672 matching keys and actuals. Max forecast change 5.07416e-12 log percentage points.
+Max absolute score change 0 percentage points.
+All 48 scores agree within 1e-10 percentage points. No change led all six cases.

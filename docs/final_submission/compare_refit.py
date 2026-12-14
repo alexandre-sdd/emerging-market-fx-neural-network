@@ -24,8 +24,10 @@ def main():
             with (directory / name).open("rb") as stream:
                 if hashlib.file_digest(stream, "sha256").hexdigest() != checks[name]:
                     raise ValueError(f"Hash mismatch for {directory / name}")
-    if audited["manifest.json"] == expected["manifest.json"]:
-        raise ValueError("The audit used the archived manifest. Check the refit path.")
+    # Re-summarizing archived cases creates a new top-level manifest without fitting.
+    for name, digest in expected.items():
+        if name.endswith("/complete.json") and audited[name] == digest:
+            raise ValueError(f"Archived case reused: {name}. Check the refit path.")
 
     keys = ["origin", "currency", "horizon", "credit", "model", "seed"]
     old, new = [

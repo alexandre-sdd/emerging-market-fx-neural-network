@@ -1,92 +1,123 @@
 # Submission evidence and input inventory
 
-The source revision used by the core, clustering and Fed checks was `27149c1`. The runners, model code and study configurations are unchanged in the submission-guide branch. C1 is the report anchor. F1 uses the December inputs. F2 and F3 are policy-study exhibits within the scope below. D1 is conditional on keeping the depth subsection. N2 documents the notebook's chronology and N1 stays exploratory pending forecast-level evidence.
+Start with the [README](../../README.md). The [December 14 verification record](PROMPT_4_HANDOFF.md) separates Prompt 4 from the subsequent clean runs. Commands below assume a checkout root. The study code and configs match the Prompt 2 revision `27149c1`.
 
 ## Claim-to-command map
 
-Commands run from the applicable checkout root. The [root guide](../../README.md) sets up the core environment and separates cache verification from the full refit.
+These are the retained tables and methods checks for Prompt 5. No figures from earlier reports are selected. A plot of these results should use the indicated columns and record its rendering command and output when added. Do not rank the studies together.
 
-| Claim | Generating command | Exact inputs | Evidence and clone availability |
+| Exhibit and owner | Command and inputs | Generated evidence | Acceptance check |
 | --- | --- | --- | --- |
-| **C1 · No change led all six core cases** | `python scripts/run_neural_project.py` fits all six cases in an empty output path. `python scripts/run_neural_project.py --prepare` followed by `prompt2/core/rescore.py` with the saved bundle rebuilds the headline without fitting. | October 8 BIS observations, [core configuration](../../config/neural_project.json), and [research sample](../../config/research_sample.json). The cache check also requires the December 1 core bundle. | [Core run record](prompt2/core/lane.md) and [hash audit](prompt2/core/verified_hashes.json) are tracked. The reference `prompt2/core/headline_six_cases.csv`, `case_support.csv`, and all numerical outputs in `reports/forecasting/neural_project_2026-12-01/` are ignored. |
-| **F1 · Plain Fed stance improved the development Ridge and failed the early check** | Build political features, then `python scripts/run_us_politics.py fed_confirmation interactions_timing --workers 6 --output-dir docs/final_submission/prompt2/nicolas/full` in a fresh checkout. | Same BIS snapshot, [Fed configuration](../../config/us_politics.json), and the December workbook inputs below. The plain Fed specification uses BIS predictors, while the stock runner also builds the uncertainty block. | [Owner run record](prompt2/nicolas/lane.md) and [early verdict](prompt2/nicolas/full/fed_confirmation/verdict.json) are tracked. `full/fed_confirmation/summary.csv`, `full/interactions_timing/timing.csv`, and other numerical CSVs in the Fed lane are ignored. |
-| **F2 · Interactions met the study's rule on December inputs** | Same command as F1. | The interaction estimates use BIS and the versioned country groups. The Holm family also uses the uncertainty block, so the dated EPU/GPR bytes matter. | [Interaction protocol](../us_politics/interactions_timing_protocol.md) is tracked. `prompt2/nicolas/full/interactions_timing/interactions.csv` is ignored. The interaction design's timing relative to inspection of the early plain-Fed result is still open. |
-| **F3 · Frozen-screen results motivated annual refits, if shown** | `python scripts/run_us_politics.py --quick --workers 3 --output-dir docs/final_submission/prompt2/nicolas/quick` | Same December inputs and Fed configuration. The deterministic screen scores reproduced with the smoke settings. | `prompt2/nicolas/quick/frozen_screen/summary.csv` is ignored. [Run commands](prompt2/nicolas/run_commands.sh) are tracked and record the original local layout. |
-| **D1 · Depth helped the individual models on the historical sample, if retained** | `python scripts/run_deep_neural.py --calibrate-all`, then `--case H:C` for all six core cases, then `--summarize`. | [Frozen depth configuration](../../config/deep_neural.json), the same BIS file, and the matching prepared core bundle and saved reference predictions. | [Depth runbook](../reports/deep_neural_reproduction.md) is tracked. The `reports/forecasting/deep_neural_2026-12-01/` manifest, predictions, case artifacts and `summary.csv` are ignored. Refit all six depth cases if retaining the quantitative 6-of-6 and 0-of-18 claims. |
-| **N2 · The early rolling evaluation uses retrospective memberships** | `PYTHONPATH=src python docs/final_submission/prompt2/nicole/check_cluster_provenance.py` | October BIS observations, [research sample](../../config/research_sample.json), [clustering configuration](../../config/clustering_handoff.json) and the [committed notebook](../../notebooks/3mo_fx_results.ipynb). | [Matching 39 assignments and fit dates](prompt2/nicole/cluster-provenance.json) are tracked. The BIS observations are ignored. |
-| **N1 · The committed display gives +0.022, exploratory only** | `python docs/final_submission/prompt2/nicole/notebook_handoff.py rebuild-saved "$PWD" "$out"` rebuilds the display from printed medians. A full notebook run with the documented one-thread settings and `--export` is the forecast-level path. | The saved cell output is tracked. Rerunning needs the same BIS files and historical Yahoo Finance, FRED, World Bank and GPR responses. Exact historical responses and the saved forecast export are unavailable. | [Notebook](../../notebooks/3mo_fx_results.ipynb), [lane notes](prompt2/nicole/lane.md) and [export helper](prompt2/nicole/notebook_handoff.py) are tracked. `saved-headline-display-check.csv`, the one-thread execution log and all fresh forecast exports are absent from a clean clone. |
+| Core methods and sample · Alexandre | README steps 1–3 or 1, 2 and 4 plus the [refit audit](#compare-a-fresh-core-refit). October BIS, [sample](../../config/research_sample.json), [core settings](../../config/neural_project.json). | Under `reports/forecasting/neural_project_2026-12-01/` inspect `prepared.json`, `inputs.parquet`, `scored_support.csv` and each case's `fits.json`. Audit outputs include `case_support.csv` and `calibration_checks.csv`. | 15,288 currency-month rows before eligibility. Training ends Dec 2007 for calibration, validation targets by Dec 2009. Monthly evaluation from Jan 2010, 39 currencies. At 1/3/12 months respectively, 199/197/188 origins through Jul 2026/May 2026/Aug 2025 and 7,715/7,633/7,260 scored rows per model in each credit mode. |
+| C1 · core six-case table · Alexandre | Same commands. Step 3 requires the December 1 archive. Step 4 fits from BIS alone. | `$out/headline_six_cases.csv` from cache or `$audit/headline_six_cases.csv` from refit. Use `headline_long.csv` for model names, counts and `extra_rmse_pct`. | 48 scores. No change has zero excess RMSE, all alternatives positive. Lowest neural excess in off/on order is +1.551/+1.772%, +1.442/+2.439%, +5.923/+3.604%. Check the [saved rounding](prompt2/core/lane.md#six-case-headline) and the README digest. |
+| N2 · cluster timing · Nicole | [Assignment audit](#clustering-and-depth) on October BIS, sample, cluster settings and notebook. | `$out/cluster-provenance.json`, notebook cells 28–29 (zero-based). | 39 matching assignments. The fit includes the first test period. |
+| Policy methods and sample · Nicolas | [Fed commands](#fed-and-politics) including `sample_coverage.py` on BIS and the December inputs. | `$fed/sample_coverage.csv`, `$fed/model_dimensions.csv` | Filter to 3 months and 34 scored currencies. Early 2,350 rows, 72 origins. Later 6,679 rows, 197 origins. Credit-on Ridge, stance and interactions use 63/65/71 columns. Credit off drops four. |
+| F1 · plain Fed stance · Nicolas | Same full Fed command, original and wide grids. | `$fed/fed_confirmation/summary.csv` (3m, confirmation, 34 currencies), `fed_confirmation/verdict.json` and `interactions_timing/timing.csv` (3m, with lags, Fed stance) under `$fed`. | Early original −8.932 pp, raw p = 0.902, verdict NOT CONFIRMED. Early wide −1.163 pp. Later wide +3.202 pp, raw p = 0.00335. |
+| F2 · Fed interactions · Nicolas | Same full Fed command, wide grid and three-block Holm adjustment. | `$fed/interactions_timing/interactions.csv`, row `Fed stance + interactions`. | Early +0.456 pp, raw p = 0.201. Later +4.540 pp, Holm p = 0.00151. The early sign is weak and sensitive to the BRL correction. |
+
+The core predicts one cumulative log change in percent per eligible currency and origin. Positive means local depreciation. The [backtest](../../src/fx_forecasting/evaluation/backtest.py) uses trailing FX changes and volatility, REER gap, rate and inflation differentials, broad USD change and optionally USD credit stock and growth. Each fit has 12 or 14 columns including four missingness/carry flags. Shared, embedding and currency-specific networks have eight tanh units and a linear output. The embedding adds two coordinates. Seeds 0, 1 and 2 are averaged. Only the primary rows (`seed=-1`, `group=all`) enter the equal-currency comparison. The BIS series are revised histories.
 
 ## Files to obtain outside Git
 
-Ask the designated owner for access to the exact files via a course-approved private location, subject to the source terms. As of this handoff a shared delivery location and permission to redistribute the provider files have yet to be confirmed. The repository has the checksums and source identifiers. Current provider downloads may contain revisions.
+The [ignore rules](../../.gitignore) exclude CSV, Parquet, workbooks, logs, ingested data and **all of `reports/forecasting/`**, including JSON manifests. Historical handoffs link to local outputs. Their presence on one machine gives no access in a clone. Keep provider files, predictions and numeric references out of Git. No shared location or redistribution approval is established here. Request access from the owner under provider and course terms. Stop at a hash mismatch and obtain the pinned version.
 
-| Owner | File and placement | Identity and availability |
-| --- | --- | --- |
-| Alexandre | Place `observations.parquet` at `data/ingested/observations.parquet` in each core, depth or Fed checkout. Keep the matching `series.parquet` and `manifest.json` alongside it when staging the canonical BIS snapshot for the notebook. | Archived October 8, 2026. Core observations SHA-256 is `91b8d8bb6f246ace06ad1504aa975dfa11ea3faab3a58ee237b1fd452be2f45e`. [BIS dates and raw/output hashes](prompt2/core/bis_snapshot.json). All of `data/ingested/` and the raw BIS exports are ignored. |
-| Alexandre | Keep a read-only copy of the complete December 1 core bundle, originally at `reports/forecasting/neural_project_2026-12-01/`, **outside the checkout that will write outputs**. Preserve all six case directories plus the top-level manifest, prepared marker, combined and primary predictions, inputs, masked FX, support, summary and coverage. | [Bundle and per-case hashes](prompt2/core/verified_hashes.json). Bundle manifest SHA-256 is `9bba4d7553735aae9fb31ae17f5c68109dafd22573ecfbd59ec71e37f469a4cb`. The entire bundle is ignored. |
-| Alexandre | Obtain the independently saved `docs/final_submission/prompt2/core/headline_six_cases.csv` from the Prompt 2 handoff. It can stay alongside the archived bundle as long as its path is passed to the comparison. | SHA-256 is `04286c94c116f2d86ab51d82f1da6720b020dadf1faf81590f8011e5f255e6f5`. This CSV is ignored. The [tracked core run record](prompt2/core/lane.md#six-case-headline) displays the rounded headline. |
-| Alexandre | If keeping D1, obtain `reports/forecasting/deep_neural_2026-12-01/` and its matching core bundle through the same private route. The depth runner reads core artifacts at the path in `config/deep_neural.json`. For a fresh depth refit use an empty depth output path in an isolated checkout. | The depth bundle is ignored. Its `manifest.json` binds the prepared core snapshot, source and case payloads. |
-| Nicolas | For the December Fed workflow, stage `data/raw/epu/US_Policy_Uncertainty_Data.xlsx` and `data/raw/gpr/data_gpr_export.xls` as downloaded on December 8, 2026. Obtain the ignored reference CSVs from the Fed lane for verification. | [Official source URLs and exact raw/converted hashes](prompt2/nicolas/inputs-external.json). The original October workbook vintage is still unavailable. The generated `data/external/` CSVs are also ignored. |
-| Nicole | Request the historical external responses, exact BIS identification, the completed notebook and the keyed `forecasts.parquet`. | These artifacts are unavailable in the handoff. [Source, environment and notebook procedure](prompt2/nicole/lane.md). Keep the notebook exploratory until the forecast-level evidence is recovered. |
+- **Alexandre** supplies the October 8, 2026 [BIS observations](prompt2/core/bis_snapshot.json) as `$archive/observations.parquet`. The README checks the hash after copying. No other BIS file is required to run the retained studies.
+- **Alexandre** supplies the read-only cache as `$archive/neural_project_2026-12-01/`. Copy `manifest.json`, `prepared.json`, `{inputs,fx_masked,predictions,primary_predictions}.parquet`, `{scored_support,coverage,summary}.csv` and all six complete `h{1,3,12}_credit{0,1}/` directories including checkpoints and parameters. The [hash inventory](prompt2/core/verified_hashes.json) lists individual payloads and the checkout files used to verify them. The archived manifest digest begins `9bba4d755373`. The README compares the entire audited inventory and checks the Prompt 2 headline digest, so no separate ignored reference CSV is needed.
+- **Nicolas** can supply the exact [December 8 EPU and GPR workbooks](prompt2/nicolas/inputs-external.json) if the official downloads below change. Both series run through November 2026. October workbooks remain unidentified.
 
-Do not add data, workbooks, caches, generated predictions or numeric reference files to the source branch. For the final submission, handle supporting data and artifacts through the authorized channel. The historical README includes download commands for earlier experiments and current-source refreshes. Use the checksums above to identify the pinned snapshots.
+### Raw BIS alternative
 
-## Feed the Fed runner the pinned December inputs
-
-Use a separate Python environment. The [Fed lane log](prompt2/nicolas/lane.md) records Python 3.14.3 and the [package versions](prompt2/nicolas/package-versions.txt) used there. With both pinned workbooks staged, compare their SHA-256 hashes to [the recorded hashes](prompt2/nicolas/inputs-external.json), then use the existing converter and feature builder.
+With authorized copies of the five CSVs listed in the BIS snapshot, place them at the listed `data/raw/WS_*.csv` paths in a separate clean checkout. Use Python 3.13.5 with NumPy 1.26.4, pandas 2.2.3 and PyArrow 19.0.0 for ingestion. These were the installed versions used for this check.
 
 ```sh
 export PYTHONPATH="$PWD/src"
-python docs/final_submission/prompt2/nicolas/convert_downloaded_indices.py
-python scripts/build_us_political_features.py
-shasum -a 256 -c docs/final_submission/prompt2/nicolas/feature-sha256.txt
-python scripts/run_us_politics.py fed_confirmation interactions_timing --workers 6 \
-  --output-dir docs/final_submission/prompt2/nicolas/full
+python - <<'PY'
+import hashlib, json
+from pathlib import Path
+for item in json.loads(Path("docs/final_submission/prompt2/core/bis_snapshot.json").read_text())["sources"].values():
+    if hashlib.sha256(Path(item["file"]).read_bytes()).hexdigest() != item["sha256"]:
+        raise SystemExit("Wrong vintage: " + item["file"])
+PY
+python scripts/process_data.py
+shasum -a 256 data/ingested/*.parquet
 ```
 
-Run in a separate checkout so generated evidence stays separate from the archived reference. The stock runner writes summary tables. This workflow uses the December workbook vintage.
+Compare both outputs to `outputs` in the snapshot. Use the verified observations in README step 2. A current BIS export can be revised. Even identical CSVs produced different Parquet bytes under the core environment. The cache checks the original file bytes.
 
 ## Compare a fresh core refit
 
-After the full runner finishes in the refit checkout, set `cache` and `reference` as in the root guide. Check that all six case manifests were created by this run. Rescore the fresh forecasts into a separate audit directory, then compare every forecast key, realized target and headline score against the saved evidence:
+Use the shell from README step 4. Confirm the output directory was absent **before** running and the runner printed six `CALIBRATED`, six `COMPLETE`, no `REUSE`, then `SUMMARY`. Existing checkpoints can resume silently. A new summary alone cannot prove new fits.
 
 ```sh
-refit="$PWD/reports/forecasting/neural_project_2026-12-01"
 audit=$(mktemp -d)
+echo "$audit"
 python docs/final_submission/prompt2/core/rescore.py "$PWD" "$refit" "$audit"
-python - "$cache" "$refit" "$reference" "$audit/headline_six_cases.csv" <<'PY'
-from pathlib import Path
-import sys
-
-import pandas as pd
-
-cache, refit, reference, headline = map(Path, sys.argv[1:])
-keys = ["origin", "currency", "horizon", "credit", "model", "seed"]
-columns = [*keys, "actual"]
-saved_rows = pd.read_parquet(cache / "predictions.parquet", columns=columns)
-refit_rows = pd.read_parquet(refit / "predictions.parquet", columns=columns)
-pd.testing.assert_frame_equal(
-    saved_rows.sort_values(keys, ignore_index=True),
-    refit_rows.sort_values(keys, ignore_index=True),
-    check_exact=True,
-)
-saved_scores = pd.read_csv(reference, index_col=["horizon", "credit"])
-refit_scores = pd.read_csv(headline, index_col=["horizon", "credit"])
-pd.testing.assert_index_equal(saved_scores.index, refit_scores.index)
-pd.testing.assert_index_equal(saved_scores.columns, refit_scores.columns)
-print("Headline deltas (percentage points of excess RMSE)")
-print((refit_scores - saved_scores).to_string())
-pd.testing.assert_series_equal(saved_scores.idxmin(axis=1), refit_scores.idxmin(axis=1))
-print(f"{len(refit_rows):,} forecast keys and realized targets agree. All six winners agree.")
-PY
+echo "04286c94c116f2d86ab51d82f1da6720b020dadf1faf81590f8011e5f255e6f5  $audit/headline_six_cases.csv" | shasum -a 256 -c -
 ```
 
-Keep the score deltas with the refit log and record any differences before reporting C1. The test compares the original forecasts with newly fitted forecasts only when the six fits have run from an empty output path. A cache-to-cache check establishes the scoring path.
+This checks the refit's own summary and the historical table digest. For the row-level comparison, point `archive` at the approved cache parent from step 2. Keep it outside the refit checkout.
 
-## Bounded Prompt 4 verification
+```sh
+cache="$archive/neural_project_2026-12-01"
+python docs/final_submission/compare_refit.py "$cache" "$refit" "$audit"
+```
 
-December 14, 2026. A fresh local clone at `988661c` had no staged BIS data, core or depth bundles, saved core table, or Fed timing CSV. On macOS 26.6.2 arm64, a fresh Python 3.15.2 environment installed the core pins from a local wheel cache. `pip check` passed and the data-free smoke command passed all four tests.
+Expect 768,672 unique matching keys and exact actuals. The [comparison](compare_refit.py) checks the archived and audited hashes, reports maximum forecast drift, saves all 48 changes to `$audit/refit_deltas.csv` and tests an absolute tolerance of 1e−10 percentage points and six strict wins. Record any difference even if the rankings agree. The [core runbook](../reports/neural_project_reproduction.md) covers optional analyses and historical report rendering.
 
-After staging the verified BIS observations, `scripts/run_neural_project.py --prepare` rebuilt the inputs. The existing `rescore.py` audited 768,672 cached forecast rows, including 361,728 primary rows. All 48 headline scores matched exactly. The rebuilt `headline_six_cases.csv` was byte-identical to the saved reference, with SHA-256 `04286c94c116f2d86ab51d82f1da6720b020dadf1faf81590f8011e5f255e6f5`. Pandas emitted a deprecation warning for the existing scorer's CSV float-roundtrip option. The clean six-case refit remains a separate release check for C1.
+## Fed and politics
 
-The BIS snapshot, core cache, saved table and depth bundle were available locally. An authorized distribution location for the ignored artifacts remains to be confirmed. The December Fed workbooks were absent from the local project, along with Nicole's historical external inputs and forecast export. The bounded verification covered the core smoke, preparation and cached headline.
+Start a separate clean checkout with the verified BIS observations staged as in README step 2. Use Python 3.14.3. The [version list](prompt2/nicolas/package-versions.txt) constrains the packages used here. The Prompt 2 shell script records an old local workspace.
+
+```sh
+python3.14 -m venv .venv
+. .venv/bin/activate
+lane=docs/final_submission/prompt2/nicolas
+python -m pip install -c "$lane/package-versions.txt" numpy pandas scipy scikit-learn pyarrow openpyxl xlrd pytest
+python -m pip check
+export PYTHONPATH="$PWD/src"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q tests/test_us_politics.py
+```
+
+Expect 17 passed. If permitted, download from the authors in this empty checkout or stage the pinned files at the same two paths. Skip the downloads if files are already staged.
+
+```sh
+mkdir -p data/raw/epu data/raw/gpr
+curl -fL -o data/raw/epu/US_Policy_Uncertainty_Data.xlsx https://www.policyuncertainty.com/media/US_Policy_Uncertainty_Data.xlsx
+curl -fL -o data/raw/gpr/data_gpr_export.xls https://www.matteoiacoviello.com/gpr_files/data_gpr_export.xls
+```
+
+Run the following only with the pinned inputs. Stop on any failed check. Output goes outside the tracked Prompt 2 lane.
+
+```sh
+echo '62797c0d11bbf77e3ccdeba225d694c5fcf31af7ea9c2caab46d6ca946f7c3aa  data/raw/epu/US_Policy_Uncertainty_Data.xlsx' | shasum -a 256 -c -
+echo '78b4329f756fc51aed4f06371e78212aa27e05b5ed2ed4751d1a80eed1bf9c7d  data/raw/gpr/data_gpr_export.xls' | shasum -a 256 -c -
+python "$lane/convert_downloaded_indices.py"
+python scripts/build_us_political_features.py
+shasum -a 256 -c "$lane/feature-sha256.txt"
+fed=$(mktemp -d)
+echo "$fed"
+python "$lane/sample_coverage.py" "$fed"
+python scripts/run_us_politics.py fed_confirmation interactions_timing --workers 6 --output-dir "$fed"
+checks="$PWD/docs/final_submission/fed-results.sha256"
+(cd "$fed" && shasum -a 256 -c "$checks")
+```
+
+Expect four feature and six result hash matches on the tested setup. The [configuration](../../config/us_politics.json) uses annual pooled Ridge refits and 100 placebo draws for confirmation. Report the change in pooled three-month R² versus zero, in percentage points relative to `A_existing`. The early check (Jan 2004–Dec 2009) excludes credit and uses 24 validation months. The development period (Jan 2010–May 2026) includes credit and uses 36. The later result informed model design.
+
+The [plain stance protocol](../us_politics/fed_stance_confirmation_protocol.md) failed its early check. The [interaction rule](../us_politics/interactions_timing_protocol.md) requires a positive early sign and a positive, Holm-significant later gain. It passes on December inputs. The early gain alone is inconclusive. Use the [corrected BRL treatment](../us_politics/README.md) and leave the order of interaction design versus inspection of early plain-stance results open. Stance uses BIS, but the Holm family includes the two external indices. The frozen screen (F3) is design history only.
+
+## Clustering and depth
+
+With the README core environment, pinned BIS and a new output directory, check Nicole's fixed lists against the [clustering settings](../../config/clustering_handoff.json) and [notebook](../../notebooks/3mo_fx_results.ipynb).
+
+```sh
+out=$(mktemp -d)
+lane=docs/final_submission/prompt2/nicole
+python "$lane/check_cluster_provenance.py" > "$out/cluster-provenance.json"
+cmp "$lane/cluster-provenance.json" "$out/cluster-provenance.json"
+```
+
+Expect silent equality. The Jan 2011–Dec 2019 cluster fit overlaps the Jan 2018–Dec 2019 first test window. Keep this retrospective analysis exploratory. Cell 47 averages currency-level medians of rolling-window R² on clipped, scaled targets. Exclude N1 until Nicole provides the [keyed forecast export and input provenance](prompt2/nicole/lane.md), including window IDs, scales and historical provider responses.
+
+Depth (D1) remains a qualitative historical follow-up. The [frozen config](../../config/deep_neural.json) and [procedure](../reports/deep_neural_reproduction.md) are tracked. The matching original core manifest and the entire `reports/forecasting/deep_neural_2026-12-01/` bundle are local. A new core manifest changes the depth fingerprint. Omit depth counts and rankings unless Alexandre preserves both original bundles with authorized access and verifies the six-case depth workflow. The evaluation period had already informed development.
