@@ -4,7 +4,7 @@ December 14, 2026 · Alexandre, core owner · [Reproduction and exhibit map](REP
 
 ## What Prompt 4 established
 
-The checkout started on `codex/prompt4-submission-guide` at `b9f74ac`, two documentation commits above `8803850`. At inspection the only working-tree change was the untracked Prompt 3 handoff. It remains untouched. The [exhibit map](REPRODUCTION.md) is self-contained for teammates without that file.
+The checkout started on `codex/prompt4-submission-guide` at `b9f74ac`, two documentation commits above `8803850`. At inspection the only working-tree change was the untracked Prompt 3 handoff. Prompt 4 left it untouched. Prompt 4B subsequently tracked the historical handoff and marked local-only artifact paths. The [exhibit map](REPRODUCTION.md) is self-contained for teammates without that file.
 
 - `988661c` shortened the root README, preserved the older workflows with adjusted links in [PROJECT_REFERENCE.md](../PROJECT_REFERENCE.md) and added REPRODUCTION.md. `b9f74ac` appended the bounded verification note. Neither changed code, dependencies, configurations or evidence files.
 - The original clone was at `988661c`. Its note records a fresh Python 3.15.2 install from local wheels, pip check and four smoke passes. The pytest cache lists the four test IDs. The clone contained the pinned BIS file and five prepared outputs. The separate audit's verified hashes matched Prompt 2, as did the six-case CSV bytes. There was no standalone Prompt 4 test transcript in Git.

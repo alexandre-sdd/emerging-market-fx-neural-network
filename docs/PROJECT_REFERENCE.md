@@ -231,7 +231,7 @@ python scripts/run_eda.py
 ```
 
 Open `notebooks/01_eda.ipynb` for the executed tables and charts, or read
-[the initial findings](../reports/eda/README.md). The script regenerates that report,
+the initial findings (local `../reports/eda/README.md`). The script regenerates that report,
 quality tables in `reports/eda/`, figures in `reports/figures/`, and selected
 descriptive matrices with metadata in `data/processed/`. Source files are not
 modified. The analysis uses January 1994–August 2026 for monthly data and
@@ -246,15 +246,15 @@ python scripts/run_interactive_eda.py
 
 Three HTML reports live side by side:
 
-- [Data quality](../reports/eda/data_quality.html): the earlier review, restyled from
+- Data quality (local `../reports/eda/data_quality.html`): the earlier review, restyled from
   its saved evidence, with interactive charts for
   coverage, gaps, duplicate/parsing checks, currency mappings and source ranges.
   A visually distinct closing discussion compares the executive brief with the
   observed export and selected roster, identifies the first design questions,
   and separates completed analysis from documented choices and pending work.
-- [Data EDA](../reports/eda/data_eda.html): the forecast-oriented Plotly analysis,
+- Data EDA (local `../reports/eda/data_eda.html`): the forecast-oriented Plotly analysis,
   with short quality notes and direct links to the relevant quality sections.
-- [Research choices](../reports/eda/research_choices.html): the selected sample and
+- Research choices (local `../reports/eda/research_choices.html`): the selected sample and
   treatment, why each choice was made, alternatives and unresolved distinctions.
   Expandable explanations and interactive FX-only eligibility counts show the
   costs of regime restrictions, horizon lengths and credit availability. This is
@@ -294,7 +294,7 @@ Generated results remain outside version control under `reports/eda/` by default
 
 All report outputs are grouped under `reports/`: EDA reports and tables in
 `eda/`, exported charts in `figures/`, and weekly PDF reports in `progress/`.
-The [8 October progress report](../reports/progress/weekly_progress_report_2026-10-08.pdf)
+The 8 October progress report (local `../reports/progress/weekly_progress_report_2026-10-08.pdf`)
 is stored alongside the other report outputs. Generated progress PDFs are also
 excluded from version control.
 
@@ -384,15 +384,15 @@ Outputs go to `reports/us_politics/<experiment>/`.
 
 Start with [the main comparison notebook](../notebooks/05_r2kmeans_methodology_audit.ipynb).
 For ready-to-try memberships, training counts and loader settings, use the
-generated [teammate quick start](../reports/clustering/handoff/teammate_quickstart.md).
+generated teammate quick start (local `../reports/clustering/handoff/teammate_quickstart.md`).
 The TA-requested priority is chronological evolution: continuous R2K monthly
 states, observed pair co-clustering in sliding 60-month windows, and an
 independent NumPy audit of Algorithm 2. R2K's 12-month feature lookback,
 centroid memory W=1/6/12 and five-year reporting window are distinct. Correlation
 references refit trailing 60-month return histories. All K=2–6 remain available.
-The separate [temporal HTML](../reports/clustering/handoff/clustering_evolution.html)
+The separate temporal HTML (local `../reports/clustering/handoff/clustering_evolution.html`)
 leads with this explorer. The original
-[findings HTML](../reports/clustering/handoff/clustering_report.html) retains its
+findings HTML (local `../reports/clustering/handoff/clustering_report.html`) retains its
 currency-group comparison and math dropdowns. Post-2019 temporal results are
 descriptive and do not establish neural forecast performance.
 
@@ -409,10 +409,10 @@ python -m pytest -q
 
 One command exports the common numeric dataset, memberships, diagnostics,
 source/reference provenance, sequence counts and the
-[findings HTML](../reports/clustering/handoff/clustering_report.html),
-[temporal HTML](../reports/clustering/handoff/clustering_evolution.html),
-[Markdown](../reports/clustering/handoff/clustering_report.md), and
-[PDF](../reports/clustering/handoff/clustering_report.pdf) reports under
+findings HTML (local `../reports/clustering/handoff/clustering_report.html`),
+temporal HTML (local `../reports/clustering/handoff/clustering_evolution.html`),
+Markdown (local `../reports/clustering/handoff/clustering_report.md`), and
+PDF (local `../reports/clustering/handoff/clustering_report.pdf`) reports under
 `reports/clustering/handoff/`. The notebook verifies saved source/code/output
 hashes before reusing results, or invokes the same workflow. Generated data and
 reports remain local and outside version control. Both HTML files work offline
@@ -691,7 +691,7 @@ See [the follow-up reproduction guide](reports/deep_neural_reproduction.md)
 for frozen selection rules, checkpointing, limitations and commands.
 
 The latest two-page FX update is
-[`fx_client_update_2026-12-02.pdf`](../output/pdf/fx_client_update_2026-12-02.pdf).
+`fx_client_update_2026-12-02.pdf` (local `../output/pdf/fx_client_update_2026-12-02.pdf`).
 It compares progress since November and centers the supplied cluster-neural
 results, alongside the separate depth comparison and Fed-feature negative
 result. Benchmarks are kept separate, and follow-ups reflect the TA meeting notes.
