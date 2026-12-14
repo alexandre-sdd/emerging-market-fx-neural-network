@@ -39,3 +39,22 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q \
 Draft the report and approximately 15-minute walkthrough with C1, N2 and the separate December F1/F2 results. Use the data-free smoke test for the live setup demonstration. Keep the clustering score, depth rankings, frozen-screen numbers and cross-study comparisons out. No legacy experiments were moved.
 
 **Before freezing the handoff**, Alexandre needs to establish an approved route for the exact BIS snapshot or raw exports and the archived core bundle. A teammate should use that route from an independent checkout, install from the pinned lists, repeat the README through the refit comparison, and verify N2 and the Fed checksums. If the public workbooks change, Nicolas needs to provide the matching December files through an authorized route. This pass tested one Mac and did not establish redistribution permission.
+
+## Prompt 4B · submission packaging
+
+December 14, 2026. The [archive guide](../history/README.md) distinguishes historical work from the [current entry points](../../README.md). Original study scripts, package modules, tests, configs, notebooks and dated report sources are unchanged from `9743179`. The historical Prompt 3 register now travels with the repository. Private course email links and links to ignored artifacts are identified as local references.
+
+Clean local clones on macOS arm64 used Python 3.15.2 for the core and 3.14.3 for Fed and research checks. Both submission environments matched their pinned lists including pip. Inputs came from a separate local directory containing the October BIS file, the 57 December cache files in the hash inventory and the two workbooks matching the December 8 hashes. No provider files went into Git or the source package.
+
+- **Core and Fed runs at `40befb3`.** The README refit command took 342.56 seconds including the audit. Six cases completed without reuse. All 768,672 keys and actuals agreed, with a maximum absolute prediction difference of 5.07416 × 10⁻¹² and zero change across 48 headline scores. The new run manifest SHA-256 was `b0b51bb0af1fd6bfb1bc62c16867cff1ad2a15cf1d1e83b5c94819558f59b5eb`. The Fed command took 232.74 seconds. All four feature hashes and six result hashes matched and 17 tests passed.
+- **Packaging at `faf8162`.** The launchers used for the studies, their dependencies and the research code were unchanged. A fresh clone passed the smoke, archive check, cache rescore, membership check and 56 focused tests including the five handoff safeguards. The rescore took 33.14 seconds. The extracted 98-file ZIP passed all 73 included tests without Git metadata. Preparation, rescoring and cluster reconstruction succeeded. Reusing the prepared directory for a fresh fit and overwriting an existing rescore were both rejected. The refit, clone and ZIP headline CSVs matched the same reference digest.
+- **Research regression at `faf8162`.** A fresh editable development installation passed 230 tests with one optional DTW skip. With the optional clustering dependencies including tslearn 0.10.0, all 231 passed. The optional HDF5 warning does not affect these runs.
+
+To repeat the complete research test suite in a separate Python 3.14 environment with Node available, run
+
+```sh
+python -m pip install -e '.[dev,clustering]'
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -m pytest -q
+```
+
+An independent teammate still needs to test the authorized input handoff on another machine. The source ZIP includes the exploratory notebook with its saved display. Its presence does not establish a forecast-level reproduction.
