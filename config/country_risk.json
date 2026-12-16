@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "purpose": "Settings of the country geopolitical risk study (docs/country_risk/protocol.md). Horizons, periods, samples and penalty grids come from config/us_politics.json.",
+  "source": {
+    "file": "data_gpr_export.xls",
+    "column_prefix": "GPRC_",
+    "world_column": "GPR",
+    "reference": "Caldara and Iacoviello (2022), Measuring Geopolitical Risk, AER 112(4)"
+  },
+  "countries": {
+    "ARS": ["ARG"], "AUD": ["AUS"], "BRL": ["BRA"], "CAD": ["CAN"], "CLP": ["CHL"], "CNY": ["CHN"],
+    "TWD": ["TWN"], "COP": ["COL"], "DKK": ["DNK"],
+    "EUR": ["BEL", "DEU", "ESP", "FIN", "FRA", "ITA", "NLD", "PRT"],
+    "HUF": ["HUN"], "INR": ["IND"], "IDR": ["IDN"], "ILS": ["ISR"], "JPY": ["JPN"], "KRW": ["KOR"],
+    "MYR": ["MYS"], "MXN": ["MEX"], "NOK": ["NOR"], "PEN": ["PER"], "PHP": ["PHL"], "PLN": ["POL"],
+    "RUB": ["RUS"], "ZAR": ["ZAF"], "SEK": ["SWE"], "CHF": ["CHE"], "THB": ["THA"], "TRY": ["TUR"],
+    "GBP": ["GBR"]
+  },
+  "features": {
+    "publication_lag_months": 1,
+    "log_offset_percent": 0.01,
+    "smoothing_months": 3,
+    "normal_window_months": 60
+  },
+  "placebo_draws": 200,
+  "positive_control": {"correlations": [0.05, 0.1, 0.2], "seeds": 10}
+}
