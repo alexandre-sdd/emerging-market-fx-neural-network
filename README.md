@@ -51,5 +51,6 @@ Expect six calibrations and six completions. [Check the fresh run](docs/final_su
 
 - [Nicole’s exploratory cluster timing check](docs/final_submission/REPRODUCTION.md#clustering-and-depth) uses the core environment.
 - [Nicolas’s Fed and politics study](docs/final_submission/REPRODUCTION.md#fed-and-politics) uses Python 3.14.3, separate pins and two dated workbooks. Its pooled R² gains have a different benchmark and sample.
+- Nicolas’s country-level follow-ups: [geopolitical risk](docs/country_risk/README.md) and [national elections](docs/elections/README.md). Neither improves the 3-month forecasts. They are in the full repository only, not in the ZIP.
 
 In the full repository, `docs/history/README.md` indexes earlier experiments and `python scripts/package_submission.py` builds a local source ZIP from the current commit. The ZIP contains the retained workflows and the original package source. It excludes the development archive, local inputs and generated runs.
