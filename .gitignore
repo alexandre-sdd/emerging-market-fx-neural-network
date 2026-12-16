@@ -46,6 +46,7 @@ reports/figures/*.svg
 /tmp/
 /reports/us_politics/
 /reports/country_risk/
+/reports/elections/
 /data/external/
 /output/
 *.log

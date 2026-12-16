@@ -1,0 +1,523 @@
+{
+ "schema_version": 1,
+ "purpose": "Settings of the national elections study (docs/elections/protocol.md). Horizons, periods, samples and penalty grids come from config/us_politics.json.",
+ "source": {
+  "file": "ETAD_v_1_0_0.csv",
+  "url": "https://yukiyanai.github.io/data_etad/ETAD_v_1_0_0.csv",
+  "sha256": "581b3c6fb7d9589652ce2b5e332ee42731600183f6d53fa97e14bc30ef9acbdc",
+  "reference": "Higashijima, Shimizu, Washida and Yanai (2025), Electoral Studies 96, 102964"
+ },
+ "countries": {
+  "ARS": [
+   "ARG"
+  ],
+  "AUD": [
+   "AUS"
+  ],
+  "BAM": [
+   "BIH"
+  ],
+  "BRL": [
+   "BRA"
+  ],
+  "CAD": [
+   "CAN"
+  ],
+  "CHF": [
+   "CHE"
+  ],
+  "CLP": [
+   "CHL"
+  ],
+  "CNY": [],
+  "COP": [
+   "COL"
+  ],
+  "CZK": [
+   "CZE"
+  ],
+  "DKK": [
+   "DNK"
+  ],
+  "DZD": [
+   "DZA"
+  ],
+  "EUR": [
+   "DEU",
+   "FRA",
+   "ITA",
+   "ESP"
+  ],
+  "GBP": [
+   "GBR"
+  ],
+  "HUF": [
+   "HUN"
+  ],
+  "IDR": [
+   "IDN"
+  ],
+  "ILS": [
+   "ISR"
+  ],
+  "INR": [
+   "IND"
+  ],
+  "ISK": [
+   "ISL"
+  ],
+  "JPY": [
+   "JPN"
+  ],
+  "KRW": [
+   "KOR"
+  ],
+  "MAD": [
+   "MAR"
+  ],
+  "MKD": [
+   "MKD"
+  ],
+  "MXN": [
+   "MEX"
+  ],
+  "MYR": [
+   "MYS"
+  ],
+  "NOK": [
+   "NOR"
+  ],
+  "NZD": [
+   "NZL"
+  ],
+  "PEN": [
+   "PER"
+  ],
+  "PHP": [
+   "PHL"
+  ],
+  "PLN": [
+   "POL"
+  ],
+  "RON": [
+   "ROU"
+  ],
+  "RSD": [
+   "SRB"
+  ],
+  "RUB": [
+   "RUS"
+  ],
+  "SEK": [
+   "SWE"
+  ],
+  "SGD": [
+   "SGP"
+  ],
+  "THB": [
+   "THA"
+  ],
+  "TRY": [
+   "TUR"
+  ],
+  "TWD": [
+   "TWN"
+  ],
+  "ZAR": [
+   "ZAF"
+  ]
+ },
+ "iso_aliases": {
+  "YUG": "SRB"
+ },
+ "ceremonial_presidents": [
+  "CZE",
+  "ISL",
+  "MKD",
+  "SGP",
+  "SRB"
+ ],
+ "presidential_systems": [
+  "ARG",
+  "BRA",
+  "CHL",
+  "COL",
+  "DZA",
+  "IDN",
+  "KOR",
+  "MEX",
+  "PER",
+  "PHL",
+  "RUS",
+  "TWN",
+  "TUR",
+  "FRA"
+ ],
+ "features": {
+  "soon_months": 3,
+  "recent_months": 3
+ },
+ "significance_level": 0.025,
+ "placebo_draws": 200,
+ "power": {
+  "effects_pct": [
+   1.0,
+   2.0,
+   3.0
+  ],
+  "draws": 20
+ },
+ "added_elections_note": "held = first round, first voting day; scheduled = legal date when the vote was early (previous election plus the term, or the statutory date). Retrieved 15 December 2026.",
+ "added_elections": [
+  {
+   "iso3": "NZL",
+   "type": "legislative",
+   "held": "2023-10-14",
+   "scheduled": "2023-10-14",
+   "source": "https://en.wikipedia.org/wiki/2023_New_Zealand_general_election"
+  },
+  {
+   "iso3": "POL",
+   "type": "legislative",
+   "held": "2023-10-15",
+   "scheduled": "2023-10-15",
+   "source": "https://en.wikipedia.org/wiki/2023_Polish_parliamentary_election"
+  },
+  {
+   "iso3": "ARG",
+   "type": "legislative",
+   "held": "2023-10-22",
+   "scheduled": "2023-10-22",
+   "source": "https://en.wikipedia.org/wiki/2023_Argentine_general_election"
+  },
+  {
+   "iso3": "TWN",
+   "type": "presidential",
+   "held": "2024-01-13",
+   "scheduled": "2024-01-13",
+   "source": "https://en.wikipedia.org/wiki/2024_Taiwanese_presidential_election"
+  },
+  {
+   "iso3": "TWN",
+   "type": "legislative",
+   "held": "2024-01-13",
+   "scheduled": "2024-01-13",
+   "source": "https://en.wikipedia.org/wiki/2024_Taiwanese_legislative_election"
+  },
+  {
+   "iso3": "IDN",
+   "type": "presidential",
+   "held": "2024-02-14",
+   "scheduled": "2024-02-14",
+   "source": "https://en.wikipedia.org/wiki/2024_Indonesian_presidential_election"
+  },
+  {
+   "iso3": "IDN",
+   "type": "legislative",
+   "held": "2024-02-14",
+   "scheduled": "2024-02-14",
+   "source": "https://en.wikipedia.org/wiki/2024_Indonesian_general_election"
+  },
+  {
+   "iso3": "RUS",
+   "type": "presidential",
+   "held": "2024-03-15",
+   "scheduled": "2024-03-15",
+   "source": "https://en.wikipedia.org/wiki/2024_Russian_presidential_election"
+  },
+  {
+   "iso3": "KOR",
+   "type": "legislative",
+   "held": "2024-04-10",
+   "scheduled": "2024-04-10",
+   "source": "https://en.wikipedia.org/wiki/2024_South_Korean_legislative_election"
+  },
+  {
+   "iso3": "IND",
+   "type": "legislative",
+   "held": "2024-04-19",
+   "scheduled": "2024-04-19",
+   "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election"
+  },
+  {
+   "iso3": "MKD",
+   "type": "legislative",
+   "held": "2024-05-08",
+   "scheduled": "2024-05-08",
+   "source": "https://en.wikipedia.org/wiki/2024_North_Macedonian_parliamentary_election"
+  },
+  {
+   "iso3": "ZAF",
+   "type": "legislative",
+   "held": "2024-05-29",
+   "scheduled": "2024-05-29",
+   "source": "https://en.wikipedia.org/wiki/2024_South_African_general_election"
+  },
+  {
+   "iso3": "MEX",
+   "type": "presidential",
+   "held": "2024-06-02",
+   "scheduled": "2024-06-02",
+   "source": "https://en.wikipedia.org/wiki/2024_Mexican_general_election"
+  },
+  {
+   "iso3": "MEX",
+   "type": "legislative",
+   "held": "2024-06-02",
+   "scheduled": "2024-06-02",
+   "source": "https://en.wikipedia.org/wiki/2024_Mexican_general_election"
+  },
+  {
+   "iso3": "FRA",
+   "type": "legislative",
+   "held": "2024-06-30",
+   "scheduled": "2027-06-12",
+   "source": "https://en.wikipedia.org/wiki/2024_French_legislative_election"
+  },
+  {
+   "iso3": "GBR",
+   "type": "legislative",
+   "held": "2024-07-04",
+   "scheduled": "2025-01-28",
+   "source": "https://en.wikipedia.org/wiki/2024_United_Kingdom_general_election"
+  },
+  {
+   "iso3": "DZA",
+   "type": "presidential",
+   "held": "2024-09-07",
+   "scheduled": "2024-12-12",
+   "source": "https://en.wikipedia.org/wiki/2024_Algerian_presidential_election"
+  },
+  {
+   "iso3": "JPN",
+   "type": "legislative",
+   "held": "2024-10-27",
+   "scheduled": "2025-10-31",
+   "source": "https://en.wikipedia.org/wiki/2024_Japanese_general_election"
+  },
+  {
+   "iso3": "ROU",
+   "type": "presidential",
+   "held": "2024-11-24",
+   "scheduled": "2024-11-24",
+   "source": "https://en.wikipedia.org/wiki/2024_Romanian_presidential_election"
+  },
+  {
+   "iso3": "ISL",
+   "type": "legislative",
+   "held": "2024-11-30",
+   "scheduled": "2025-09-25",
+   "source": "https://en.wikipedia.org/wiki/2024_Icelandic_parliamentary_election"
+  },
+  {
+   "iso3": "ROU",
+   "type": "legislative",
+   "held": "2024-12-01",
+   "scheduled": "2024-12-01",
+   "source": "https://en.wikipedia.org/wiki/2024_Romanian_parliamentary_election"
+  },
+  {
+   "iso3": "DEU",
+   "type": "legislative",
+   "held": "2025-02-23",
+   "scheduled": "2025-09-28",
+   "source": "https://en.wikipedia.org/wiki/2025_German_federal_election"
+  },
+  {
+   "iso3": "CAN",
+   "type": "legislative",
+   "held": "2025-04-28",
+   "scheduled": "2025-10-20",
+   "source": "https://en.wikipedia.org/wiki/2025_Canadian_federal_election"
+  },
+  {
+   "iso3": "AUS",
+   "type": "legislative",
+   "held": "2025-05-03",
+   "scheduled": "2025-05-03",
+   "source": "https://en.wikipedia.org/wiki/2025_Australian_federal_election"
+  },
+  {
+   "iso3": "SGP",
+   "type": "legislative",
+   "held": "2025-05-03",
+   "scheduled": "2025-07-10",
+   "source": "https://en.wikipedia.org/wiki/2025_Singaporean_general_election"
+  },
+  {
+   "iso3": "ROU",
+   "type": "presidential",
+   "held": "2025-05-04",
+   "scheduled": "2025-05-04",
+   "source": "https://en.wikipedia.org/wiki/2025_Romanian_presidential_election"
+  },
+  {
+   "iso3": "PHL",
+   "type": "legislative",
+   "held": "2025-05-12",
+   "scheduled": "2025-05-12",
+   "source": "https://en.wikipedia.org/wiki/2025_Philippine_House_of_Representatives_elections"
+  },
+  {
+   "iso3": "POL",
+   "type": "presidential",
+   "held": "2025-05-18",
+   "scheduled": "2025-05-18",
+   "source": "https://en.wikipedia.org/wiki/2025_Polish_presidential_election"
+  },
+  {
+   "iso3": "KOR",
+   "type": "presidential",
+   "held": "2025-06-03",
+   "scheduled": "2027-03-03",
+   "source": "https://en.wikipedia.org/wiki/2025_South_Korean_presidential_election"
+  },
+  {
+   "iso3": "NOR",
+   "type": "legislative",
+   "held": "2025-09-08",
+   "scheduled": "2025-09-08",
+   "source": "https://en.wikipedia.org/wiki/2025_Norwegian_parliamentary_election"
+  },
+  {
+   "iso3": "CZE",
+   "type": "legislative",
+   "held": "2025-10-03",
+   "scheduled": "2025-10-03",
+   "source": "https://en.wikipedia.org/wiki/2025_Czech_parliamentary_election"
+  },
+  {
+   "iso3": "ARG",
+   "type": "legislative",
+   "held": "2025-10-26",
+   "scheduled": "2025-10-26",
+   "source": "https://en.wikipedia.org/wiki/2025_Argentine_legislative_election"
+  },
+  {
+   "iso3": "CHL",
+   "type": "presidential",
+   "held": "2025-11-16",
+   "scheduled": "2025-11-16",
+   "source": "https://en.wikipedia.org/wiki/2025_Chilean_general_election"
+  },
+  {
+   "iso3": "CHL",
+   "type": "legislative",
+   "held": "2025-11-16",
+   "scheduled": "2025-11-16",
+   "source": "https://en.wikipedia.org/wiki/2025_Chilean_general_election"
+  },
+  {
+   "iso3": "JPN",
+   "type": "legislative",
+   "held": "2026-02-08",
+   "scheduled": "2028-10-27",
+   "source": "https://en.wikipedia.org/wiki/2026_Japanese_general_election"
+  },
+  {
+   "iso3": "THA",
+   "type": "legislative",
+   "held": "2026-02-08",
+   "scheduled": "2027-05-14",
+   "source": "https://en.wikipedia.org/wiki/2026_Thai_general_election"
+  },
+  {
+   "iso3": "COL",
+   "type": "legislative",
+   "held": "2026-03-08",
+   "scheduled": "2026-03-08",
+   "source": "https://en.wikipedia.org/wiki/2026_Colombian_parliamentary_election"
+  },
+  {
+   "iso3": "DNK",
+   "type": "legislative",
+   "held": "2026-03-24",
+   "scheduled": "2026-11-01",
+   "source": "https://en.wikipedia.org/wiki/2026_Danish_general_election"
+  },
+  {
+   "iso3": "HUN",
+   "type": "legislative",
+   "held": "2026-04-12",
+   "scheduled": "2026-04-12",
+   "source": "https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election"
+  },
+  {
+   "iso3": "PER",
+   "type": "presidential",
+   "held": "2026-04-12",
+   "scheduled": "2026-04-12",
+   "source": "https://en.wikipedia.org/wiki/2026_Peruvian_general_election"
+  },
+  {
+   "iso3": "PER",
+   "type": "legislative",
+   "held": "2026-04-12",
+   "scheduled": "2026-04-12",
+   "source": "https://en.wikipedia.org/wiki/2026_Peruvian_general_election"
+  },
+  {
+   "iso3": "COL",
+   "type": "presidential",
+   "held": "2026-05-31",
+   "scheduled": "2026-05-31",
+   "source": "https://en.wikipedia.org/wiki/2026_Colombian_presidential_election"
+  },
+  {
+   "iso3": "DZA",
+   "type": "legislative",
+   "held": "2026-07-02",
+   "scheduled": "2026-07-02",
+   "source": "https://en.wikipedia.org/wiki/2026_Algerian_parliamentary_election"
+  },
+  {
+   "iso3": "SWE",
+   "type": "legislative",
+   "held": "2026-09-13",
+   "scheduled": "2026-09-13",
+   "source": "https://en.wikipedia.org/wiki/2026_Swedish_general_election"
+  },
+  {
+   "iso3": "RUS",
+   "type": "legislative",
+   "held": "2026-09-18",
+   "scheduled": "2026-09-18",
+   "source": "https://en.wikipedia.org/wiki/2026_Russian_legislative_election"
+  },
+  {
+   "iso3": "MAR",
+   "type": "legislative",
+   "held": "2026-09-23",
+   "scheduled": "2026-09-23",
+   "source": "https://en.wikipedia.org/wiki/2026_Moroccan_general_election"
+  },
+  {
+   "iso3": "BIH",
+   "type": "legislative",
+   "held": "2026-10-04",
+   "scheduled": "2026-10-04",
+   "source": "https://en.wikipedia.org/wiki/2026_Bosnian_general_election"
+  },
+  {
+   "iso3": "BRA",
+   "type": "presidential",
+   "held": "2026-10-04",
+   "scheduled": "2026-10-04",
+   "source": "https://en.wikipedia.org/wiki/2026_Brazilian_general_election"
+  },
+  {
+   "iso3": "BRA",
+   "type": "legislative",
+   "held": "2026-10-04",
+   "scheduled": "2026-10-04",
+   "source": "https://en.wikipedia.org/wiki/2026_Brazilian_general_election"
+  },
+  {
+   "iso3": "ISR",
+   "type": "legislative",
+   "held": "2026-10-27",
+   "scheduled": "2026-10-27",
+   "source": "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election"
+  }
+ ]
+}
